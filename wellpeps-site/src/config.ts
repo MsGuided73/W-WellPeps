@@ -304,6 +304,23 @@ export const YOUTUBE = {
   url: 'https://www.youtube.com/@wellpeps',
 } as const;
 
+/**
+ * Official Instagram and TikTok accounts (both wellpepshealth) and Facebook page
+ * (wellpeps). The owner gave these handles and asked for them on the site
+ * (2026-11-29). @wellpepslab on Instagram is a third party, never ours.
+ */
+export const INSTAGRAM = {
+  url: 'https://www.instagram.com/wellpepshealth/',
+} as const;
+
+export const TIKTOK = {
+  url: 'https://www.tiktok.com/@wellpepshealth',
+} as const;
+
+export const FACEBOOK = {
+  url: 'https://www.facebook.com/wellpeps',
+} as const;
+
 export const CONTACT_ADDRESS: string = '30 N Gould St., Suite R, Sheridan, WY 82801';
 
 /**
