@@ -9,7 +9,7 @@
  *    claim is marked up, because none is substantiated.
  *  - Prices come from the data files through catalog.ts, so markup and page cannot disagree.
  */
-import { CONTACT, CONTACT_ADDRESS, LEGITSCRIPT, YOUTUBE } from '../../config';
+import { CONTACT, CONTACT_ADDRESS, FACEBOOK, INSTAGRAM, LEGITSCRIPT, TIKTOK, YOUTUBE } from '../../config';
 import { npiRegistryUrl, reviewerPath, type ArticleReview, type MedicalReviewer } from '../../data/medical-review';
 import { toPrice, type Faq, type ProgramEntry } from './catalog';
 import { SHARE_IMAGE, SITE_NAME, SITE_URL, absoluteUrl, canonicalUrl } from './site';
@@ -53,10 +53,10 @@ export function organization(): JsonLd {
     },
     // Brand-entity profiles search engines cross-reference. Owner rule
     // (2026-10-29): do not add the /websites/wellpeps.com/ listing URL.
-    // YouTube is now approved and linked (Dana, 2026-11-05). Instagram still
-    // waits until it is linked and Dana confirms it. @wellpepslab is a third
-    // party, never ours. GitHub org is not a brand surface.
-    sameAs: [LEGITSCRIPT.verifyUrl, YOUTUBE.url],
+    // YouTube approved and linked (Dana, 2026-11-05). Instagram and TikTok
+    // (both wellpepshealth) and Facebook (wellpeps) added at the owner's request (2026-11-29).
+    // @wellpepslab is a third party, never ours. GitHub org is not a brand surface.
+    sameAs: [LEGITSCRIPT.verifyUrl, YOUTUBE.url, INSTAGRAM.url, TIKTOK.url, FACEBOOK.url],
   };
 }
 

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { CONTACT_ADDRESS, LEGITSCRIPT, PATIENT_PORTAL_URL, YOUTUBE } from '../../config';
+import { CONTACT_ADDRESS, FACEBOOK, INSTAGRAM, LEGITSCRIPT, PATIENT_PORTAL_URL, TIKTOK, YOUTUBE } from '../../config';
 import {
   MORE_LINKS,
   POLICY_CLOSING,
@@ -78,12 +78,15 @@ describe('structured data', () => {
     expect(org.description).toMatch(/not a medical practice or a pharmacy/);
   });
 
-  test('Organization alternateName is WellPeps.com and sameAs is LegitScript verify plus YouTube', () => {
+  test('Organization alternateName is WellPeps.com and sameAs is LegitScript verify plus the official social accounts', () => {
     const org = organization() as any;
     expect(org.alternateName).toBe('WellPeps.com');
     expect(YOUTUBE.url).toBe('https://www.youtube.com/@wellpeps');
-    expect(org.sameAs).toEqual([LEGITSCRIPT.verifyUrl, YOUTUBE.url]);
-    expect(JSON.stringify(org.sameAs)).not.toMatch(/websites\/wellpeps\.com\/?|instagram|wellpepslab/i);
+    expect(INSTAGRAM.url).toBe('https://www.instagram.com/wellpepshealth/');
+    expect(TIKTOK.url).toBe('https://www.tiktok.com/@wellpepshealth');
+    expect(FACEBOOK.url).toBe('https://www.facebook.com/wellpeps');
+    expect(org.sameAs).toEqual([LEGITSCRIPT.verifyUrl, YOUTUBE.url, INSTAGRAM.url, TIKTOK.url, FACEBOOK.url]);
+    expect(JSON.stringify(org.sameAs)).not.toMatch(/websites\/wellpeps\.com\/?|wellpepslab/i);
   });
 
   test('the business address parses into a postal address', () => {
