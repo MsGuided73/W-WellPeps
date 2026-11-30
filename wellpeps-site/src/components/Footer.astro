@@ -15,7 +15,7 @@
  * exist only in dev and in deployments built with SHOW_DRAFT_PAGES=true, so the footer never
  * shows a dead link, and a column with no links left disappears.
  */
-import { CONTACT, CONTACT_ADDRESS, FACEBOOK, INSTAGRAM, PATIENT_PORTAL_URL, TIKTOK, YOUTUBE } from '../config';
+import { CONTACT, CONTACT_ADDRESS, FACEBOOK, INSTAGRAM, LINKEDIN, PATIENT_PORTAL_URL, TIKTOK, YOUTUBE } from '../config';
 import Icon from './Icon.astro';
 import { GUIDES_INDEX_PATH } from '../lib/guide-flow';
 import { draftPagesEnabledNow, linkVisible } from '../lib/legal-docs';
@@ -250,20 +250,26 @@ const phonePatient = [
             <Icon name="facebook" class="footer__social-icon" />
             <span><a href={FACEBOOK.url} target="_blank" rel="noopener noreferrer" aria-label="WellPeps on Facebook (opens in a new tab)">Facebook</a></span>
           </li>
-        </ul>
-
-        <h2 class="footer__pay-head">We Accept</h2>
-        <ul class="footer__pay" role="list">
-          {payments.map((p) => (
-            <li class="footer__pay-item">
-              <span class="footer__pay-tile">
-                {p.src ? <img src={p.src} alt={p.label} width="56" height="38" loading="lazy" /> : <span>{p.label}</span>}
-              </span>
-              {p.caption && <span class="footer__pay-cap" aria-hidden="true">{p.caption}</span>}
-            </li>
-          ))}
+          <li>
+            <Icon name="linkedin" class="footer__social-icon" />
+            <span><a href={LINKEDIN.url} target="_blank" rel="noopener noreferrer" aria-label="WellPeps on LinkedIn (opens in a new tab)">LinkedIn</a></span>
+          </li>
         </ul>
       </div>
+    </div>
+
+    <div class="footer__payrow ph-hide">
+      <h2 class="footer__pay-head">We Accept</h2>
+      <ul class="footer__pay" role="list">
+        {payments.map((p) => (
+          <li class="footer__pay-item">
+            <span class="footer__pay-tile">
+              {p.src ? <img src={p.src} alt={p.label} width="56" height="38" loading="lazy" /> : <span>{p.label}</span>}
+            </span>
+            {p.caption && <span class="footer__pay-cap" aria-hidden="true">{p.caption}</span>}
+          </li>
+        ))}
+      </ul>
     </div>
 
     <hr class="footer__rule footer__rule--legal" />
@@ -305,12 +311,18 @@ const phonePatient = [
 </footer>
 
 <style>
-  .footer__pay-head { margin-top: 1.5rem; }
-  .footer__col .footer__pay { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 0.5rem; max-width: 220px; }
-  .footer__col .footer__pay .footer__pay-item { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; width: 56px; } /* the tile width, so a wider caption centres under its card without moving it */
+  /* Payment marks sit in one centred row under the link columns, evenly spaced, with the label centred above them (owner, 2026-11-29). */
+  .footer__payrow { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; margin-top: 2.5rem; }
+  .footer__pay-head {
+    font-family: var(--font-sans); font-weight: 700; font-size: var(--text-body-size);
+    letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+    color: var(--f-blue); margin: 0; text-align: center;
+  }
+  .footer__payrow .footer__pay { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .footer__payrow .footer__pay .footer__pay-item { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; width: 56px; } /* the tile width, so a wider caption centres under its card without moving it */
   /* Says what the two-card image stands for (client, 2026-10-02); the image's alt text already does for screen readers. */
-  .footer__col .footer__pay-cap { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700; line-height: 1.1; letter-spacing: 0; color: var(--navy); white-space: nowrap; }
-  .footer__col .footer__pay-tile {
+  .footer__payrow .footer__pay-cap { font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700; line-height: 1.1; letter-spacing: 0; color: var(--navy); white-space: nowrap; }
+  .footer__payrow .footer__pay-tile {
     display: inline-grid; place-items: center; width: 56px; height: 38px;
     border-radius: 6px; overflow: hidden; background: #fff;
     border: 1px solid rgba(8, 43, 89, 0.12);

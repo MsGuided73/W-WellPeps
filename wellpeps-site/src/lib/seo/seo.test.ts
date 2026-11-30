@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { CONTACT_ADDRESS, FACEBOOK, INSTAGRAM, LEGITSCRIPT, PATIENT_PORTAL_URL, TIKTOK, YOUTUBE } from '../../config';
+import { CONTACT_ADDRESS, FACEBOOK, INSTAGRAM, LEGITSCRIPT, LINKEDIN, PATIENT_PORTAL_URL, TIKTOK, YOUTUBE } from '../../config';
 import {
   MORE_LINKS,
   POLICY_CLOSING,
@@ -85,7 +85,8 @@ describe('structured data', () => {
     expect(INSTAGRAM.url).toBe('https://www.instagram.com/wellpepshealth/');
     expect(TIKTOK.url).toBe('https://www.tiktok.com/@wellpepshealth');
     expect(FACEBOOK.url).toBe('https://www.facebook.com/wellpeps');
-    expect(org.sameAs).toEqual([LEGITSCRIPT.verifyUrl, YOUTUBE.url, INSTAGRAM.url, TIKTOK.url, FACEBOOK.url]);
+    expect(LINKEDIN.url).toBe('https://www.linkedin.com/company/wellpeps');
+    expect(org.sameAs).toEqual([LEGITSCRIPT.verifyUrl, YOUTUBE.url, INSTAGRAM.url, TIKTOK.url, FACEBOOK.url, LINKEDIN.url]);
     expect(JSON.stringify(org.sameAs)).not.toMatch(/websites\/wellpeps\.com\/?|wellpepslab/i);
   });
 
