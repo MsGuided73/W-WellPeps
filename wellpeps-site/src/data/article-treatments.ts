@@ -4,10 +4,11 @@
  *
  * Each article lists its treatment pages in a "Treatments discussed" line after the text. Where the article
  * names a treatment in its own words, `mention` is that wording, and its first use becomes a link too
- * (src/lib/article-links.ts). The article text is never edited.
+ * (src/lib/article-links.ts). The link is added when the page is built, not stored in the article text.
  *
- * The two GLP-1 articles have no `mention`: they discuss semaglutide and tirzepatide in general, and the
- * pages here are the compounded products, so the drug names in the text are left unlinked.
+ * Dr. Yirga approved these links on 2026-11-30, including the drug names in the two GLP-1 articles, and
+ * sentences naming the treatments were added that day to What Are Peptides, Oral vs. Injectable GLP-1 and
+ * Daily vs. On-Demand ED Medication (scripts/data/articles.json and Supabase).
  *
  * article-treatments.test.ts checks every slug, page and mention, so a typo fails the tests.
  */
@@ -21,24 +22,27 @@ export interface ArticleTreatment {
   mention?: string;
 }
 
-const GLP1_PAGES: readonly ArticleTreatment[] = [
-  { path: '/weight-loss/compounded-semaglutide/' },
-  { path: '/weight-loss/compounded-tirzepatide/' },
-  { path: '/weight-loss/oral-semaglutide/' },
-  { path: '/weight-loss/oral-tirzepatide/' },
-];
-
 export const ARTICLE_TREATMENTS: Readonly<Record<string, readonly ArticleTreatment[]>> = {
   'what-are-peptides': [
-    { path: '/peptides/bpc-157/' },
-    { path: '/peptides/tb-500/' },
-    { path: '/peptides/kpv/' },
-    { path: '/peptides/mots-c/' },
-    { path: '/peptides/semax/' },
-    { path: '/peptides/epitalon/' },
+    { path: '/peptides/bpc-157/', mention: 'BPC-157' },
+    { path: '/peptides/tb-500/', mention: 'TB-500' },
+    { path: '/peptides/kpv/', mention: 'KPV' },
+    { path: '/peptides/mots-c/', mention: 'MOTS-c' },
+    { path: '/peptides/semax/', mention: 'Semax' },
+    { path: '/peptides/epitalon/', mention: 'Epitalon' },
   ],
-  'semaglutide-vs-tirzepatide': GLP1_PAGES,
-  'oral-vs-injectable-glp1-medications': GLP1_PAGES,
+  'semaglutide-vs-tirzepatide': [
+    { path: '/weight-loss/compounded-semaglutide/', mention: 'semaglutide' },
+    { path: '/weight-loss/compounded-tirzepatide/', mention: 'tirzepatide' },
+    { path: '/weight-loss/oral-semaglutide/' },
+    { path: '/weight-loss/oral-tirzepatide/' },
+  ],
+  'oral-vs-injectable-glp1-medications': [
+    { path: '/weight-loss/compounded-semaglutide/', mention: 'Compounded semaglutide' },
+    { path: '/weight-loss/compounded-tirzepatide/', mention: 'compounded tirzepatide' },
+    { path: '/weight-loss/oral-semaglutide/', mention: 'Oral semaglutide' },
+    { path: '/weight-loss/oral-tirzepatide/', mention: 'oral tirzepatide' },
+  ],
   'sermorelin-explained': [{ path: '/healthy-aging/sermorelin/', mention: 'Sermorelin' }],
   'nad-explained': [
     { path: '/healthy-aging/nad-injection/', mention: 'NAD+' },
@@ -55,9 +59,9 @@ export const ARTICLE_TREATMENTS: Readonly<Record<string, readonly ArticleTreatme
     { path: '/sexual-wellness/tadalafil-daily/' },
   ],
   'daily-vs-on-demand-ed-medication': [
-    { path: '/sexual-wellness/tadalafil-daily/' },
-    { path: '/sexual-wellness/tadalafil-as-needed/' },
-    { path: '/sexual-wellness/sildenafil-as-needed/' },
+    { path: '/sexual-wellness/tadalafil-daily/', mention: 'Daily tadalafil' },
+    { path: '/sexual-wellness/tadalafil-as-needed/', mention: 'tadalafil' },
+    { path: '/sexual-wellness/sildenafil-as-needed/', mention: 'Sildenafil' },
   ],
   'finasteride-explained': [
     { path: '/hair-restoration/oral-finasteride/', mention: 'finasteride' },

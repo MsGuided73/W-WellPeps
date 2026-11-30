@@ -32,11 +32,17 @@ describe('article treatment links', () => {
     }
   });
 
-  test('the GLP-1 articles list the four weight-loss pages and link no drug name in the text', () => {
+  test('the GLP-1 articles list the four weight-loss pages', () => {
     for (const slug of ['semaglutide-vs-tirzepatide', 'oral-vs-injectable-glp1-medications']) {
       expect(treatmentPagesForArticle(slug).map((p) => p.program)).toEqual(Array(4).fill('weight-loss'));
-      expect(mentionLinksForArticle(slug)).toEqual([]);
     }
+  });
+
+  test('daily and as-needed tadalafil each get their own link in the daily vs. on-demand article', () => {
+    const article = seeded.find((a) => a.slug === 'daily-vs-on-demand-ed-medication')!;
+    const { html } = linkFirstMentions(article.body_html, mentionLinksForArticle(article.slug));
+    expect(html).toContain('<a href="/sexual-wellness/sildenafil-as-needed/">Sildenafil</a> and <a href="/sexual-wellness/tadalafil-as-needed/">tadalafil</a>');
+    expect(html).toContain('<a href="/sexual-wellness/tadalafil-daily/">Daily tadalafil</a>');
   });
 
   test('an article with no entry gets nothing', () => {
