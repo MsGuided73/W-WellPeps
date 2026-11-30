@@ -112,6 +112,21 @@ describe('renderBlocks', () => {
     expect(html).toContain('width:25.0%');
     expect(html).toContain('<td class="shade"><p>one</p><p>two</p></td>');
   });
+  test('a table cell that names an article links to that article’s heading', () => {
+    const html = renderBlocks([
+      { t: 'table', rows: [['Product', 'What to read'], ['Sermorelin', 'Sections 1 to 15 and Article A'], ['Other', 'Article Z']] },
+      { t: 'h2', text: 'Article A. Sermorelin injection' },
+      { t: 'p', text: 'See Article A.' },
+      // The acknowledgment form repeats the heading; the table links to the first one.
+      { t: 'h2', text: 'Article A. Sermorelin injection' },
+    ]);
+    expect(html).toContain('<td><p>Sections 1 to 15 and <a href="#article-a-sermorelin-injection">Article A</a></p></td>');
+    expect(html).toContain('<h3 id="article-a-sermorelin-injection">');
+    expect(html).toContain('<h3 id="article-a-sermorelin-injection-2">');
+    // No such article: left as text. Outside a table: left as text.
+    expect(html).toContain('<td><p>Article Z</p></td>');
+    expect(html).toContain('<p>See Article A.</p>');
+  });
   test('an empty table and page breaks produce nothing', () => {
     expect(renderBlocks([{ t: 'table', rows: [] }, { t: 'pagebreak' }])).toBe('');
   });

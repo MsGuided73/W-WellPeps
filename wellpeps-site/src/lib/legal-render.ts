@@ -90,13 +90,36 @@ export function outline(blocks: readonly Block[]): OutlineItem[] {
   return out;
 }
 
-function tableHtml(b: Extract<Block, { t: 'table' }>): string {
+/**
+ * Where each lettered article of a safety page starts: "A" -> the id of the heading "Article A. Sermorelin
+ * injection". A page that repeats its article headings (the acknowledgment form in Part 2) keeps the first.
+ * Ids match the ones renderBlocks writes.
+ */
+export function articleAnchors(blocks: readonly Block[]): Map<string, string> {
+  const used = new Set<string>();
+  const anchors = new Map<string, string>();
+  for (const b of blocks) {
+    if (b.t !== 'h1' && b.t !== 'h2' && b.t !== 'h3') continue;
+    const id = slugify(b.text, used);
+    const letter = /^Article ([A-Z])\./.exec(b.text.replace(/\*\*|\*/g, ''))?.[1];
+    if (letter && !anchors.has(letter)) anchors.set(letter, id);
+  }
+  return anchors;
+}
+
+/** "Sections 1 to 15 and Article A" with "Article A" linked to that article, when the page has one. */
+function linkArticles(html: string, anchors: ReadonlyMap<string, string>): string {
+  return html.replace(/\bArticle ([A-Z])\b/g, (text, letter: string) => (anchors.has(letter) ? `<a href="#${anchors.get(letter)}">${text}</a>` : text));
+}
+
+function tableHtml(b: Extract<Block, { t: 'table' }>, anchors: ReadonlyMap<string, string>): string {
   const rows = b.rows;
   if (rows.length === 0) return '';
   const total = (b.widths ?? []).reduce((a, n) => a + n, 0);
   const cols = b.widths && total > 0 ? `<colgroup>${b.widths.map((w) => `<col style="width:${((w / total) * 100).toFixed(1)}%">`).join('')}</colgroup>` : '';
+  // A table cell that names an article ("What to read: ... Article A") links to it, so a reader need not hunt for it.
   const cell = (c: string, tag: 'th' | 'td', first: boolean) =>
-    `<${tag}${first && b.shade && tag === 'td' ? ' class="shade"' : ''}>${String(c).split('\n').map((l) => `<p>${renderInline(l)}</p>`).join('')}</${tag}>`;
+    `<${tag}${first && b.shade && tag === 'td' ? ' class="shade"' : ''}>${String(c).split('\n').map((l) => `<p>${linkArticles(renderInline(l), anchors)}</p>`).join('')}</${tag}>`;
   const head = b.header !== false ? `<thead><tr>${rows[0].map((c) => cell(c, 'th', false)).join('')}</tr></thead>` : '';
   const body = (b.header !== false ? rows.slice(1) : rows).map((r) => `<tr>${r.map((c, i) => cell(c, 'td', i === 0)).join('')}</tr>`).join('');
   return `<div class="ld-table"><table>${cols}${head}<tbody>${body}</tbody></table></div>`;
@@ -105,6 +128,7 @@ function tableHtml(b: Extract<Block, { t: 'table' }>): string {
 /** The whole document body as HTML. Headings are demoted one level (the page title is the h1). */
 export function renderBlocks(blocks: readonly Block[]): string {
   const used = new Set<string>();
+  const anchors = articleAnchors(blocks);
   const out: string[] = [];
   let list: { level: number; text: string }[] = [];
   const flushList = () => {
@@ -133,7 +157,7 @@ export function renderBlocks(blocks: readonly Block[]): string {
         break;
       case 'check': out.push(`<p class="ld-check"><span aria-hidden="true">☐</span> ${renderInline(b.text)}</p>`); break;
       case 'sign': out.push(`<div class="ld-sign">${b.labels.map((l) => `<div><span>${renderInline(l)}:</span><i></i></div>`).join('')}</div>`); break;
-      case 'table': out.push(tableHtml(b)); break;
+      case 'table': out.push(tableHtml(b, anchors)); break;
       case 'pagebreak': break;
     }
   }
