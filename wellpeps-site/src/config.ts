@@ -321,6 +321,11 @@ export const FACEBOOK = {
   url: 'https://www.facebook.com/wellpeps',
 } as const;
 
+/** Official LinkedIn company page. The owner confirmed the address (2026-11-29). */
+export const LINKEDIN = {
+  url: 'https://www.linkedin.com/company/wellpeps',
+} as const;
+
 export const CONTACT_ADDRESS: string = '30 N Gould St., Suite R, Sheridan, WY 82801';
 
 /**
