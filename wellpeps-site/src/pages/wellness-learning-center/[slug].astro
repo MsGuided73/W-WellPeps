@@ -28,6 +28,8 @@ import ArticleTocRail from '../../components/ArticleTocRail.astro';
 import ArticleDiagram from '../../components/ArticleDiagram.astro';
 import { coverForArticle, diagramForArticle } from '../../data/article-heroes';
 import { middleSectionStart, sectionEnd, splitBody } from '../../lib/article-body';
+import { linkFirstMentions } from '../../lib/article-links';
+import { mentionLinksForArticle, treatmentPagesForArticle } from '../../data/article-treatments';
 
 export async function getStaticPaths() {
   const articles = await getArticles();
@@ -68,7 +70,13 @@ const jsonLd = [
   schemaArticle({ path: articlePath, headline: article.title, description: articleDescription, section: article.category.name, published: publishedIso, updated: updatedIso, readingMinutes: article.reading_minutes, image: cover?.src }),
   review && reviewerPerson(review.reviewer),
 ];
-const { html: bodyHtml, toc } = withToc(article.body_html);
+const { html: tocBodyHtml, toc } = withToc(article.body_html);
+/* Treatment pages this article links to (src/data/article-treatments.ts): the first mention of a treatment in
+   the text becomes a link, opening paragraph first, and all of them are listed after the text. */
+const treatmentPages = treatmentPagesForArticle(article.slug);
+const ledeLinked = linkFirstMentions(article.lede_html, mentionLinksForArticle(article.slug));
+const ledeHtml = ledeLinked.html;
+const bodyHtml = linkFirstMentions(tocBodyHtml, ledeLinked.remaining).html;
 /* The sticky side list also links the closing sections, so a reader can jump straight to the medical review. */
 const railEntries = [
   ...toc,
@@ -183,7 +191,7 @@ const assessmentProgram: ProgramSlug | undefined = showSexualTreatments
 
       <article class="article">
 
-        <div class="article__lede" set:html={article.lede_html} />
+        <div class="article__lede" set:html={ledeHtml} />
 
         {toc.length > 1 && (
           <nav class="toc" aria-label="In this article">
@@ -205,6 +213,15 @@ const assessmentProgram: ProgramSlug | undefined = showSexualTreatments
             {segment.after === 'guide' && guide && <GuideArticleCta book={guide} placement="inline" />}
           </>
         ))}
+
+        {treatmentPages.length > 0 && (
+          <p class="treatment-links">
+            <strong>Related WellPeps treatments:</strong>{' '}
+            {treatmentPages.map((page, i) => (
+              <>{i > 0 && ', '}<a href={page.path}>{page.title}</a></>
+            ))}
+          </p>
+        )}
 
         {showTherapies && <PeptideTherapies />}
 
@@ -463,6 +480,15 @@ const assessmentProgram: ProgramSlug | undefined = showSexualTreatments
     border-top: 1px solid #E4EAF2; padding-top: 2.25rem;
   }
 
+  /* ---- Treatment page links, after the text ---- */
+  .treatment-links {
+    margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #E4EAF2;
+    font-size: var(--text-body-size); line-height: 1.6;
+  }
+  .treatment-links strong { color: var(--navy); }
+  /* A name stays on one line: "TB-500" and "MOTS-c" would otherwise break at the hyphen. */
+  .treatment-links a { white-space: nowrap; }
+
   /* ---- Key takeaways ---- */
   .takeaways {
     margin-top: 2.75rem; padding: 1.75rem 2rem;
@@ -533,6 +559,7 @@ const assessmentProgram: ProgramSlug | undefined = showSexualTreatments
     .prose :global(h2) { font-size: 21px; line-height: 1.2; }
     .prose :global(h3) { font-size: 17px; }
     .toc { border-radius: 16px; padding: 12px 14px; }
+    .treatment-links { font-size: 16px; line-height: 1.9; }
     .takeaways { border-radius: 20px; }
     .endcta { flex-direction: column; align-items: stretch; background: var(--ph-t-help); border-radius: 24px; padding: 18px 16px; gap: 12px; }
     .endcta h2 { font-size: 22px; line-height: 1.15; color: var(--ph-ink); }

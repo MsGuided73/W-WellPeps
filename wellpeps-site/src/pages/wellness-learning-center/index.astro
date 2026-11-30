@@ -22,11 +22,18 @@ import { getCategoriesWithArticles, getFeaturedArticles, categoryIcon } from '..
 import GuideRing from '../../components/guides/GuideRing.astro';
 import { EBOOKS } from '../../data/ebooks';
 import { coverForArticle } from '../../data/article-heroes';
+import { PRODUCT_PAGES } from '../../lib/products';
 
 const categories = await getCategoriesWithArticles();
 // Physician-reviewed articles carry the "MD Reviewed" tag on every card and list row (src/data/medical-review.ts).
 const isReviewed = (slug: string) => reviewForArticle(slug) !== undefined;
 const featured = await getFeaturedArticles();
+// Every treatment page by name, grouped by program (SEO audit 2026-11-29): the hub is the indexed page that
+// links to all of them, and the only link the hormone treatments get from the Learning Center.
+const treatmentGroups = [...new Set(PRODUCT_PAGES.map((p) => p.programPath))].map((programPath) => {
+  const pages = PRODUCT_PAGES.filter((p) => p.programPath === programPath);
+  return { path: programPath, name: pages[0].programName, pages };
+});
 const totalArticles = categories.reduce((n, c) => n + c.articles.length, 0);
 // Phone layout (Derek, 2026-11-20): an editorial page. A featured article with a photo, the topics,
 // then the latest articles with thumbnails. A photo comes from the article's cover, else its topic.
@@ -218,6 +225,23 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
             </ul>
           </details>
         ))}
+      </section>
+
+      <section class="lc-treatments" aria-labelledby="lc-treatments-h">
+        <h2 class="lc-treatments__title" id="lc-treatments-h">Treatments</h2>
+        <p class="lc-treatments__lede">Every treatment is prescribed only if a licensed clinician finds it appropriate for you.</p>
+        <ul class="lc-treatments__groups">
+          {treatmentGroups.map((group) => (
+            <li>
+              <a class="lc-treatments__program" href={group.path}>{group.name}</a>
+              <ul class="lc-treatments__list">
+                {group.pages.map((page) => (
+                  <li><a href={page.path}>{page.title}</a></li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {latest.length > 0 && (
@@ -541,6 +565,22 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
     .lc-cat__list { padding-left: 1.4rem; }
   }
 
+  /* ---- Treatments: every treatment page by name ---- */
+  .lc-treatments { margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+  .lc-treatments__title { font-size: var(--text-h3); color: var(--navy); }
+  .lc-treatments__lede { margin-top: 0.45rem; font-size: var(--text-body-size); color: var(--text-muted, #5A6B80); }
+  .lc-treatments__groups {
+    list-style: none; padding: 0; margin: 1.25rem 0 0;
+    display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  }
+  .lc-treatments__program {
+    display: block; margin-bottom: 0.4rem;
+    font-family: var(--font-serif); font-weight: 600; font-size: var(--text-card-title); color: var(--navy);
+  }
+  .lc-treatments__program:hover { color: var(--blue); }
+  .lc-treatments__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+  .lc-treatments__list a { font-size: var(--text-body-size); line-height: 1.45; }
+
   /* ---- Search results ---- */
   .lc-results__title { font-size: var(--text-h3); color: var(--navy); margin-bottom: 0.9rem; }
   .lc-results__list {
@@ -636,6 +676,13 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
     .lc-library { gap: 6px; margin-bottom: 22px; }
     .lc-cat__row { min-height: 56px; padding: 8px 12px; }
     .lc-cat__icon { width: 36px; height: 36px; }
+    .lc-treatments { margin: 0 0 22px; }
+    .lc-treatments__title { font-size: 21px; color: var(--ph-ink); }
+    .lc-treatments__lede { font-size: 14px; color: var(--ph-body); }
+    .lc-treatments__groups { grid-template-columns: 1fr 1fr; gap: 16px 14px; margin-top: 12px; }
+    .lc-treatments__program { font-size: 16px; color: var(--ph-ink); }
+    .lc-treatments__list { gap: 0; }
+    .lc-treatments__list a { display: flex; align-items: center; min-height: 44px; font-size: 15px; line-height: 1.3; }
     .lc-cta { flex-direction: column; align-items: stretch; background: var(--ph-t-help); border-radius: 24px; padding: 18px 16px; gap: 10px; }
     .lc-cta__mark { display: none; }
     .lc-cta__text { flex: none; }
