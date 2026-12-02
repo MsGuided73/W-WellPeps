@@ -8,6 +8,8 @@ import Icon from '../components/Icon.astro';
 import { HORMONE_PAGES } from '../data/hormone';
 import { breadcrumbs } from '../lib/seo/schema';
 const jsonLd = [breadcrumbs([{ name: 'Hormone Therapy', path: '/hormone-optimization/' }])];
+// Cents only when there are any: $147.50, but $169.
+const money = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 // Phone treatment list: every product on both pages, priced ones first ("From $X/mo"), the rest Coming soon.
 const treatments = HORMONE_PAGES.flatMap((p) =>
   p.products.items.map((item) => {
@@ -15,7 +17,7 @@ const treatments = HORMONE_PAGES.flatMap((p) =>
     return {
       name: item.name,
       who: p.audience === 'men’s' ? 'Men' : 'Women',
-      price: prices.length ? `From $${Math.min(...prices)}/mo` : 'Coming soon',
+      price: prices.length ? `From $${money(Math.min(...prices))}/mo` : 'Coming soon',
       priced: prices.length > 0,
       href: `${p.path}#ph-treatments`,
       image: item.image,
