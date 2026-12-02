@@ -139,6 +139,8 @@ export const PRODUCT_LINKS = {
   'oral-micronized-progesterone': { program: 'womens-hormone-therapy', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/WLP-PRD-GKKACS?checkoutFlow=intake_first' },
   // Estradiol Transdermal Patches, 8 patches (1 month), $199.
   'estradiol-transdermal-patches': { program: 'womens-hormone-therapy', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/EfujuAhcU9qgWQ36oEI3?checkoutFlow=intake_first' },
+  // Vaginal Estradiol Cream, $147 (owner, 2026-12-02: active in GEN Health).
+  'vaginal-estradiol-cream': { program: 'womens-hormone-therapy', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/WLP-PRD-PXY6YZ?checkoutFlow=intake_first' },
   // mens-hormone-therapy (owner, 2026-11-21): hCG, 1 month, $499. Live with safety page A18 (Testosterone and hCG).
   hcg: { program: 'mens-hormone-therapy', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/WLP-PRD-WNVXM7?checkoutFlow=intake_first' },
   // mens-hormone-therapy (owner, 2026-11-21): Testosterone Cream, $145/month. Live with safety page A18.
@@ -192,6 +194,8 @@ export const LIVE_PRODUCTS: readonly (keyof typeof PRODUCT_LINKS)[] = [
   // Live 2026-11-21 (owner): Women's Hormone Therapy, safety page A20 approved by Dr. Yirga.
   'estradiol-transdermal-patches',
   'oral-micronized-progesterone',
+  // Live 2026-12-02 (owner): Vaginal Estradiol Cream, $147.
+  'vaginal-estradiol-cream',
   // Live 2026-11-21 (owner): Testosterone Cream and hCG, safety page A18.
   'hcg',
   'testosterone-cream',

@@ -444,6 +444,8 @@ export const womensHormone: HormonePage = {
           'Vaginal estradiol cream delivers estrogen locally and may be prescribed for menopause-related vaginal dryness, irritation, or painful intercourse, on its own or alongside systemic hormone therapy.',
         methodOfUse: 'Vaginal Cream',
         features: ['Applied locally, as prescribed', 'May be prescribed alone or with other therapy', 'Dose set by your provider'],
+        // Owner, 2026-12-02: active in GEN Health (WLP-PRD-PXY6YZ) at $147.
+        price: '147',
       },
     ],
   },

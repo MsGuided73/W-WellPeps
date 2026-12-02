@@ -18,9 +18,11 @@ const fromPrice = (path: string) => {
   const n = p && startingPrice(p);
   return n === undefined ? undefined : `From $${n}/mo`;
 };
+// Cents only when there are any: $147.50, but $169.
+const money = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 const hormoneFrom = (items: { price?: string }[]) => {
   const prices = items.map((i) => Number(i.price)).filter((n) => Number.isFinite(n) && n > 0);
-  return prices.length ? `From $${Math.min(...prices)}/mo` : 'Coming soon';
+  return prices.length ? `From $${money(Math.min(...prices))}/mo` : 'Coming soon';
 };
 
 const programs = [
