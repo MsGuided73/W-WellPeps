@@ -164,10 +164,11 @@ export const peptidesPage: PeptidesPage = {
         // PRODUCT_LINKS keys 'mots-c' and 'mots-c-3-month'.
         // 1 month only for now (owner, 2026-11-21): the 3-month GEN Health products are not created yet. Restore the
         // plans below (and drop `price`) when they are, adding the 3-month price and its PRODUCT_LINKS key.
-        price: '157.50',
+        // $157/month (owner, 2026-12-02; was $157.50).
+        price: '157',
         // plans: [
-        //   // Live 2026-11-21 (owner): $157.50/month with its GEN Health link.
-        //   { label: '1 month', priceUnit: '/month', product: 'MOTS-c', price: '157.50' },
+        //   // Live 2026-11-21 (owner): $157/month with its GEN Health link.
+        //   { label: '1 month', priceUnit: '/month', product: 'MOTS-c', price: '157' },
         //   { label: '3 months', priceUnit: '/3 months', product: 'MOTS-c 3 Month', renewal: 'Renews every 3 months, cancel anytime.' },
         // ],
       },
