@@ -15,10 +15,19 @@
  * health-topic pages only after the separate second consent (the gate in src/lib/privacy/).
  *
  * One thing stays closed on purpose. Curve's start-up settings can also name an extra script on ANY
- * host (`scriptUrl`) or inline code (`inlineCode`). Admitting those would mean `script-src *` or
- * `'unsafe-inline'`, which switches off the policy's protection against injected script on every
- * page, not just for Curve. Neither was configured for this site on 2026-11-13. If Curve needs one,
- * add that exact host here and in nginx.conf.template.
+ * host (`scriptUrl`) or inline code (`inlineCode`). Admitting those in general would mean
+ * `script-src *` or `'unsafe-inline'`, which switches off the policy's protection against injected
+ * script on every page, not just for Curve. If Curve needs an extra host, add that exact host here
+ * and in nginx.conf.template.
+ *
+ * OWNER DECISION, 2026-12-04: ONE inline script from Curve's settings is admitted, by its exact
+ * SHA-256 (CURVE_LINK_SCRIPT_HASH below). It is the "WellPeps sidecar": on a click it adds a short
+ * code (`source=cv...`) to links that go to a product page on portal.wellpeps.com, so a GEN Health
+ * order can be matched to the advert that led to it, and at opt-out it withdraws the codes this
+ * browser was given. A hash admits that exact text and nothing else: if Curve changes one character
+ * the browser blocks it again until the new hash is put here. The script was captured from the live
+ * site on 2026-12-04, hashed and read before this value was added. Curve posts the new source and
+ * hash before publishing a change; read the new script before swapping the value.
  */
 export const CURVE_ORIGIN = 'https://t.curvecompliance.com';
 /** Curve's fallback backend (used if t.js is served from there). */
@@ -27,6 +36,12 @@ export const CURVE_FALLBACK_ORIGIN = 'https://complytrack-be-production.up.railw
 export const AMAZON_ADS_ORIGIN = 'https://c.amazon-adsystem.com';
 
 export const TRACKER_SCRIPT_SOURCES = [CURVE_ORIGIN, CURVE_FALLBACK_ORIGIN, AMAZON_ADS_ORIGIN];
+
+/** Curve's link script ("WellPeps sidecar", revision of 2026-12-03), admitted by exact hash. See the header. */
+export const CURVE_LINK_SCRIPT_HASH = "'sha256-6nnx85ounk1RFXm2cYvj9SarIYbglbUhLLUphwGnzow='";
+
+/** Inline scripts the policy admits, each by exact hash. Never 'unsafe-inline'. */
+export const TRACKER_SCRIPT_HASHES = [CURVE_LINK_SCRIPT_HASH];
 
 export const TRACKER_CONNECT_SOURCES = [CURVE_ORIGIN, CURVE_FALLBACK_ORIGIN];
 

@@ -9,13 +9,13 @@
   },
   {
    "t": "p",
-   "text": "**Effective date:** October 6, 2026  |  **Version:** 1.1  |  **Last updated:** November 13, 2026",
+   "text": "**Effective date:** October 6, 2026  |  **Version:** 1.2  |  **Last updated:** December 4, 2026",
    "italic": false,
    "align": null
   },
   {
    "t": "callout",
-   "text": "**Summary**\n• wellpeps.com sets two essential cookies: one if you enter the preview password, and one that remembers your privacy choices if you make any. Neither tracks you.\n• We use one optional tool, and only if you say yes: Curve Compliance, which measures whether our adverts on Google and Meta led to a visit or a sign-up (Section 3.4). It records what visitors do on our pages, never who they are: your name, email address and other details that identify you are never released to Curve or to advertisers. We do not show adverts on wellpeps.com. We do not use analytics or social media tools.\n• Our text fonts are served from wellpeps.com itself, so loading them does not contact any other company.\n• We ask for your permission before any tool that is not essential runs. Nothing loads before you say yes, except our own anonymous usage statistics, which set no cookie and keep no identifier and which you can turn off (Section 4).\n• The health assessment, checkout and patient portal at portal.wellpeps.com have their own cookies (Section 3.6).\n• To make or change a choice, use Your Privacy Choices in the footer.",
+   "text": "**Summary**\n• wellpeps.com sets two essential cookies: one if you enter the preview password, and one that remembers your privacy choices if you make any. Neither tracks you.\n• We use one optional tool, and only if you say yes: Curve Compliance, which measures whether our adverts on Google and Meta led to a visit or a sign-up (Section 3.4). It records what visitors do on our pages, never who they are: your name, email address and other details that identify you are never released to Curve or to advertisers. If you say yes and then start an order, Curve also learns that an order was started and paid for, so we can tell which adverts led to one. Section 3.4 explains how. We do not show adverts on wellpeps.com. We do not use analytics or social media tools.\n• Our text fonts are served from wellpeps.com itself, so loading them does not contact any other company.\n• We ask for your permission before any tool that is not essential runs. Nothing loads before you say yes, except our own anonymous usage statistics, which set no cookie and keep no identifier and which you can turn off (Section 4).\n• The health assessment, checkout and patient portal at portal.wellpeps.com have their own cookies (Section 3.6).\n• To make or change a choice, use Your Privacy Choices in the footer.",
    "kind": "info"
   },
   {
@@ -208,9 +208,9 @@
      "Curve Compliance (conversion measurement tag)",
      "Curve Compliance, Inc. Loaded from t.curvecompliance.com, or Curve’s backup address complytrack-be-production.up.railway.app. For Amazon adverts it may also load Amazon’s advert code from c.amazon-adsystem.com.",
      "Advertising (measurement only).",
-     "Tells us which of our adverts on Google and Meta led to a visit or a sign-up. Curve removes health details on its own servers and then sends conversion events, without your name or contact details, to Meta and Google.",
-     "The pages you view on wellpeps.com and their titles, the page you came from, your clicks and scrolling, time on the page, that a form was submitted (never what you typed: our forms and the AI assistant are excluded from recording), the advert codes in the link that brought you here, depending on Curve’s settings a recording of how you move through a page and pictures of pages, and a random identifier for your browser that the tool works out from browser settings. The identifier is not your name, email address or account. It saves these in your browser’s local storage (names beginning complytrack_, and phi_tracker_state, curve_exclude and ct_exp) and may set the cookies _ct_xd, _ct_xd2, _ct_rst, _ct_vid and _ct_bt.",
-     "In your browser: until you turn the tool off in Your Privacy Choices, which deletes them, or you clear your browser data. The _ct_xd cookie lasts 30 minutes. On Curve’s servers: [retention period to be confirmed with Curve]."
+     "Tells us which of our adverts on Google and Meta led to a visit or a sign-up. Curve removes health details on its own servers and then sends conversion events, without your name or contact details, to Meta and Google. If you click a \"See If You Qualify\" link while the tool is on, it adds a one-time code to that link. Our platform provider hands the code back to Curve when an order is started and when it is paid for. Curve then reports up to three events to Meta: that the link was clicked, that checkout was started, and that a purchase was made.",
+     "The pages you view on wellpeps.com and their titles, the page you came from, your clicks and scrolling, time on the page, that a form was submitted (never what you typed: our forms and the AI assistant are excluded from recording), the advert codes in the link that brought you here, depending on Curve’s settings a recording of how you move through a page and pictures of pages, and a random identifier for your browser that the tool works out from browser settings. The identifier is not your name, email address or account. It saves these in your browser’s local storage (names beginning complytrack_, and phi_tracker_state, curve_exclude and ct_exp) and may set the cookies _ct_xd, _ct_xd2, _ct_rst, _ct_vid and _ct_bt. When you click a \"See If You Qualify\" link, it also saves a one-time link code (it begins \"cv\") in your browser’s local storage under the name curve_wellpeps_codes (up to 20 codes). If you go on to order, Curve receives an order notice from our platform provider with that code: the order’s and the patient record’s reference numbers, the product and its price, the order status and the time. The notice does not contain your name, email address, phone number, date of birth or address. Curve discards any order notice that arrives without a valid code.",
+     "In your browser: until you turn the tool off in Your Privacy Choices or clear your browser data. Turning it off deletes the tool’s stored items and cancels your link codes at Curve, so an order placed afterwards is not reported. The list of codes is removed once Curve confirms each one is cancelled. The _ct_xd cookie lasts 30 minutes. On Curve’s servers: [retention period to be confirmed with Curve]."
     ]
    ],
    "widths": [
@@ -232,7 +232,13 @@
   },
   {
    "t": "p",
-   "text": "**Your identity stays private.** Curve records actions, not identities. It sees what happens on our pages: the pages viewed, clicks and scrolling and, depending on its settings, a recording of the visit and pictures of pages. All of it is linked only to a random identifier for your browser. We never give Curve or any advertiser your name, email address, phone number or anything else that says who you are, and Curve works for us under a business associate agreement that requires it to protect what it collects. Our forms and the AI assistant are excluded from recording, so what you type is never captured. One thing to know: if you came to us from an advert, Curve’s report to Google or Meta includes that advert’s click code, which lets that company credit its own advert.",
+   "text": "**Your identity stays private.** Curve records actions, not identities. It sees what happens on our pages: the pages viewed, clicks and scrolling and, depending on its settings, a recording of the visit and pictures of pages. What Curve collects on our pages is linked only to a random identifier for your browser. Order notices (see \"Orders\" below) also carry the order’s reference numbers. We never give Curve or any advertiser your name, email address, phone number or anything else that says who you are, and Curve works for us under a business associate agreement that requires it to protect what it collects. Our forms and the AI assistant are excluded from recording, so what you type is never captured. One thing to know: if you came to us from an advert, Curve’s report to Google or Meta includes that advert’s click code, which lets that company credit its own advert.",
+   "italic": false,
+   "align": null
+  },
+  {
+   "t": "p",
+   "text": "**Orders.** If the tool is on and you click \"See If You Qualify\", Curve can connect that click to an order you later place on portal.wellpeps.com. What Curve passes to Meta is limited to: the kind of event (link clicked, checkout started or purchase made), the time, our website address without the page, the random browser identifier, your browser type and, if you came from a Meta advert, that advert’s click code. It does not pass on the product, the price, or your name or contact details. If you never said yes, or you turned the tool off before clicking, no code is added and nothing about your order is reported.",
    "italic": false,
    "align": null
   },
@@ -281,7 +287,7 @@
   },
   {
    "t": "p",
-   "text": "The health assessment, intake forms, checkout and patient portal run on portal.wellpeps.com. Our technology platform provider operates that site for us. It uses cookies and similar tools to keep you signed in, protect your session and run its tools.",
+   "text": "The health assessment, intake forms, checkout and patient portal run on portal.wellpeps.com. Our technology platform provider operates that site for us. It uses cookies and similar tools to keep you signed in, protect your session and run its tools. If you arrive from a \"See If You Qualify\" link that carries a Curve link code (Section 3.4), our platform provider keeps the code with your order and returns it to Curve when the order is started and paid for. Curve’s tag does not run on portal.wellpeps.com.",
    "italic": false,
    "align": null
   },
@@ -313,7 +319,7 @@
   },
   {
    "t": "p",
-   "text": "Some pages could show that you have, or are looking into, a health condition or treatment. On these pages we will not use advertising tools unless you also give a second, separate consent to advertising on these pages. \"Accept all\" does not include it. If you give it, advertising companies can learn that you visited pages about health topics; our vendor removes the names of conditions and treatments before anything is shared. We will not use analytics tools on these pages either, unless you have also given the separate consent that the Consumer Health Data Privacy Policy describes. Our anonymous usage statistics (Section 4) run on these pages too unless you turn them off. Even on these pages, nothing recorded is ever tied to your identity, and your name and contact details are never released. These pages are:",
+   "text": "Some pages could show that you have, or are looking into, a health condition or treatment. On these pages we will not use advertising tools unless you also give a second, separate consent to advertising on these pages. \"Accept all\" does not include it. If you give it, advertising companies can learn that you visited pages about health topics; our vendor removes the names of conditions and treatments before anything is shared. We will not use analytics tools on these pages either, unless you have also given the separate consent that the Consumer Health Data Privacy Policy describes. Our anonymous usage statistics (Section 4) run on these pages too unless you turn them off. Even on these pages, your name and contact details are never released, and nothing sent to an advertising company says who you are. These pages are:",
    "italic": false,
    "align": null
   },

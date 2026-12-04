@@ -37,7 +37,8 @@
 # Content-Security-Policy. One line on purpose: nginx would keep a line break
 # inside a quoted value and send it in the header. Directive by directive:
 #   default-src 'self'          anything not listed below: same origin only.
-#   script-src 'self' https://t.curvecompliance.com
+#   script-src 'self' 'sha256-6nnx...Gnzow='
+#              https://t.curvecompliance.com
 #              https://complytrack-be-production.up.railway.app
 #              https://c.amazon-adsystem.com
 #                               our own bundled files under /_astro/, plus the
@@ -47,9 +48,13 @@
 #                               2026-11-17: Curve runs IN FULL under its BAA, so
 #                               its whole host, its fallback host and the Amazon
 #                               Ads loader it can use are admitted (see
-#                               scripts/lib/tracker-sources.mjs). Still no
-#                               'unsafe-inline' and no 'unsafe-eval', so an
-#                               injected <script> or onclick= cannot run. JSON
+#                               scripts/lib/tracker-sources.mjs). Owner,
+#                               2026-12-04: ONE inline script is admitted by
+#                               its exact SHA-256, Curve's link script, which
+#                               adds a code to portal product links on click
+#                               (tracker-sources.mjs has the detail). Still no
+#                               'unsafe-inline' and no 'unsafe-eval', so any
+#                               other injected <script> or onclick= cannot run. JSON
 #                               data blocks (type="application/json") are not
 #                               script and are unaffected.
 #   style-src 'self'            stylesheets are external files (no <style>).
@@ -85,7 +90,7 @@
 #                               X-Frame-Options DENY for older browsers.
 #   upgrade-insecure-requests   any stray http:// subresource is fetched as https.
 map $uri $wp_csp {
-    default "default-src 'self'; script-src 'self' https://t.curvecompliance.com https://complytrack-be-production.up.railway.app https://c.amazon-adsystem.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://static.legitscript.com data:; font-src 'self'; connect-src 'self' https://kwgwbupqzpusydzflyvi.supabase.co https://t.curvecompliance.com https://complytrack-be-production.up.railway.app; frame-src https://t.curvecompliance.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
+    default "default-src 'self'; script-src 'self' 'sha256-6nnx85ounk1RFXm2cYvj9SarIYbglbUhLLUphwGnzow=' https://t.curvecompliance.com https://complytrack-be-production.up.railway.app https://c.amazon-adsystem.com; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' https://static.legitscript.com data:; font-src 'self'; connect-src 'self' https://kwgwbupqzpusydzflyvi.supabase.co https://t.curvecompliance.com https://complytrack-be-production.up.railway.app; frame-src https://t.curvecompliance.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests";
 }
 
 # Permissions-Policy: nothing on the page may use these browser features, and
