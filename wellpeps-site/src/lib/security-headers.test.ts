@@ -29,7 +29,7 @@ import {
   responseScopes,
 } from '../../scripts/lib/nginx-conf.mjs';
 import { createNginxEmulator } from '../../scripts/lib/nginx-emulator.mjs';
-import { TRACKER_ADMITTED, TRACKER_CONNECT_SOURCES, TRACKER_FRAME_SOURCES, TRACKER_HOSTS, TRACKER_IMG_SOURCES, TRACKER_SCRIPT_SOURCES } from '../../scripts/lib/tracker-sources.mjs';
+import { CURVE_LINK_SCRIPT_HASH, TRACKER_ADMITTED, TRACKER_CONNECT_SOURCES, TRACKER_FRAME_SOURCES, TRACKER_HOSTS, TRACKER_IMG_SOURCES, TRACKER_SCRIPT_HASHES, TRACKER_SCRIPT_SOURCES } from '../../scripts/lib/tracker-sources.mjs';
 import { CONSENT_LOG_ENDPOINT, PRIVACY_REQUEST_ENDPOINT } from './privacy/config';
 import { NOTIFY_ENDPOINT } from './notify';
 import { productionTrackers } from './privacy/registry';
@@ -141,7 +141,7 @@ describe('Content-Security-Policy', () => {
 
   test('scripts are same-origin plus the advertising tool hosts, styles same-origin only, with no inline escape hatch', () => {
     const policy = parseCsp(csp());
-    expect(policy['script-src']).toEqual(["'self'", ...TRACKER_SCRIPT_SOURCES]);
+    expect(policy['script-src']).toEqual(["'self'", ...TRACKER_SCRIPT_HASHES, ...TRACKER_SCRIPT_SOURCES]);
     expect(policy['style-src']).toEqual(["'self'"]);
     expect(policy['default-src']).toEqual(["'self'"]);
     expect(policy['object-src']).toEqual(["'none'"]);
@@ -169,6 +169,8 @@ describe('Content-Security-Policy', () => {
       ['an extra script host', base().replace("script-src 'self'", "script-src 'self' https://tracker.example")],
       ['an extra frame host', base().replace('frame-src', 'frame-src https://tracker.example')],
       ['a listed vendor host removed from connect-src', base().replace(' https://complytrack-be-production.up.railway.app;', ';')],
+      ['an inline script hash tracker-sources.mjs does not list', base().replace("script-src 'self'", "script-src 'self' 'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='")],
+      ['the listed script hash in another directive', base().replace("style-src 'self';", `style-src 'self' ${TRACKER_SCRIPT_HASHES[0]};`)],
       ['unsafe-eval', base().replace("script-src 'self'", "script-src 'self' 'unsafe-eval'")],
       ['framing allowed', base().replace("frame-ancestors 'none'", "frame-ancestors 'self'")],
       ['no upgrade directive', base().replace('; upgrade-insecure-requests', '')],
@@ -217,7 +219,11 @@ describe('the policy admits everything the advertising tool can do', () => {
     expect(admits(policy()['frame-src'], 'https://t.curvecompliance.com/amazon-ads/sandbox.html')).toBe(true);
   });
 
-  test('inline script stays blocked, so Curve settings that inject inline code cannot run', () => {
+  test('inline script stays blocked except the one link script admitted by exact hash', () => {
+    const inline = policy()['script-src'].filter((s) => s.startsWith("'") && s !== "'self'");
+    expect(inline).toEqual(TRACKER_SCRIPT_HASHES);
+    expect(TRACKER_SCRIPT_HASHES).toEqual([CURVE_LINK_SCRIPT_HASH]);
+    expect(CURVE_LINK_SCRIPT_HASH).toMatch(/^'sha256-[A-Za-z0-9+/]{43}='$/);
     expect(policy()['script-src']).not.toContain("'unsafe-inline'");
   });
 

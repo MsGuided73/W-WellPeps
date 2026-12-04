@@ -76,7 +76,7 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
     description: 'How WellPeps collects, uses and shares consumer health data that HIPAA does not cover, and your rights under Washington and Nevada health privacy laws.', approved: true, effective: 'October 6, 2026', updated: 'October 19, 2026' },
   { id: 'A4', path: 'cookie-notice', title: 'Cookie and Tracking Technologies Notice', label: 'Cookie Notice', group: 'site',
     blurb: 'What the site stores and loads, and the consent-first rule for any analytics or advertising.',
-    description: 'What the WellPeps website stores and loads in your browser, and our consent-first rule: analytics and advertising tools stay off unless you allow them.', approved: true, version: '1.1', effective: 'October 6, 2026', updated: 'November 17, 2026' },
+    description: 'What the WellPeps website stores and loads in your browser, and our consent-first rule: analytics and advertising tools stay off unless you allow them.', approved: true, version: '1.2', effective: 'October 6, 2026', updated: 'December 4, 2026' },
   { id: 'A5', path: 'legal-review/your-privacy-choices', title: 'Your Privacy Choices', label: 'Your Privacy Choices', group: 'site', existing: '/your-privacy-choices',
     blurb: 'How to opt out, limit use, withdraw consent and make a request; how Global Privacy Control is honored.' },
   { id: 'A6', path: 'notice-of-privacy-practices', title: 'Notice of Privacy Practices', label: 'Notice of Privacy Practices', group: 'site',

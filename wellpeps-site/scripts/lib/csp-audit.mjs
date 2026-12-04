@@ -5,15 +5,16 @@
  */
 import { parseCsp } from './nginx-conf.mjs';
 import { IMAGE_HOSTS } from './image-hosts.mjs';
-import { TRACKER_CONNECT_SOURCES, TRACKER_FRAME_SOURCES, TRACKER_IMG_SOURCES, TRACKER_SCRIPT_SOURCES } from './tracker-sources.mjs';
+import { TRACKER_CONNECT_SOURCES, TRACKER_FRAME_SOURCES, TRACKER_IMG_SOURCES, TRACKER_SCRIPT_HASHES, TRACKER_SCRIPT_SOURCES } from './tracker-sources.mjs';
 
 const KEYWORDS = new Set(["'self'", "'none'", "'unsafe-inline'", "'unsafe-eval'", "'unsafe-hashes'", "'strict-dynamic'", "'wasm-unsafe-eval'"]);
 
 /** Directives that must be exactly this list of sources. */
 const EXACT = {
   'default-src': ["'self'"],
-  // Our own bundled files, plus the consent-gated advertising tool's hosts (tracker-sources.mjs; owner, 2026-11-17).
-  'script-src': ["'self'", ...TRACKER_SCRIPT_SOURCES],
+  // Our own bundled files, the one inline script admitted by exact hash (owner, 2026-12-04), and the
+  // consent-gated advertising tool's hosts (owner, 2026-11-17). All three lists live in tracker-sources.mjs.
+  'script-src': ["'self'", ...TRACKER_SCRIPT_HASHES, ...TRACKER_SCRIPT_SOURCES],
   'style-src': ["'self'"],
   // Our own images plus the LegitScript seal, which must be LegitScript's live file (image-hosts.mjs).
   'img-src': ["'self'", ...IMAGE_HOSTS, ...TRACKER_IMG_SOURCES],
@@ -71,6 +72,8 @@ export function auditCsp(csp, allowedConnectOrigins) {
   const vendorSources = new Set([...TRACKER_SCRIPT_SOURCES, ...TRACKER_CONNECT_SOURCES, ...TRACKER_FRAME_SOURCES]);
   for (const [directive, sources] of Object.entries(policy)) {
     for (const src of sources) {
+      // An exact script hash listed in tracker-sources.mjs. Hashes are case-sensitive, so compare as written.
+      if (directive === 'script-src' && TRACKER_SCRIPT_HASHES.includes(src)) continue;
       const lower = src.toLowerCase();
       const isListedImageScheme = directive === 'img-src' && TRACKER_IMG_SOURCES.includes(lower);
       if (lower === '*' || lower.includes('*')) problems.push(`CSP ${directive} contains a wildcard: ${src}`);
