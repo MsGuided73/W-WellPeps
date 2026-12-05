@@ -17,6 +17,7 @@
  * See docs/compliance/reviews/2026-09-18-page-peptides.md F15.
  */
 import { VIAL_ALT, peptideProducts, peptideProductsIntro } from '../../data/peptide';
+import { productPath } from '../../lib/products';
 
 const IMG = '/images/peptide-therapies';
 
@@ -120,7 +121,7 @@ const therapies = CARD_ORDER.map((name) => {
               </li>
             ))}
           </ul>
-          <a href="/healthy-aging" class="tcard__cta">Learn More<span class="visually-hidden"> about {t.name}</span></a>
+          <a href={productPath('healthy-aging', t.name)} class="tcard__cta">Learn More<span class="visually-hidden"> about {t.name}</span></a>
         </div>
       </article>
     ))}

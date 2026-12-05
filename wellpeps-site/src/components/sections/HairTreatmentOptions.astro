@@ -12,6 +12,7 @@
  * shots, matching how ProductCard treats the same images.
  */
 import { hairProducts } from '../../data/hair';
+import { productPath } from '../../lib/products';
 
 interface Plan {
   name: string;
@@ -65,7 +66,7 @@ const plans: Plan[] = hairProducts.map((p) => ({
               </li>
             ))}
           </ul>
-          <a href="/hair-restoration" class="hocard__cta">Learn More<span class="visually-hidden"> about {p.name}</span></a>
+          <a href={productPath('hair-restoration', p.name)} class="hocard__cta">Learn More<span class="visually-hidden"> about {p.name}</span></a>
         </div>
       </article>
     ))}
