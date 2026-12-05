@@ -24,12 +24,8 @@
  * this button can be counted. Only that label is ever reported, never the program,
  * the text or the link. See src/lib/analytics/README.md.
  */
-import { createHash } from 'node:crypto';
 import Icon from './Icon.astro';
-import { CHECKOUT_LOCKED } from '../config';
-import lockFile from '../data/checkout-lock.json';
 import { ASSESSMENT_CTA_LABEL, phoneTreatmentsHref, resolveCta, toProductKey, type ProgramSlug } from '../lib/cta';
-import { isLinked } from '../lib/links';
 
 interface Props {
   program?: ProgramSlug;
@@ -46,32 +42,20 @@ const { program, product, class: className, arrow = false, comingSoon = false, .
 const resolved = resolveCta(program, product && toProductKey(product));
 const cta = comingSoon ? { ...resolved, isComingSoon: true } : resolved;
 
-// Checkout lock (CHECKOUT_LOCKED in src/config.ts): the real link stays out of
-// the page; CheckoutLock.astro decrypts it once the access password is entered.
-// A missing or outdated encrypted link stops the build rather than shipping a
-// button that opens the wrong checkout.
-const isLocked = CHECKOUT_LOCKED && !cta.isComingSoon && isLinked(cta.href);
-if (isLocked) {
-  const entry = (lockFile.links as Record<string, { fingerprint: string }>)[cta.target];
-  const current = createHash('sha256').update(cta.href).digest('hex');
-  if (entry?.fingerprint !== current) {
-    throw new Error(`Checkout lock is out of date for "${cta.target}": run \`npm run lock:checkout\` in wellpeps-site.`);
-  }
-}
-const href = isLocked ? '#checkout-access' : cta.href;
+const href = cta.href;
 // On a phone, "See If You Qualify" always opens one product's health questions (owner, 2026-11-20). A
 // button with no product (generic or program-wide) leads to the treatments instead, so there it reads
 // "Explore treatments". Desktop keeps its label.
 const productLess = !product;
 // …and on a phone it goes to the phone layout's treatments, since the desktop anchors are hidden there
 // (PhoneHeader swaps in data-ph-href on phone widths).
-const phoneHref = productLess && !isLocked ? phoneTreatmentsHref(program) : undefined;
+const phoneHref = productLess ? phoneTreatmentsHref(program) : undefined;
 ---
 {cta.isComingSoon
   ? (Astro.slots.has('soon')
       ? <slot name="soon" />
       : <span class:list={[className, 'cta-soon']} role="button" aria-disabled="true" {...scopeAttrs}><Icon name="clock" /> Coming Soon</span>)
-  : <a href={href} class={className} data-assessment={cta.target} data-checkout-lock={isLocked ? cta.target : undefined} data-ph-href={phoneHref} {...scopeAttrs}>{productLess
+  : <a href={href} class={className} data-assessment={cta.target} data-ph-href={phoneHref} {...scopeAttrs}>{productLess
     ? <Fragment><span class="ph-hide">{ASSESSMENT_CTA_LABEL}</span><span class="ph-only ph-only--inline">Explore treatments</span></Fragment>
     : ASSESSMENT_CTA_LABEL}{arrow && <Fragment> <Icon name="arrow-right" /></Fragment>}</a>}
 

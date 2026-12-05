@@ -5,7 +5,7 @@
  * Logo, then on the right: "Patient Portal", or, on a page with a price box (PhonePriceBox), a
  * "See If You Qualify" button that appears once the price box has scrolled under the header. That
  * button always opens the health questions for the product chosen in the price box: it copies the
- * box's selected button (its link, and its checkout-lock target when checkout is locked).
+ * box's selected button (its link and assessment target).
  */
 import { PATIENT_PORTAL_URL } from '../../config';
 import { ASSESSMENT_CTA_LABEL } from '../../lib/cta';
@@ -45,10 +45,8 @@ import { ASSESSMENT_CTA_LABEL } from '../../lib/cta';
       canShow = !!a;
       if (a) {
         cta.href = a.href;
-        for (const attr of ['data-checkout-lock', 'data-assessment']) {
-          const v = a.getAttribute(attr);
-          if (v === null) cta.removeAttribute(attr); else cta.setAttribute(attr, v);
-        }
+        const target = a.getAttribute('data-assessment');
+        if (target === null) cta.removeAttribute('data-assessment'); else cta.setAttribute('data-assessment', target);
         const product = box.querySelector<HTMLInputElement>('input[data-ph-opt]:checked')?.dataset.name;
         cta.setAttribute('aria-label', product ? `${a.textContent?.trim()}: ${product}` : (a.textContent?.trim() ?? ''));
       }

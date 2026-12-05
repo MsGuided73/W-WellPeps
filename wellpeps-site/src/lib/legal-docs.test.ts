@@ -32,21 +32,17 @@ describe('draft page switch', () => {
     expect(draftPagesEnabled({ flag: false })).toBe(false);
   });
 
-  test('with no variable set, no deployment shows drafts, even while the checkout lock is on (launch audit 2026-10-06)', () => {
-    expect(draftPagesEnabled({ preLaunch: true })).toBe(false);
-    expect(draftPagesEnabled({ preLaunch: true, flag: '' })).toBe(false);
-    expect(draftPagesEnabled({ preLaunch: true, flag: undefined })).toBe(false);
-    expect(draftPagesEnabled({ preLaunch: false })).toBe(false);
-    expect(draftPagesEnabled({ preLaunch: false, flag: '' })).toBe(false);
+  test('with no variable set, no deployment shows drafts (launch audit 2026-10-06)', () => {
+    expect(draftPagesEnabled({})).toBe(false);
+    expect(draftPagesEnabled({ flag: '' })).toBe(false);
+    expect(draftPagesEnabled({ flag: undefined })).toBe(false);
   });
 
-  test('an explicit variable overrides the pre-launch state in both directions', () => {
-    expect(draftPagesEnabled({ preLaunch: true, flag: 'false' })).toBe(false);
-    expect(draftPagesEnabled({ preLaunch: true, flag: false })).toBe(false);
-    expect(draftPagesEnabled({ preLaunch: true, flag: '0' })).toBe(false);
-    expect(draftPagesEnabled({ preLaunch: true, flag: ' OFF ' })).toBe(false);
-    expect(draftPagesEnabled({ preLaunch: false, flag: 'true' })).toBe(true);
-    expect(draftPagesEnabled({ preLaunch: false, flag: true })).toBe(true);
+  test('an explicit variable turns drafts on or off', () => {
+    expect(draftPagesEnabled({ flag: 'false' })).toBe(false);
+    expect(draftPagesEnabled({ flag: '0' })).toBe(false);
+    expect(draftPagesEnabled({ flag: ' OFF ' })).toBe(false);
+    expect(draftPagesEnabled({ flag: 'true' })).toBe(true);
   });
 
   test('a build without the switch makes no draft page and hides every link to one', () => {
