@@ -15,15 +15,17 @@
  */
 import { PRICE_NOTE } from '../../config';
 import { ORAL_GLP1_AVAILABILITY, weightProducts, type PillProduct } from '../../data/weight';
+import { productPath } from '../../lib/products';
 
 /* Photos and alt text come from the Weight Loss page's product data, so the
    article cards always show the same current labels (the "Compounded" vials
    since 2026-10-12). Until 2026-11-06 this file kept its own copies of the
    paths and still showed the older unlabelled vials. */
-function photo(form: PillProduct['form'], medication: PillProduct['medication']): Pick<PillProduct, 'image' | 'alt'> {
+function photo(form: PillProduct['form'], medication: PillProduct['medication']): Pick<Plan, 'image' | 'alt' | 'href'> {
   const product = weightProducts.find((p) => p.form === form && p.medication === medication);
   if (!product) throw new Error(`WeightTreatmentOptions: no ${form} ${medication} product in src/data/weight.ts`);
-  return { image: product.image, alt: product.alt };
+  // "Learn More" goes to the same product's own page, so search engines find the product pages from articles.
+  return { image: product.image, alt: product.alt, href: productPath('weight-loss', product.name) };
 }
 interface PlanFeature {
   text: string;
@@ -35,6 +37,8 @@ interface Plan {
   name: string;
   image: string;
   alt: string;
+  /** The product's own page. */
+  href: string;
   price: number;
   features: PlanFeature[];
   /** State restriction, shown under the features. */
@@ -112,7 +116,7 @@ const plans: Plan[] = [
             ))}
           </ul>
           {p.availability && <p class="wocard__availability">{p.availability}</p>}
-          <a href="/weight-loss" class="wocard__cta">Learn More<span class="visually-hidden"> about {p.name}</span></a>
+          <a href={p.href} class="wocard__cta">Learn More<span class="visually-hidden"> about {p.name}</span></a>
         </div>
       </article>
     ))}

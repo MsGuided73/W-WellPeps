@@ -13,6 +13,7 @@
  * page's product grid, which keeps its own approved order.
  */
 import { sexProducts } from '../../data/sexual';
+import { productPath } from '../../lib/products';
 ---
 
 <section class="sxopts" aria-labelledby="sexual-treatment-options-title">
@@ -48,7 +49,7 @@ import { sexProducts } from '../../data/sexual';
                 : <span class="socard__price-unit">Shown at checkout</span>}
             </span>
           </div>
-          <a href="/sexual-wellness" class="socard__cta">Learn More<span class="visually-hidden"> about {p.name}</span></a>
+          <a href={productPath('sexual-wellness', p.name)} class="socard__cta">Learn More<span class="visually-hidden"> about {p.name}</span></a>
         </div>
       </article>
     ))}
