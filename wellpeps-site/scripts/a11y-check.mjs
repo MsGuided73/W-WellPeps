@@ -4,7 +4,7 @@
  *   node scripts/a11y-check.mjs [baseUrl] [--json]
  *
  * Needs `npm run dev` (or BASE_URL). Runs axe-core on every page at desktop and phone width, and
- * again with each interactive piece open (privacy panel, assistant, checkout lock,
+ * again with each interactive piece open (privacy panel, assistant,
  * phone menu), then a few checks axe cannot make: the skip link, keyboard focus being visible, a
  * dialog holding focus and returning it, and reduced motion being respected. Exit code 1 if any
  * violation is found. Dev-only elements (Astro's toolbar, the Tweak panel) are left out.
@@ -93,15 +93,6 @@ for (const [label, vp] of [['desktop', { width: 1440, height: 900 }], ['phone', 
   await axe(page, 'assistant (open)');
   await page.locator('[data-wa-close]').click();
 
-
-  // checkout lock dialog (the assessment button opens the password box while the lock is on)
-  const lock = page.locator('a[data-checkout-lock]').first();
-  if (await lock.count()) {
-    await lock.click();
-    await page.locator('dialog[data-checkout-dialog][open]').waitFor().catch(() => {});
-    await axe(page, 'checkout lock dialog (open)');
-    await page.keyboard.press('Escape');
-  }
   await page.close();
 
   const mobile = await newPage({ viewport: { width: 390, height: 844 } });

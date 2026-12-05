@@ -224,23 +224,6 @@ export const CTA_LINKS: CtaLinks = {
   products: Object.fromEntries(LIVE_PRODUCTS.map((key) => [key, PRODUCT_LINKS[key]])),
 };
 
-/**
- * CHECKOUT LOCK (pre-launch, 2026-10-01). While true, every page stays public
- * but each assessment button asks for the access password before it reveals a
- * GEN Health checkout link; the links ship only in encrypted form
- * (src/lib/checkout-lock.ts). Share the password with the LegitScript reviewer,
- * Scriptful and the team only.
- *
- * After changing any link or the password: put the password in
- * wellpeps-site/.env as CHECKOUT_LOCK_PASSWORD and run `npm run lock:checkout`
- * (the build fails while src/data/checkout-lock.json is out of date).
- * At launch: set this to false and deploy.
- *
- * Turned off 2026-10-09 (owner): every assessment button links straight to its GEN Health
- * checkout. Set back to true to re-lock (the encrypted links in checkout-lock.json are kept).
- */
-export const CHECKOUT_LOCKED = false;
-
 /* A pasted link on plain http or an untrusted host stops the build here, rather
    than shipping as a trusted button or silently showing "Opening Soon". */
 assertTrustedLinks([
