@@ -37,6 +37,13 @@
  * Curve's start-up settings could name, because admitting those would switch off the policy's
  * protection against injected script on every page.
  *
+ * One exception, owner 2026-12-04: Curve's link script (the "WellPeps sidecar") is admitted by its
+ * exact SHA-256 (CURVE_LINK_SCRIPT_HASH in scripts/lib/tracker-sources.mjs). On a click it adds a
+ * short code (`source=cv...`) to links that go to a product page on portal.wellpeps.com. GEN Health
+ * keeps that code on the order and returns it in its order notices to Curve, which is how a started
+ * checkout or a purchase is matched to an advert. An order with no code creates no event. The script
+ * only exists where t.js runs, so the consent gate decides this too: no yes, no code.
+ *
  * The consent gate is unchanged: the tag loads only after a yes to advertising, and on
  * health-topic pages only after the separate second consent.
  *
@@ -104,6 +111,15 @@ export const CURVE_STORAGE_KEYS = [
   'curve_exclude',
   'ct_exp',
 ];
+
+/**
+ * A localStorage key the link script writes and clears ITSELF: the codes it has handed out in this
+ * browser (random references, no visitor data; at most 20). It is deliberately NOT in
+ * CURVE_STORAGE_KEYS. The gate removes those keys before it calls unload(), and the script needs
+ * this list at opt-out to tell Curve to refuse each code, after which it empties the key. Removing
+ * it first would leave the codes valid at Curve (Curve, 2026-12-04).
+ */
+export const CURVE_SELF_CLEARED_KEYS = ['curve_wellpeps_codes'];
 
 /** Cookies t.js can set: the cross-domain cookie (30-minute max age), its successor, and the reset, visitor and bridge-token cookies. */
 export const CURVE_COOKIES = ['_ct_xd', '_ct_xd2', '_ct_rst', '_ct_vid', '_ct_bt'];
@@ -177,6 +193,9 @@ export function curveTracker(opts: CurveTrackerOptions): Tracker {
       tag.src = SCRIPT_SRC;
       tag.onload = () => {
         win.Curve?.('init', siteId);
+        // Curve remembers an opt-out until it is told otherwise (Curve, 2026-12-01). unload() opts out,
+        // so a visitor who says yes again must be opted back in. A no-op when not opted out.
+        win.Curve?.('optIn');
         // The gate only calls load() when advertising is allowed here, so state
         // the answer at once. Both keys are explicit: omitting analytics would
         // turn it on, because updateConsent reads it as `!== false`.
@@ -185,7 +204,10 @@ export function curveTracker(opts: CurveTrackerOptions): Tracker {
       doc.head.appendChild(tag);
     },
 
-    /** Stop it in the same visit. The gate removes the cookie and the storage keys. */
+    /**
+     * Stop it in the same visit. The gate removes the cookie and the storage keys. 'optOut' is also
+     * what makes the link script withdraw the codes this browser was given (see CURVE_SELF_CLEARED_KEYS).
+     */
     unload() {
       const { win, doc } = target();
       try {

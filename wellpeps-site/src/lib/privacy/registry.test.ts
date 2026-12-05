@@ -8,6 +8,7 @@ import {
   validateRegistry,
   type Tracker,
 } from './registry';
+import { CURVE_SELF_CLEARED_KEYS, curveTracker } from './trackers/curve';
 
 const noop = () => {};
 const tracker = (over: Partial<Tracker> = {}): Tracker => ({
@@ -43,6 +44,9 @@ describe('production registry', () => {
     expect(curve.hosts).toEqual(['t.curvecompliance.com', 'complytrack-be-production.up.railway.app', 'c.amazon-adsystem.com']);
     expect(curve.cookies).toContain('_ct_xd');
     for (const key of ['phi_tracker_state', 'complytrack_session', 'complytrack_idmt', 'complytrack_consent']) expect(curve.storageKeys).toContain(key);
+    // The link script clears its own list of codes after withdrawing them at opt-out. The gate must not remove it first.
+    expect(CURVE_SELF_CLEARED_KEYS).toEqual(['curve_wellpeps_codes']);
+    for (const key of CURVE_SELF_CLEARED_KEYS) expect(curve.storageKeys).not.toContain(key);
   });
 });
 
@@ -163,5 +167,59 @@ describe('validateRegistry: aggregate heatmaps and session replay', () => {
   test('a heatmap tool from a banned session-replay vendor is still rejected', () => {
     expect(() => validateRegistry([tracker({ id: 'hotjar', heatmaps: 'aggregate' })])).toThrow(/session-replay/i);
     expect(() => validateRegistry([tracker({ heatmaps: 'aggregate', hosts: ['script.crazyegg.com'] })])).toThrow(/session-replay/i);
+  });
+});
+
+describe('the Curve tracker passes the visitor choice to the tag', () => {
+  /** A stand-in page: records the script tag that load() adds and lets the test fire its onload. */
+  const fakePage = () => {
+    const calls: unknown[][] = [];
+    const added: Array<{ id: string; src: string; onload?: () => void; remove: () => void }> = [];
+    const doc = {
+      getElementById: (id: string) => added.find((el) => el.id === id) ?? null,
+      createElement: () => {
+        const el = { id: '', src: '', async: false, onload: undefined as (() => void) | undefined, remove: () => void added.splice(added.indexOf(el), 1) };
+        return el;
+      },
+      head: { appendChild: (el: (typeof added)[number]) => void added.push(el) },
+    };
+    const win = { document: doc } as unknown as Window & { Curve?: (...args: unknown[]) => void };
+    return { win, doc: doc as unknown as Document, added, calls };
+  };
+
+  test('on load: init, then opt back in, then the explicit consent state, in that order', () => {
+    // Arrange
+    const page = fakePage();
+    const curve = curveTracker({ siteId: 'site-1', win: page.win, doc: page.doc });
+
+    // Act: the gate loads the tool, the vendor file arrives and replaces the queue stub.
+    curve.load();
+    page.win.Curve = (...args: unknown[]) => void page.calls.push(args);
+    page.added[0].onload?.();
+
+    // Assert
+    expect(page.added[0].src).toBe('https://t.curvecompliance.com/t.js');
+    expect(page.calls).toEqual([['init', 'site-1'], ['optIn'], ['updateConsent', { analytics: false, advertising: true }]]);
+  });
+
+  test('on unload: opts out, which is what withdraws the link codes, and removes the tag', () => {
+    // Arrange
+    const page = fakePage();
+    const curve = curveTracker({ siteId: 'site-1', win: page.win, doc: page.doc });
+    curve.load();
+    page.win.Curve = (...args: unknown[]) => void page.calls.push(args);
+
+    // Act
+    curve.unload();
+
+    // Assert
+    expect(page.calls.map((c) => c[0])).toEqual(['updateConsent', 'withdrawConsent', 'optOut']);
+    expect(page.added).toEqual([]);
+  });
+
+  test('never loads without a site id', () => {
+    const page = fakePage();
+    curveTracker({ siteId: '', win: page.win, doc: page.doc }).load();
+    expect(page.added).toEqual([]);
   });
 });

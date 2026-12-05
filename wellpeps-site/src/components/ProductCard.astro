@@ -10,6 +10,7 @@ import Icon from './Icon.astro';
 import AssessmentCta from './AssessmentCta.astro';
 import ProductDisclosures from './ProductDisclosures.astro';
 import type { Product } from '../data/hair';
+import { productPath } from '../lib/products';
 
 interface Props {
   product: Product;
@@ -58,6 +59,8 @@ const {
     <AssessmentCta program="hair-restoration" product={name} class="pcard__cta" arrow>
       <span slot="soon" class="pcard__cta pcard__cta--soon"><Icon name="clock" /> Coming Soon</span>
     </AssessmentCta>
+    {/* The product's own page: search engines find the product pages through this link. */}
+    <a class="pcard__more" href={productPath('hair-restoration', name)}>Learn More<span class="visually-hidden"> about {name}</span></a>
   </div>
 </article>
 
@@ -134,6 +137,15 @@ const {
   .pcard__cta :global(svg) { position: absolute; right: 1.1rem; width: 1.05em; height: 1.05em; transition: transform var(--dur) var(--ease); }
   .pcard__cta:hover { background: var(--blue-hover); color: #fff; }
   .pcard__cta:hover :global(svg) { transform: translateX(3px); }
+
+  /* Secondary link under the button, to the product's own page. */
+  .pcard__more {
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 0.35rem; min-height: 44px;
+    color: var(--blue-hover); font-family: var(--font-sans); font-weight: 600; font-size: var(--text-card-body);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .pcard__more:hover { color: var(--navy); }
 
   /* ---- Pre-launch (Coming Soon) state ----
      The card keeps its full content — image, formulations, pricing — so the

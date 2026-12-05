@@ -14,6 +14,7 @@ import Icon from './Icon.astro';
 import AssessmentCta from './AssessmentCta.astro';
 import ProductDisclosures from './ProductDisclosures.astro';
 import type { ProgramSlug } from '../lib/cta';
+import { productPath } from '../lib/products';
 
 interface Props {
   image: string;
@@ -123,6 +124,8 @@ const group = `plan-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         <AssessmentCta program={program} product={p.product} comingSoon={!p.price} class="scard__cta" arrow />
       </div>
     ))}
+    {/* The product's own page: search engines find the product pages through this link. */}
+    <a class="scard__more" href={productPath(program, name)}>Learn More<span class="visually-hidden"> about {name}</span></a>
   </div>
 </article>
 
@@ -244,4 +247,13 @@ const group = `plan-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   .scard__cta :global(svg) { position: absolute; right: 1.1rem; width: 1.05em; height: 1.05em; transition: transform var(--dur) var(--ease); }
   .scard__cta:hover { background: var(--blue-hover); color: #fff; }
   .scard__cta:hover :global(svg) { transform: translateX(3px); }
+
+  /* Secondary link under the button, to the product's own page. */
+  .scard__more {
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 0.35rem; min-height: 44px;
+    color: var(--blue-hover); font-family: var(--font-sans); font-weight: 600; font-size: var(--text-card-body);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .scard__more:hover { color: var(--navy); }
 </style>

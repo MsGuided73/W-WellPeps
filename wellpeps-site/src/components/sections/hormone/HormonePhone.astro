@@ -86,7 +86,8 @@ const cards = items.map((p) => {
     alt: p.alt,
     href: productPath(program, p.name),
     tags: [p.methodOfUse],
-    price: prices.length ? `${many ? 'From ' : ''}$${Math.min(...prices)}/month` : undefined,
+    // Cents only when there are any: $147.50, but $169.
+    price: prices.length ? `${many ? 'From ' : ''}$${((n) => (Number.isInteger(n) ? String(n) : n.toFixed(2)))(Math.min(...prices))}/month` : undefined,
   };
 });
 const safety = SAFETY_PAGE[program];

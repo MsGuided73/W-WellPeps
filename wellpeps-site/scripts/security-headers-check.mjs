@@ -346,24 +346,6 @@ async function interactions(browser) {
     });
   }
 
-  await page.goto(`${OPEN}/weight-loss/`, { waitUntil: 'networkidle' });
-  // The lock exists only in a build made with CHECKOUT_LOCKED true (src/config.ts). With it off the
-  // assessment buttons are plain links, so there is nothing to drive; say so instead of timing out.
-  if (await page.locator('a[data-checkout-lock]').count()) {
-    await step('checkout lock: the assessment button opens the password box, a wrong password shows the error', bag, async () => {
-      const button = page.locator('a[data-checkout-lock]:visible').first();
-      await button.scrollIntoViewIfNeeded();
-      await button.click();
-      await page.locator('dialog[data-checkout-dialog][open]').waitFor({ timeout: 5000 });
-      await page.locator('dialog[data-checkout-dialog] input[name="password"]').fill('not-the-password');
-      await page.locator('dialog[data-checkout-dialog] [data-checkout-submit]').click();
-      await page.locator('[data-checkout-error]:not([hidden])').waitFor({ timeout: 10000 });
-      await page.locator('[data-checkout-close]').click();
-    });
-  } else {
-    console.log('  SKIP  checkout lock: off in this build (CHECKOUT_LOCKED is false), so there is no password box to open');
-  }
-
   // (The Hormone Optimization waitlist step was removed 2026-11-10 with the waitlist; the guide form above
   // still checks a signup request under the CSP.)
   await page.goto(`${OPEN}/your-privacy-choices/`, { waitUntil: 'networkidle' });

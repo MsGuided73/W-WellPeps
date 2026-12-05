@@ -14,6 +14,7 @@ import Icon from './Icon.astro';
 import AssessmentCta from './AssessmentCta.astro';
 import ProductDisclosures from './ProductDisclosures.astro';
 import { VIAL_ALT, type PeptideProduct } from '../data/peptide';
+import { productPath } from '../lib/products';
 
 interface Props { product: PeptideProduct; }
 const { product } = Astro.props;
@@ -80,6 +81,8 @@ const group = `form-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
       {forms.map((f, i) => (
         <div class="pepcard__v" data-v={i}>
           <AssessmentCta program="healthy-aging" product={f.product} class="pepcard__cta" arrow />
+          {/* This form's own page: search engines find the product pages through this link. */}
+          <a class="pepcard__more" href={productPath('healthy-aging', f.product)}>Learn More<span class="visually-hidden"> about {multi ? `${name} ${f.label}` : name}</span></a>
         </div>
       ))}
     </div>
@@ -177,6 +180,15 @@ const group = `form-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   .pepcard__cta :global(svg) { position: absolute; right: 1.1rem; width: 1.05em; height: 1.05em; transition: transform var(--dur) var(--ease); }
   .pepcard__cta:hover { background: var(--blue-hover); color: #fff; }
   .pepcard__cta:hover :global(svg) { transform: translateX(3px); }
+
+  /* Secondary link under the button, to the product's own page. */
+  .pepcard__more {
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 0.35rem; min-height: 44px;
+    color: var(--blue-hover); font-family: var(--font-sans); font-weight: 600; font-size: var(--text-card-body);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .pepcard__more:hover { color: var(--navy); }
 
   @media (max-width: 460px) {
     .pepcard__vial { height: 148px; top: -58px; }

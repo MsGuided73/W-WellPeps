@@ -6,12 +6,8 @@
  * src/data/legal/<id>.json (docs/Legal Docs/_build/export_site_content.py). They are
  * not approved text. So every page here is built only when draft pages are enabled:
  *   - always under `npm run dev`;
- *   - in a build, by the build variable SHOW_DRAFT_PAGES: "true" forces them on, "false"
- *     forces them off, and when it is unset they follow the site's pre-launch state
- *     (CHECKOUT_LOCKED in src/config.ts). So while the site is pre-launch, every deployment
- *     shows the drafts for counsel and the client to review, and at launch, when the
- *     checkout lock is turned off, they disappear on their own unless a document has been
- *     approved. Nothing has to be remembered on launch day.
+ *   - in a build, only when the build variable SHOW_DRAFT_PAGES is "true". Unset or
+ *     "false", they are left out (an approved document is always built).
  * Footer links to these pages are hidden whenever the pages are not built, so a visitor
  * never meets a dead link.
  *
@@ -19,8 +15,6 @@
  * replace its JSON with the approved text. An approved document is built in every
  * deployment and its draft banner disappears.
  */
-
-import { CHECKOUT_LOCKED } from '../config';
 
 export type DocGroup = 'site' | 'patient' | 'checkout';
 
@@ -76,7 +70,7 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
     description: 'How WellPeps collects, uses and shares consumer health data that HIPAA does not cover, and your rights under Washington and Nevada health privacy laws.', approved: true, effective: 'October 6, 2026', updated: 'October 19, 2026' },
   { id: 'A4', path: 'cookie-notice', title: 'Cookie and Tracking Technologies Notice', label: 'Cookie Notice', group: 'site',
     blurb: 'What the site stores and loads, and the consent-first rule for any analytics or advertising.',
-    description: 'What the WellPeps website stores and loads in your browser, and our consent-first rule: analytics and advertising tools stay off unless you allow them.', approved: true, version: '1.1', effective: 'October 6, 2026', updated: 'November 17, 2026' },
+    description: 'What the WellPeps website stores and loads in your browser, and our consent-first rule: analytics and advertising tools stay off unless you allow them.', approved: true, version: '1.2', effective: 'October 6, 2026', updated: 'December 4, 2026' },
   { id: 'A5', path: 'legal-review/your-privacy-choices', title: 'Your Privacy Choices', label: 'Your Privacy Choices', group: 'site', existing: '/your-privacy-choices',
     blurb: 'How to opt out, limit use, withdraw consent and make a request; how Global Privacy Control is honored.' },
   { id: 'A6', path: 'notice-of-privacy-practices', title: 'Notice of Privacy Practices', label: 'Notice of Privacy Practices', group: 'site',
@@ -166,8 +160,6 @@ export const CUSTOM_PAGES: readonly CustomPage[] = [
 export interface DraftEnv {
   /** True under `astro dev`. */
   dev?: boolean;
-  /** True while the site is pre-launch (the checkout lock is on). Decides the case where no flag is set. */
-  preLaunch?: boolean;
   /** The SHOW_DRAFT_PAGES build variable. Astro turns "true" into a real boolean, so accept both. */
   flag?: string | boolean | undefined;
 }
@@ -179,14 +171,13 @@ export function draftPagesEnabled(env: DraftEnv): boolean {
   if (env.flag === true || /^(true|1|yes|on)$/.test(flag)) return true;
   if (env.flag === false || /^(false|0|no|off)$/.test(flag)) return false;
   // No flag set (an empty build variable counts as unset): drafts stay out of every deployment.
-  // Since the 2026-10-06 launch audit the pre-launch lock no longer publishes drafts.
   return false;
 }
 
 /** Reads the switch from the build environment (works in Astro frontmatter and in Node). */
 export function draftPagesEnabledNow(): boolean {
   const flag = (import.meta.env?.SHOW_DRAFT_PAGES as string | boolean | undefined) ?? (typeof process !== 'undefined' ? process.env.SHOW_DRAFT_PAGES : undefined);
-  return draftPagesEnabled({ dev: import.meta.env?.DEV === true, flag, preLaunch: CHECKOUT_LOCKED });
+  return draftPagesEnabled({ dev: import.meta.env?.DEV === true, flag });
 }
 
 export const docUrl = (d: LegalDoc) => `/${d.path}`;

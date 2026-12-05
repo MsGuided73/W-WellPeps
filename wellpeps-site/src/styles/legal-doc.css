@@ -74,6 +74,8 @@
 .ld-table th { background: var(--navy); color: #fff; font-weight: 700; }
 .ld-table tr:last-child td { border-bottom: 0; }
 .ld-table td.shade { background: #f3f6fb; font-weight: 600; }
+/* "Article A" in a table links to that article (legal-render.ts): underlined, so it does not rely on colour alone. */
+.ld-table a { text-decoration: underline; text-underline-offset: 2px; }
 .ld-table p { margin: 0 0 0.4rem; }
 .ld-table p:last-child { margin-bottom: 0; }
 

@@ -139,6 +139,8 @@ export const PRODUCT_LINKS = {
   'oral-micronized-progesterone': { program: 'womens-hormone-therapy', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/WLP-PRD-GKKACS?checkoutFlow=intake_first' },
   // Estradiol Transdermal Patches, 8 patches (1 month), $199.
   'estradiol-transdermal-patches': { program: 'womens-hormone-therapy', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/EfujuAhcU9qgWQ36oEI3?checkoutFlow=intake_first' },
+  // Vaginal Estradiol Cream, $147 (owner, 2026-12-02: active in GEN Health).
+  'vaginal-estradiol-cream': { program: 'womens-hormone-therapy', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/WLP-PRD-PXY6YZ?checkoutFlow=intake_first' },
   // mens-hormone-therapy (owner, 2026-11-21): hCG, 1 month, $499. Live with safety page A18 (Testosterone and hCG).
   hcg: { program: 'mens-hormone-therapy', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/WLP-PRD-WNVXM7?checkoutFlow=intake_first' },
   // mens-hormone-therapy (owner, 2026-11-21): Testosterone Cream, $145/month. Live with safety page A18.
@@ -147,9 +149,9 @@ export const PRODUCT_LINKS = {
   'tb-500': { program: 'peptides', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/Mld6DVZWa0X3dYxRdhai?checkoutFlow=intake_first' },
   // BPC-157, 1 month, $168.50 (owner, 2026-11-21). Live 2026-11-21.
   'bpc-157': { program: 'peptides', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/KXMm9SsbOEYnFy9phmZn?checkoutFlow=intake_first' },
-  // Epitalon, 1 month, $157.50 (owner, 2026-11-21). Live 2026-11-21.
+  // Epitalon, 1 month, $157 (owner, 2026-12-02; was $157.50 from 2026-11-21). Live 2026-11-21.
   epitalon: { program: 'peptides', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/WLP-PRD-ERC6M4?checkoutFlow=intake_first' },
-  // MOTS-c, 1 month, $157.50 (owner, 2026-11-21). Live 2026-11-21.
+  // MOTS-c, 1 month, $157 (owner, 2026-12-02; was $157.50 from 2026-11-21). Live 2026-11-21.
   'mots-c': { program: 'peptides', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/So0N5GOR2qqLUp0hBdYc?checkoutFlow=intake_first' },
   // KPV capsules, 1 month, $323.40 (owner, 2026-11-21). Live 2026-11-21.
   kpv: { program: 'peptides', url: 'https://portal.wellpeps.com/Zst5Qu9lkZz7vKNusesA/product/WLP-PRD-4BBMZ8?checkoutFlow=intake_first' },
@@ -192,6 +194,8 @@ export const LIVE_PRODUCTS: readonly (keyof typeof PRODUCT_LINKS)[] = [
   // Live 2026-11-21 (owner): Women's Hormone Therapy, safety page A20 approved by Dr. Yirga.
   'estradiol-transdermal-patches',
   'oral-micronized-progesterone',
+  // Live 2026-12-02 (owner): Vaginal Estradiol Cream, $147.
+  'vaginal-estradiol-cream',
   // Live 2026-11-21 (owner): Testosterone Cream and hCG, safety page A18.
   'hcg',
   'testosterone-cream',
@@ -219,23 +223,6 @@ export const CTA_LINKS: CtaLinks = {
   },
   products: Object.fromEntries(LIVE_PRODUCTS.map((key) => [key, PRODUCT_LINKS[key]])),
 };
-
-/**
- * CHECKOUT LOCK (pre-launch, 2026-10-01). While true, every page stays public
- * but each assessment button asks for the access password before it reveals a
- * GEN Health checkout link; the links ship only in encrypted form
- * (src/lib/checkout-lock.ts). Share the password with the LegitScript reviewer,
- * Scriptful and the team only.
- *
- * After changing any link or the password: put the password in
- * wellpeps-site/.env as CHECKOUT_LOCK_PASSWORD and run `npm run lock:checkout`
- * (the build fails while src/data/checkout-lock.json is out of date).
- * At launch: set this to false and deploy.
- *
- * Turned off 2026-10-09 (owner): every assessment button links straight to its GEN Health
- * checkout. Set back to true to re-lock (the encrypted links in checkout-lock.json are kept).
- */
-export const CHECKOUT_LOCKED = false;
 
 /* A pasted link on plain http or an untrusted host stops the build here, rather
    than shipping as a trusted button or silently showing "Opening Soon". */

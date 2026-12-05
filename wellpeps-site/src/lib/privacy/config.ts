@@ -83,9 +83,8 @@ export const CURVE_SITE_ID = '5224b1abeb7ae27d6eeb532b052b944c62078c741f7fb59f66
  * gives the second, separate yes). Global Privacy Control keeps it off.
  *
  * t.js also carries a session recorder, a page screenshotter and a cross-site bridge that Curve's
- * SERVER can switch on. They are refused by the Content-Security-Policy, which admits three exact
- * Curve URLs and nothing else (scripts/lib/tracker-sources.mjs, nginx.conf.template). Do not widen
- * those paths. What is still open (counsel's review of the notice wording, Curve's written
+ * SERVER can switch on. Since 2026-11-17 the Content-Security-Policy lets them run (owner decision;
+ * scripts/lib/tracker-sources.mjs, nginx.conf.template). What is still open (counsel's review of the notice wording, Curve's written
  * answers, the consent log) is listed at the top of src/lib/privacy/trackers/curve.ts.
  *
  * To turn it off again: set this to false, empty NOTICE_TOOL_IDS.advertising in
