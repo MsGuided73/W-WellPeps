@@ -60,9 +60,9 @@ export const programs: Program[] = [
     title: 'Healthy Aging & Vitality',
     tagline: 'Thrive',
     blurb: 'Optimize your health, boost energy, and support long-term vitality.',
-    // Glutathione, NAD+ and Sermorelin vials, composed from the site's transparent vial images (as on the phone tile).
-    image: '/images/peptide/program-healthy-aging-trio.webp',
-    imageAlt: 'Three amber vials labeled Glutathione, NAD+ and Sermorelin',
+    // Glutathione, NAD+ and Sermorelin vials; every label says "Compounded" (owner, 2026-12-15).
+    image: '/images/peptide/program-healthy-aging-trio-v2.webp',
+    imageAlt: 'Three amber vials labeled Glutathione, NAD+ and Sermorelin, each marked Compounded, Rx Only',
     status: 'live',
     href: '/healthy-aging',
     pricePaths: ['/healthy-aging/'],
@@ -85,8 +85,8 @@ export const programs: Program[] = [
     tagline: 'Provider-Guided Care',
     // The Peptide Therapy page's own hero lead (softened for compliance, 2026-11-19), not new copy.
     blurb: 'Learn about the science of peptides and the areas researchers are studying, from weight management and metabolic health to recovery, cognitive function, and healthy aging.',
-    image: '/images/peptide/vial-sermorelin.webp',
-    imageAlt: 'An amber vial labeled Sermorelin, Rx Only',
+    image: '/images/peptide/vial-sermorelin-compounded.webp',
+    imageAlt: 'An amber vial labeled Sermorelin, Compounded, Rx Only',
     status: 'live',
     href: '/peptides/',
     pricePaths: ['/peptides/'],
