@@ -13,6 +13,7 @@
  * lines were softened on that basis (hero lead, product subheadline); see the notes beside them.
  */
 import type { ProgramPageCore } from './hormone';
+import { peptideProducts, type PeptideProduct } from './peptide';
 
 /** A photo beside a title and one or two paragraphs, the title above the text (Derek, 2026-11-19: "title goes over
  *  text", as on the Sexual Wellness and Healthy Aging pages). */
@@ -41,7 +42,22 @@ const PRODUCT_FEATURES = ['Individualized medical evaluation', 'Ongoing provider
  * Google's structured-data checks prefer) and the sitemap turns that into <lastmod>. Change it whenever the page's
  * content changes (Derek's revisions included).
  */
-export const PEPTIDES_PAGE_UPDATED = '2026-11-21';
+export const PEPTIDES_PAGE_UPDATED = '2026-12-15';
+
+/**
+ * Sermorelin and NAD+ are also shown on this page (owner, 2026-12-15). They stay Healthy Aging products: the copy,
+ * prices, disclosures, GEN Health links and product pages are all that program's, read from data/peptide.ts. They are
+ * kept out of `peptidesPage.products.items` on purpose, because every item there gets its own page under /peptides/,
+ * which would duplicate /healthy-aging/sermorelin/ and the two NAD+ pages in search. NAD+ is a coenzyme, not a
+ * peptide; its card says "Coenzyme Therapy".
+ */
+export const SHARED_PROGRAM = 'healthy-aging' as const;
+const SHARED_NAMES = ['Sermorelin', 'NAD+'] as const;
+export const sharedProducts: readonly PeptideProduct[] = SHARED_NAMES.map((name) => {
+  const found = peptideProducts.find((p) => p.name === name);
+  if (!found) throw new Error(`"${name}" is shown on /peptides/ but is not in data/peptide.ts`);
+  return found;
+});
 
 export const peptidesPage: PeptidesPage = {
   program: 'peptides',
@@ -253,7 +269,7 @@ export const peptidesPage: PeptidesPage = {
     },
     {
       q: 'How are peptide therapies taken?',
-      a: 'It depends on the product: most are injected, one is a nasal spray, and one is taken as capsules by mouth. If a treatment is prescribed, your provider explains how and when to use it.',
+      a: 'It depends on the product: most are injected, some are available as a nasal spray, and one is taken as capsules by mouth. If a treatment is prescribed, your provider explains how and when to use it.',
     },
     {
       q: 'Are there side effects or risks?',

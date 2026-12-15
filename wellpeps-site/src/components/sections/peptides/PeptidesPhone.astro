@@ -2,7 +2,8 @@
 /**
  * Peptide Therapy (/peptides/), phone layout (≤ 767px; the desktop sections are hidden there). Same pattern as
  * the other program pages (PR 25): headline and three check lines, the price box once a product is priced, the
- * six products as Ice glass cards over their marble photos (owner, 2026-11-21), the short disclosure line, the
+ * six products as Ice glass cards over their marble photos (owner, 2026-11-21), then Sermorelin and NAD+ from
+ * Healthy Aging (owner, 2026-12-15) as vial cards linking to that program's pages, the short disclosure line, the
  * two education bands, the Peptides guide (coming soon), every FAQ and the compounded fine print.
  * Copy and products come from data/peptides.ts.
  */
@@ -10,7 +11,8 @@ import Icon from '../../Icon.astro';
 import PhonePriceBox from '../../phone/PhonePriceBox.astro';
 import PhoneProductCards from '../../phone/PhoneProductCards.astro';
 import PhoneFaq from '../../phone/PhoneFaq.astro';
-import { peptidesPage as page } from '../../../data/peptides';
+import { SHARED_PROGRAM, peptidesPage as page, sharedProducts } from '../../../data/peptides';
+import { VIAL_ALT } from '../../../data/peptide';
 import { COMPOUNDED_SENTENCE } from '../../../data/product-disclosures';
 import { shortDisclosure } from '../../../lib/disclosure-line';
 import { isPlanLive, productPath } from '../../../lib/products';
@@ -27,7 +29,7 @@ const shortUnit = (unit: string) => (unit === '/month' ? '/mo' : unit.replace('/
 const options = items.flatMap((p) =>
   (p.plans ?? [{ label: p.name, priceUnit: '/month', product: p.name, price: p.price }])
     .filter((pl) => priced(pl.price) && isPlanLive(program, pl.product, pl.price))
-    .map((pl) => ({ product: pl.product, disclosure: p.name, label: p.plans ? `${p.name} · ${pl.label}` : p.name, price: pl.price!, unit: shortUnit(pl.priceUnit), name: `${p.name}, ${pl.label}` })),
+    .map((pl) => ({ product: pl.product, disclosure: p.name, label: p.plans ? `${p.name} · ${pl.label}` : p.name, price: pl.price!, unit: shortUnit(pl.priceUnit), name: p.plans ? `${p.name}, ${pl.label}` : p.name })),
 );
 
 const cards = items.map((p) => {
@@ -45,6 +47,29 @@ const cards = items.map((p) => {
     price: prices.length ? `From $${money(Math.min(...prices))}/month` : undefined,
   };
 });
+
+// Sermorelin and NAD+ (each NAD+ form is its own product), sold under Healthy Aging.
+const shared = sharedProducts.flatMap((p) =>
+  (p.variants ?? [{ label: '', methodOfUse: p.methodOfUse, price: p.price, vial: p.vial, product: p.name }])
+    .map((v) => ({ ...v, name: p.name, title: v.label ? `${p.name} ${v.label.toLowerCase()}` : p.name })),
+).filter((v) => priced(v.price) && isPlanLive(SHARED_PROGRAM, v.product, v.price));
+const sharedOption = (v: (typeof shared)[number]) => ({ program: SHARED_PROGRAM, product: v.product, disclosure: v.name, label: v.title, name: v.title, price: v.price });
+// NAD+ is a coenzyme, so it has its own tab rather than sitting under "Peptides".
+const groups = [
+  { label: 'Peptides', options: [...options, ...shared.filter((v) => v.name !== 'NAD+').map(sharedOption)] },
+  { label: 'NAD+', options: shared.filter((v) => v.name === 'NAD+').map(sharedOption) },
+].filter((g) => g.options.length > 0);
+const sharedCards = shared.map((v) => ({
+  program: SHARED_PROGRAM,
+  product: v.product,
+  title: v.title,
+  image: v.vial,
+  alt: VIAL_ALT[v.vial],
+  disclosure: v.name,
+  href: productPath(SHARED_PROGRAM, v.product),
+  tags: [v.methodOfUse.replace('Subcutaneous ', '')],
+  price: `$${v.price}/month`,
+}));
 const line = shortDisclosure(program, items[0].name);
 ---
 <div class="ph-page ph-page--ice" style="--ph-tint:var(--ph-t-ice)">
@@ -55,11 +80,11 @@ const line = shortDisclosure(program, items[0].name);
     <div><i><Icon name="tag" /></i><span><b>One monthly price.</b> No setup or cancellation fee</span></div>
   </div>
 
-  {options.length > 0 && <PhonePriceBox program={program} groups={[{ label: 'Peptides', options }]} />}
+  {groups.length > 0 && <PhonePriceBox program={program} groups={groups} />}
 
   <h2 class="ph-htitle" id="ph-treatments">{page.products.title}</h2>
   <p class="ph-lede" style="padding-top:0">{page.products.intro}</p>
-  <PhoneProductCards program={program} cards={cards} variant="glass" />
+  <PhoneProductCards program={program} cards={[...cards, ...sharedCards]} variant="glass" />
   <p class="ph-disc" style="padding-top:10px">{line.line.join(' · ')} · <a href={line.safetyHref}>Safety info</a></p>
 
   {[page.intro, page.understanding].map((band) => (
