@@ -50,7 +50,7 @@ const startCards = [
       </ul>
 
       <!-- Same words as the phone home page's headline (HOME_PHONE_HEADLINE in HomePhone.astro). -->
-      <h1>Online healthcare <em>that’s more than medication.</em></h1>
+      <h1>Online healthcare that’s <em>more than medication.</em></h1>
       <p class="hero__lead">Personalized treatment from licensed U.S. providers, medications delivered by licensed U.S. pharmacies, and ongoing care and support throughout your treatment.</p>
 
       <ul class="hero__promise" aria-label="Our promises">
@@ -135,7 +135,8 @@ const startCards = [
     line-height: 1.06;
     font-weight: 700; letter-spacing: -0.02em; color: var(--navy);
   }
-  .hero__copy h1 em { color: var(--blue); }
+  /* Upright, with only "more than medication." in blue (owner, 2026-12-15). */
+  .hero__copy h1 em { font-style: normal; color: var(--blue); }
 
   .hero__lead {
     font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); color: var(--text-body);
