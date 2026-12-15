@@ -1,17 +1,40 @@
 ---
+/**
+ * Home page hero, desktop and tablet (the phone layout is HomePhone.astro).
+ *
+ * Desktop revision (2026-12-15, Money Maker plan move #1): one fixed headline instead of the rotating word,
+ * the trust strip and promise row from the phone home page, and three starting-price cards, so a visitor sees
+ * what care costs and that a refund is automatic without scrolling. The headline and both strips reuse the
+ * phone copy Derek approved on 2026-11-20. There is no generic "See If You Qualify" here: every such button
+ * opens one product's health questions, and the home page has no single product (phone rule, 2026-11-20).
+ */
 import Icon from '../Icon.astro';
-import AssessmentCta from '../AssessmentCta.astro';
 import LegitScriptSeal from '../LegitScriptSeal.astro';
 import { Picture } from 'astro:assets';
 import heroImg from '../../assets/images/hero-couple-coast.webp';
+import { PROGRAMS, startingPrice } from '../../lib/seo/catalog';
+import { PRICE_NOTE } from '../../config';
+
+/** Lowest starting price across one or more program pages, as "From $N/mo". */
+const from = (...paths: string[]): string | undefined => {
+  const prices = paths
+    .map((path) => PROGRAMS.find((p) => p.path === path))
+    .map((p) => (p ? startingPrice(p) : undefined))
+    .filter((n): n is number => n !== undefined);
+  return prices.length ? `From $${Math.min(...prices)}/mo` : undefined;
+};
+
+// Three programs to start from (plan: weight loss, peptides, hormones). Every other program is one click
+// away in the program cards below.
+const startCards = [
+  { href: '/weight-loss/', title: 'Weight loss', price: from('/weight-loss/'), image: '/images/weight/product-tirzepatide-compounded-cutout.webp' },
+  { href: '/peptides/', title: 'Peptide therapy', price: from('/peptides/'), image: '/images/peptide/vial-nad.webp' },
+  { href: '/hormone-optimization/', title: 'Hormone therapy', price: from('/mens-hormone-therapy/', '/womens-hormone-therapy/'), image: '/images/hormone/men-product-testosterone-cypionate-cutout.webp' },
+];
 ---
 <section class="hero">
-  <!-- Image is a direct child of the full-width section so it can bleed to the
-       right edge of the viewport (not clipped by the centered text wrapper). -->
-  <!-- LCP image: AVIF with a WebP fallback, at several widths. Stacked (<=860px)
-       it fills the viewport width. Beside the copy it is cropped (object-fit:
-       cover) into a frame taller than 16:9, so it needs close to the full
-       source width at every desktop size; 1666px keeps it as sharp as before. -->
+  <!-- LCP image: AVIF with a WebP fallback, at several widths. Beside the copy it is cropped (object-fit:
+       cover) into a tall frame; stacked (<=860px) it fills the viewport width. -->
   <Picture class="hero__img" src={heroImg} formats={['avif']} fallbackFormat="webp"
        widths={[480, 768, 1024, 1366, 1666]} sizes="(max-width: 860px) 100vw, 1666px"
        width={1666} height={944}
@@ -20,12 +43,42 @@ import heroImg from '../../assets/images/hero-couple-coast.webp';
 
   <div class="hero__wrap">
     <div class="hero__copy reveal">
-      <h1><span class="hero__line">Personalized</span><span class="hero__rotator" data-rotator><span class="hero__rotate-word">Wellness.</span></span><span class="hero__line">Simplified.</span></h1>
-      <hr class="rule rule--left" />
-      <p class="hero__lead">Personalized treatment plans, licensed healthcare providers, and ongoing support—all from the comfort of home.</p>
+      <ul class="hero__trust" aria-label="Why WellPeps">
+        <li><Icon name="stethoscope" />Licensed U.S. Providers</li>
+        <li><Icon name="pharmacy" />Licensed U.S. Pharmacies</li>
+        <li><Icon name="shield-check" />LegitScript Certified</li>
+      </ul>
+
+      <!-- Same words as the phone home page's headline (HOME_PHONE_HEADLINE in HomePhone.astro). -->
+      <h1>Online healthcare <em>that’s more than medication.</em></h1>
+      <p class="hero__lead">Personalized treatment from licensed U.S. providers, medications delivered by licensed U.S. pharmacies, and ongoing care and support throughout your treatment.</p>
+
+      <ul class="hero__promise" aria-label="Our promises">
+        <li><Icon name="check" />No hidden fees</li>
+        <li><Icon name="check" />Full refund if not prescribed</li>
+        <li><Icon name="check" />Cancel anytime</li>
+      </ul>
+
+      <p class="hero__start-label" id="hero-start">Start with a program</p>
+      <ul class="hero__start" aria-labelledby="hero-start">
+        {startCards.map((c) => (
+          <li>
+            <a class="hero__card" href={c.href}>
+              <img src={c.image} alt={`${c.title} treatment`} aria-hidden="true" width="56" height="64" loading="eager" />
+              <span class="hero__card-text">
+                <b>{c.title}</b>
+                {c.price && <span>{c.price}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <!-- Price terms stay next to prices (LegitScript / FTC). -->
+      <p class="hero__note">Starting monthly prices. {PRICE_NOTE}</p>
+
       <div class="hero__actions">
-        <AssessmentCta class="btn btn--primary btn--lg" />
-        <a href="/#programs" class="btn btn--secondary btn--lg">Explore Treatment Options <Icon name="arrow-right" /></a>
+        <a href="/#programs" class="btn btn--secondary btn--lg">Explore All Treatment Options <Icon name="arrow-right" /></a>
+        <a href="/states-we-serve/" class="hero__states">Available in all 50 states. See where a first video visit is needed.</a>
       </div>
       <LegitScriptSeal class="hero__seal" loading="eager" />
     </div>
@@ -37,21 +90,19 @@ import heroImg from '../../assets/images/hero-couple-coast.webp';
     position: relative;
     overflow: hidden;
     background: #fff;
-    min-height: clamp(520px, 58vw, 800px);
+    min-height: clamp(560px, 58vw, 860px);
     display: flex;
     align-items: center;
   }
 
-  /* Full-bleed to the viewport's right edge, square corners, feathers into white */
+  /* Full-bleed to the viewport's right edge, feathers into white on its left. */
   .hero__img {
     position: absolute;
     top: 0; right: 0; bottom: 0;
-    width: 60vw;
+    width: 56vw;
     height: 100%;
     object-fit: cover;
-    /* Source is 16:9 — wider than this frame, so `cover` crops left/right and
-       never the heads. The couple sits in the right third of the photo; hold
-       the crop window right so they stay put and the ocean fills the feather. */
+    /* The couple sits in the right third of the photo; hold the crop window right. */
     object-position: 85% center;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 20%, #000 46%);
             mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 20%, #000 46%);
@@ -66,107 +117,83 @@ import heroImg from '../../assets/images/hero-couple-coast.webp';
     padding-inline: clamp(1.25rem, 3vw, 3rem);
   }
   .hero__copy {
-    max-width: clamp(360px, 44vw, 640px);
-    padding-block: clamp(2rem, 4vw, 4rem);
-  }
-  .hero__copy h1 {
-    font-size: clamp(3.25rem, 1.8rem + 6.4vw, 6.5rem);
-    line-height: 1.02;
-    font-weight: 700; letter-spacing: -0.025em; color: var(--navy);
-  }
-  /* Rotating headline word — its own line so width changes never shift
-     "Simplified." below it. Left-aligned, so words grow rightward. */
-  /* Each headline line is a block so they stack cleanly at exactly 3 lines
-     (no <br>). The rotator's width = the copy column, and its word never
-     wraps — JS (fitWord) scales it to fit one line. */
-  .hero__line { display: block; }
-  .hero__rotator { display: block; }
-  .hero__rotate-word {
-    /* The rotating word is the hero's accent — it tracks the brand action blue
-       from the token, never a hard-coded copy of it. */
-    color: var(--blue);
-    display: inline-block;
-    white-space: nowrap;
-    transform-origin: left center;
-    transition: opacity 380ms var(--ease), transform 380ms var(--ease);
-  }
-  .hero__rotate-word.is-out { opacity: 0; transform: translateY(0.18em); }
-  @media (prefers-reduced-motion: reduce) {
-    .hero__rotate-word { transition: none; }
-    .hero__rotate-word.is-out { transform: none; }
+    max-width: clamp(560px, 55vw, 800px);
+    padding-block: clamp(1.75rem, 3vw, 3.25rem);
   }
 
-  .hero__lead {
-    font-size: clamp(1.1875rem, 1.1rem + 0.55vw, 1.5rem); color: var(--text-body);
-    max-width: 34ch; margin-top: 1.75rem;
+  .hero__trust {
+    display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem;
+    margin: 0; padding: 0; list-style: none;
+    font-size: var(--text-body-size); font-weight: 600; color: var(--navy);
   }
-  .hero__actions { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.25rem; max-width: 400px; }
+  .hero__trust li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .hero__trust :global(svg) { width: 1.2em; height: 1.2em; color: var(--blue); flex: none; }
+
+  .hero__copy h1 {
+    margin-top: 1.25rem;
+    font-size: clamp(2.5rem, 1rem + 2.8vw, 4.25rem);
+    line-height: 1.06;
+    font-weight: 700; letter-spacing: -0.02em; color: var(--navy);
+  }
+  .hero__copy h1 em { color: var(--blue); }
+
+  .hero__lead {
+    font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); color: var(--text-body);
+    max-width: 46ch; margin-top: 1rem;
+  }
+
+  .hero__promise {
+    display: inline-flex; flex-wrap: wrap; gap: 0.4rem 1.25rem;
+    margin: 1.25rem 0 0; padding: 0.85rem 1.25rem; list-style: none;
+    background: var(--navy); border-radius: 14px;
+    font-size: var(--text-body-size); font-weight: 600; color: #fff;
+  }
+  .hero__promise li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .hero__promise :global(svg) { width: 1.1em; height: 1.1em; color: #8fd0ff; flex: none; }
+
+  .hero__start-label {
+    margin-top: 1.5rem;
+    font-size: var(--text-body-size); font-weight: 700; color: var(--text-body);
+  }
+  .hero__start {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem;
+    margin: 0.6rem 0 0; padding: 0; list-style: none;
+  }
+  .hero__card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; height: 100%;
+    box-sizing: border-box; padding: 0.85rem 1rem 1rem;
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(8, 43, 89, 0.08);
+    color: var(--navy);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .hero__card:hover { transform: translateY(-3px); border-color: var(--blue); box-shadow: 0 12px 26px rgba(8, 43, 89, 0.14); }
+  .hero__card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .hero__card img { width: 56px; height: 64px; object-fit: contain; }
+  .hero__card-text { display: flex; flex-direction: column; gap: 0.15rem; font-size: var(--text-body-size); line-height: 1.25; }
+  .hero__card-text span { color: var(--blue-on-tint); font-weight: 600; }
+
+  .hero__note { margin-top: 0.75rem; font-size: var(--text-note); line-height: 1.5; color: var(--text-body); }
+
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+  .hero__states { font-size: var(--text-body-size); font-weight: 500; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .hero__states:hover { color: var(--blue-hover); }
   /* LegitScript seal at the top of the site (owner, 2026-10-10), below the buttons. */
-  .hero__copy :global(.hero__seal) { margin-top: 1.75rem; }
+  .hero__copy :global(.hero__seal) { margin-top: 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__card { transition: none; }
+    .hero__card:hover { transform: none; }
+  }
 
   @media (max-width: 860px) {
     .hero { flex-direction: column; min-height: 0; align-items: stretch; }
     .hero__img {
       position: relative; inset: auto; width: 100%; height: clamp(240px, 60vw, 380px);
-      /* Full-width band is wider than 16:9, so the crop is vertical here —
-         bias up to keep the couple's faces off the bottom edge. */
       object-position: center 30%;
       -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
               mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
     }
     .hero__copy { max-width: none; }
-    .hero__actions { max-width: none; }
   }
 </style>
-
-<script>
-  // Rotating hero word — swaps text every 3s with a fade/slide. Colour is NOT
-  // set here: .hero__rotate-word carries var(--blue) so the word always tracks
-  // the brand action blue rather than a copy of it.
-  const ROTATE_WORDS = [
-    'Wellness.', 'Weight Loss.', 'Hair Growth.', 'Sexual Wellness.',
-    'Healthy Aging.', 'Energy & Vitality.', 'Recovery.',
-  ];
-  const INTERVAL_MS = 3000;
-
-  const rotator = document.querySelector<HTMLElement>('[data-rotator]');
-  const word = rotator?.querySelector<HTMLElement>('.hero__rotate-word');
-  if (rotator && word) {
-    // Keep the phrase on one line (3-line headline). Let it grow past the
-    // text column into the faint left edge of the hero photo, and only shrink
-    // if it would reach the image's subject zone (~52vw). On the stacked
-    // mobile layout (<=860px) there's no side image, so fit to the column.
-    const SAFE_RIGHT_VW = 0.52;
-    const fitWord = () => {
-      word.style.fontSize = '';                       // reset to inherited (fluid) size
-      const stacked = window.innerWidth <= 860;
-      const left = rotator.getBoundingClientRect().left;
-      const avail = stacked
-        ? rotator.clientWidth
-        : Math.max(rotator.clientWidth, window.innerWidth * SAFE_RIGHT_VW - left);
-      const natural = word.getBoundingClientRect().width;
-      if (avail > 0 && natural > avail) {
-        const base = parseFloat(getComputedStyle(word).fontSize);
-        word.style.fontSize = (base * (avail / natural) * 0.99) + 'px';
-      }
-    };
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const OUT_MS = reduce ? 0 : 380; // must match the CSS transition duration
-    let i = 0;
-
-    fitWord(); // fit the initial word
-    window.addEventListener('resize', fitWord);
-
-    setInterval(() => {
-      word.classList.add('is-out');
-      setTimeout(() => {
-        i = (i + 1) % ROTATE_WORDS.length;
-        word.textContent = ROTATE_WORDS[i];
-
-        fitWord();                    // scale while invisible, then fade in
-        word.classList.remove('is-out');
-      }, OUT_MS);
-    }, INTERVAL_MS);
-  }
-</script>

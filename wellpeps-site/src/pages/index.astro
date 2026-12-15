@@ -1,16 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
-import WhyChoose from '../components/sections/WhyChoose.astro';
-import HelpFind from '../components/sections/HelpFind.astro';
 import Programs from '../components/sections/Programs.astro';
 import Journey from '../components/sections/Journey.astro';
-import Includes from '../components/sections/Includes.astro';
 import WhatsIncluded from '../components/sections/WhatsIncluded.astro';
 import Safety from '../components/sections/Safety.astro';
 import Insights from '../components/sections/Insights.astro';
 import Faq from '../components/sections/Faq.astro';
-import FinalCta from '../components/sections/FinalCta.astro';
 import GuideRing from '../components/guides/GuideRing.astro';
 import HomePhone from '../components/sections/HomePhone.astro';
 import { EBOOKS } from '../data/ebooks';
@@ -26,17 +22,17 @@ const jsonLd = [faqPage(toFaqs(faqs), '/')];
 >
   <div class="ph-only"><HomePhone /></div>
   <div class="ph-hide">
+    {/* Desktop revision 2026-12-15: the hero carries the trust strip, promise row and starting prices, so Why
+        Choose, We Help You Find, Every Program Includes and the closing CTA band left the page; what the monthly
+        price covers moved up to follow the program cards. Products still come before the guide band (Derek,
+        2026-11-12). */}
     <Hero />
-    <WhyChoose />
-    <HelpFind />
     <Programs />
+    <WhatsIncluded />
     <Journey />
-    <Includes />
-    <WhatsIncluded tinted />
     <Safety />
     <Insights />
     <GuideRing books={EBOOKS} />
     <Faq />
-    <FinalCta />
   </div>
 </BaseLayout>
