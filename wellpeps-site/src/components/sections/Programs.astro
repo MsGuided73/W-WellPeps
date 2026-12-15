@@ -1,6 +1,17 @@
 ---
 import Icon from '../Icon.astro';
+import { PRICE_NOTE } from '../../config';
 import { programs } from '../../data/programs';
+import { PROGRAMS, startingPrice } from '../../lib/seo/catalog';
+
+/** "From $N/mo": the lowest product price across the card's program pages (same source as the phone tiles). */
+const fromPrice = (paths: string[]): string | undefined => {
+  const prices = paths
+    .map((path) => PROGRAMS.find((x) => x.path === path))
+    .map((x) => (x ? startingPrice(x) : undefined))
+    .filter((n): n is number => n !== undefined);
+  return prices.length ? `From $${Math.min(...prices)}/mo` : undefined;
+};
 ---
 <section class="section section--light-blue-gray" id="programs">
   <div class="container">
@@ -13,23 +24,30 @@ import { programs } from '../../data/programs';
       {programs.map((p) => (
         <article class="card program">
           <div class="program__media">
-            <img src={p.image} width="780" height="520" alt={p.imageAlt} loading="lazy" />
-            {p.status === 'coming-soon' && <span class="program__badge">Coming Soon</span>}
+            <img class:list={[{ 'program__img--contain': p.imageFit === 'contain' }]} src={p.image} width="780" height="520" alt={p.imageAlt} loading="lazy" />
+            {p.status === 'coming-soon'
+              ? <span class="program__badge">Coming Soon</span>
+              : <span class="program__badge program__badge--live"><span class="program__dot" aria-hidden="true"></span>Available now</span>}
           </div>
           <div class="program__body">
             <h3>{p.title}</h3>
             <p class="program__tagline">{p.tagline}</p>
             <hr class="rule rule--left" />
             <p class="program__blurb">{p.blurb}</p>
-            <a href={p.href}
-               class={`pill-link${p.status === 'coming-soon' ? ' pill-link--muted' : ''}`}>
-              {p.status === 'live' ? 'Explore Program' : 'Notify Me'}
-              <Icon name="arrow-right" />
-            </a>
+            <div class="program__foot">
+              {p.status === 'live' && fromPrice(p.pricePaths) && <span class="program__price">{fromPrice(p.pricePaths)}</span>}
+              <a href={p.href}
+                 class={`pill-link${p.status === 'coming-soon' ? ' pill-link--muted' : ''}`}>
+                {p.status === 'live' ? 'Explore Program' : 'Notify Me'}
+                <Icon name="arrow-right" />
+              </a>
+            </div>
           </div>
         </article>
       ))}
     </div>
+    <!-- Price terms stay next to prices (LegitScript / FTC). -->
+    <p class="programs__note reveal">Starting monthly prices; your price depends on the treatment your provider prescribes. {PRICE_NOTE} Compounded medications are not FDA-approved. A prescription is not guaranteed.</p>
   </div>
 </section>
 
@@ -40,15 +58,27 @@ import { programs } from '../../data/programs';
   }
   .program { overflow: hidden; display: flex; flex-direction: column; }
   .program:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-  /* Banner close to the guide but a touch taller so faces aren't over-cropped */
-  .program__media { position: relative; aspect-ratio: 11 / 6; overflow: hidden; }
-  .program__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform 0.5s var(--ease); }
+  /* Product photos replaced the lifestyle photos (desktop revision 2026-12-15); a cut-out vial sits whole on the pale panel. */
+  .program__media { position: relative; aspect-ratio: 11 / 6; overflow: hidden; background: var(--bg-cool-blue); }
+  .program__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; transition: transform 0.5s var(--ease); }
+  .program__media img.program__img--contain { object-fit: contain; padding: 1rem; box-sizing: border-box; }
   .program:hover .program__media img { transform: scale(1.04); }
   .program__badge {
     position: absolute; top: 0.9rem; left: 0.9rem;
     background: rgba(8,43,89,0.9); color: #fff; font-size: var(--text-body-size); font-weight: 600;
     letter-spacing: 0.04em; text-transform: uppercase; padding: 0.35rem 0.7rem; border-radius: var(--radius-pill);
   }
+  .program__badge--live {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    background: var(--bg-soft-mint); color: #0E5C3A; text-transform: none; letter-spacing: 0;
+  }
+  .program__dot { width: 0.55em; height: 0.55em; border-radius: 50%; background: #1F8A5B; }
+  .program__foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);
+  }
+  .program__price { font-size: var(--text-card-body); font-weight: 700; color: var(--navy); }
+  .programs__note { margin: 2rem auto 0; max-width: 70ch; text-align: center; font-size: var(--text-note); line-height: 1.55; color: var(--text-body); }
   .program__body { padding: 1.6rem 1.6rem 1.7rem; display: flex; flex-direction: column; flex: 1; }
   .program__body h3 { font-size: var(--text-card-title); font-weight: 600; line-height: 1.15; }
   /* Tagline hugs the title (one group); blurb sits clearly below the pair */
@@ -59,7 +89,7 @@ import { programs } from '../../data/programs';
   .program__blurb { margin-top: 0.95rem; color: var(--text-body); font-size: var(--text-card-body); line-height: 1.6; flex: 1; }
   /* Compact CTA to match the guide's pill (less padding, smaller text) */
   .program .pill-link {
-    margin-top: 1rem; align-self: flex-start;
+    align-self: flex-start;
     padding: 0.55rem 1.1rem; font-size: var(--text-note); gap: 0.45rem;
   }
   .program .pill-link svg { width: 0.95em; height: 0.95em; }

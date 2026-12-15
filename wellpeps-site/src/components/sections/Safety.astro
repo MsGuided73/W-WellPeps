@@ -1,4 +1,5 @@
 ---
+import Icon from '../Icon.astro';
 import { safety } from '../../data/content';
 ---
 <section class="section section--cool-blue" id="safety">
@@ -18,10 +19,17 @@ import { safety } from '../../data/content';
         </article>
       ))}
     </div>
+    <!-- Moved here from the Why Choose section when it left the home page (desktop revision 2026-12-15),
+         so the home page still links to Why WellPeps. -->
+    <p class="safety__more reveal">
+      <a href="/why-wellpeps" class="arrow-link">Explore all the reasons Patients choose WellPeps <Icon name="arrow-right" /></a>
+    </p>
   </div>
 </section>
 
 <style>
+  .safety__more { text-align: center; margin-top: 2rem; }
+  .safety__more .arrow-link { font-size: var(--text-lead); font-weight: 700; }
   .safety__grid {
     /* 4-up: the LegitScript card is back since certification (2026-10-09). */
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
