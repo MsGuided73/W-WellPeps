@@ -24,7 +24,7 @@ const fromPrice = (paths: string[]): string | undefined => {
       {programs.map((p) => (
         <article class="card program">
           <div class="program__media">
-            <img class:list={[{ 'program__img--contain': p.imageFit === 'contain' }]} src={p.image} width="780" height="520" alt={p.imageAlt} loading="lazy" />
+            <img src={p.image} width="780" height="520" alt={p.imageAlt} loading="lazy" />
             {p.status === 'coming-soon'
               ? <span class="program__badge">Coming Soon</span>
               : <span class="program__badge program__badge--live"><span class="program__dot" aria-hidden="true"></span>Available now</span>}
@@ -58,10 +58,9 @@ const fromPrice = (paths: string[]): string | undefined => {
   }
   .program { overflow: hidden; display: flex; flex-direction: column; }
   .program:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-  /* Product photos replaced the lifestyle photos (desktop revision 2026-12-15); a cut-out vial sits whole on the pale panel. */
+  /* Cut-out product images replaced the lifestyle photos (desktop revision 2026-12-15); each sits whole on the pale panel. */
   .program__media { position: relative; aspect-ratio: 11 / 6; overflow: hidden; background: var(--bg-cool-blue); }
-  .program__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; transition: transform 0.5s var(--ease); }
-  .program__media img.program__img--contain { object-fit: contain; padding: 1rem; box-sizing: border-box; }
+  .program__media img { width: 100%; height: 100%; object-fit: contain; padding: 1.5rem 1rem 0.85rem; box-sizing: border-box; transition: transform 0.5s var(--ease); }
   .program:hover .program__media img { transform: scale(1.04); }
   .program__badge {
     position: absolute; top: 0.9rem; left: 0.9rem;

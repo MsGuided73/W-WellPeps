@@ -27,9 +27,9 @@ const from = (...paths: string[]): string | undefined => {
 // Three programs to start from (plan: weight loss, peptides, hormones). Every other program is one click
 // away in the program cards below.
 const startCards = [
-  { href: '/weight-loss/', title: 'Weight loss', price: from('/weight-loss/'), image: '/images/weight/product-tirzepatide-compounded.webp', photo: true },
-  { href: '/peptides/', title: 'Peptide therapy', price: from('/peptides/'), image: '/images/peptide/vial-nad.webp', photo: false },
-  { href: '/hormone-optimization/', title: 'Hormone therapy', price: from('/mens-hormone-therapy/', '/womens-hormone-therapy/'), image: '/images/hormone/men-product-testosterone-cypionate.webp', photo: true },
+  { href: '/weight-loss/', title: 'Weight loss', price: from('/weight-loss/'), image: '/images/weight/product-tirzepatide-compounded-cutout.webp' },
+  { href: '/peptides/', title: 'Peptide therapy', price: from('/peptides/'), image: '/images/peptide/vial-nad.webp' },
+  { href: '/hormone-optimization/', title: 'Hormone therapy', price: from('/mens-hormone-therapy/', '/womens-hormone-therapy/'), image: '/images/hormone/men-product-testosterone-cypionate-cutout.webp' },
 ];
 ---
 <section class="hero">
@@ -64,7 +64,7 @@ const startCards = [
         {startCards.map((c) => (
           <li>
             <a class="hero__card" href={c.href}>
-              <img class:list={[{ 'hero__card-photo': c.photo }]} src={c.image} alt={`${c.title} treatment`} aria-hidden="true" width="56" height="64" loading="eager" />
+              <img src={c.image} alt={`${c.title} treatment`} aria-hidden="true" width="56" height="64" loading="eager" />
               <span class="hero__card-text">
                 <b>{c.title}</b>
                 {c.price && <span>{c.price}</span>}
@@ -170,8 +170,6 @@ const startCards = [
   .hero__card:hover { transform: translateY(-3px); border-color: var(--blue); box-shadow: 0 12px 26px rgba(8, 43, 89, 0.14); }
   .hero__card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
   .hero__card img { width: 56px; height: 64px; object-fit: contain; }
-  /* Product photos (with their own background) crop to a rounded tile; cut-out vials show whole. */
-  .hero__card img.hero__card-photo { width: 64px; object-fit: cover; border-radius: 10px; }
   .hero__card-text { display: flex; flex-direction: column; gap: 0.15rem; font-size: var(--text-body-size); line-height: 1.25; }
   .hero__card-text span { color: var(--blue-on-tint); font-weight: 600; }
 
