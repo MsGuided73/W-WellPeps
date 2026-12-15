@@ -41,6 +41,8 @@ const { products, program } = Astro.props.page;
           program={program}
         />
       ))}
+      {/* Cards sold under another program (Peptide Therapy also shows Sermorelin and NAD+). */}
+      <slot />
     </div>
 
     <p class="hprod__foot reveal">{products.footnote}</p>

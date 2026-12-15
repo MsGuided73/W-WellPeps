@@ -8,13 +8,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LearnMore from '../components/LearnMore.astro';
 import HormoneHero from '../components/sections/hormone/HormoneHero.astro';
 import HormoneProducts from '../components/sections/hormone/HormoneProducts.astro';
+import StandardProductCard from '../components/StandardProductCard.astro';
 import HormoneCta from '../components/sections/hormone/HormoneCta.astro';
 import HormoneFaq from '../components/sections/hormone/HormoneFaq.astro';
 import PeptidesBand from '../components/sections/peptides/PeptidesBand.astro';
 import PeptidesValues from '../components/sections/peptides/PeptidesValues.astro';
 import PeptidesGuideSoon from '../components/sections/peptides/PeptidesGuideSoon.astro';
 import PeptidesPhone from '../components/sections/peptides/PeptidesPhone.astro';
-import { PEPTIDES_PAGE_UPDATED, peptidesPage as page } from '../data/peptides';
+import { PEPTIDES_PAGE_UPDATED, SHARED_PROGRAM, peptidesPage as page, sharedProducts } from '../data/peptides';
+import { VIAL_ALT } from '../data/peptide';
+import { toProductKey } from '../lib/cta';
 import { programAt } from '../lib/seo/catalog';
 import { breadcrumbs, faqPage, programService } from '../lib/seo/schema';
 
@@ -35,7 +38,25 @@ const jsonLd = [
   <div class="ph-hide">
   <HormoneHero page={page} />
   <PeptidesBand band={page.intro} id="power-of-peptides" />
-  <HormoneProducts page={page} />
+  <HormoneProducts page={page}>
+    {/* Healthy Aging products: their buttons, disclosures and "Learn More" pages are that program's. */}
+    {sharedProducts.map((p) => (
+      <StandardProductCard
+        id={toProductKey(p.name)}
+        image={p.vial}
+        alt={VIAL_ALT[p.vial]}
+        name={p.name}
+        productName={p.subtitle}
+        description={p.description}
+        form={p.variants ? p.variants.map((v) => v.label).join(' or ') : p.methodOfUse}
+        features={p.features}
+        price={p.price}
+        priceUnit="/month"
+        plans={p.variants?.map((v) => ({ label: v.label, price: v.price, priceUnit: '/month', product: v.product }))}
+        program={SHARED_PROGRAM}
+      />
+    ))}
+  </HormoneProducts>
   <PeptidesBand band={page.understanding} id="understanding-peptides" />
   {/* Derek 2026-11-19: "this will be a peptide book, coming soon". */}
   <PeptidesGuideSoon />

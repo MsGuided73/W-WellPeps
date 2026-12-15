@@ -28,6 +28,8 @@ export interface PriceOption {
   name?: string;
   /** Its PRODUCT_DISCLOSURES key, when that differs from `product` (a plan or a form). */
   disclosure?: string;
+  /** The program it is sold under, when that differs from the page's (Sermorelin and NAD+ on Peptide Therapy). */
+  program?: ProgramSlug;
 }
 export interface PriceGroup {
   label: string;
@@ -51,7 +53,7 @@ const { program, groups, terms = DEFAULT_TERMS, heading } = Astro.props;
 const uid = `pbox-${program}-${groups.flatMap((g) => g.options).map((o) => toProductKey(o.product)).join('-').slice(0, 40)}`;
 const all = groups.flatMap((g) => g.options);
 const keyOf = (o: PriceOption) => toProductKey(o.product);
-const discOf = (o: PriceOption) => shortDisclosure(program, o.disclosure ?? o.product);
+const discOf = (o: PriceOption) => shortDisclosure(o.program ?? program, o.disclosure ?? o.product);
 ---
 <div class="ph-pbox" data-ph-pbox>
   {heading && (
@@ -86,7 +88,7 @@ const discOf = (o: PriceOption) => shortDisclosure(program, o.disclosure ?? o.pr
   <p class="ph-sel" aria-live="polite" data-ph-sel>For <b>{all[0].name ?? all[0].product}</b> · ${all[0].price}{all[0].unit ?? '/mo'}</p>
   {all.map((o, i) => (
     <div class="ph-pbox__cta" data-ph-cta={keyOf(o)} hidden={i > 0}>
-      <AssessmentCta program={program} product={o.product} class="ph-btn" arrow />
+      <AssessmentCta program={o.program ?? program} product={o.product} class="ph-btn" arrow />
     </div>
   ))}
   <p class="ph-terms">{terms}</p>

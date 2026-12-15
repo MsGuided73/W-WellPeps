@@ -30,6 +30,8 @@ export interface PhoneCard {
   note?: string;
   /** Its PRODUCT_DISCLOSURES key, when that differs from `product` (e.g. a form of NAD+). */
   disclosure?: string;
+  /** The program it is sold under, when that differs from the page's (Sermorelin and NAD+ on Peptide Therapy). */
+  program?: ProgramSlug;
   /** The product's own page. */
   href: string;
   /** Glass cards: a full photo (Peptide Therapy's marble shots) instead of a vial cutout close-up. */
@@ -45,7 +47,7 @@ interface Props {
   variant?: 'tint' | 'glass';
 }
 const { program, cards, help, variant = 'tint' } = Astro.props;
-const tagsOf = (c: PhoneCard) => [...c.tags, ...shortDisclosure(program, c.disclosure ?? c.product).tags];
+const tagsOf = (c: PhoneCard) => [...c.tags, ...shortDisclosure(c.program ?? program, c.disclosure ?? c.product).tags];
 ---
 <div class:list={['ph-cards', { 'ph-cards--glass': variant === 'glass' }]}>
   {cards.map((c) => variant === 'glass' ? (
