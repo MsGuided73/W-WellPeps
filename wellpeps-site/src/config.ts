@@ -250,6 +250,10 @@ export const HAIR_COMING_SOON =
 export const PRICE_NOTE =
   'One monthly price covers your licensed clinician’s review, follow-up care, your medication if prescribed, messaging with your care team, and standard shipping. Lab tests are billed separately. You pay at checkout, and if a clinician does not prescribe, we refund you in full.';
 
+/** The same terms where hormone therapy is priced too (home page hero and program cards): lab tests are not
+ *  refunded, as the hormone pages already say (data/hormone.ts). */
+export const HOME_PRICE_NOTE = PRICE_NOTE.replace(/\.$/, ', except the cost of any lab tests.');
+
 /** Existing-patient login on GEN Health. Opens in the same tab: the portal is on
  *  our own domain and branding, so it is the next screen of one product, not an
  *  external site (decided 2026-09-19). Linked from the nav and the footer. */

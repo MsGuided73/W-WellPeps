@@ -1,19 +1,34 @@
 /** Wellness program cards (Section 4). Order matches the MASTER Guide; Peptide Therapy added last (2026-12-15).
- *  Desktop revision 2026-12-15: each card shows the program's own products, cut out on a transparent background
- *  (backgrounds removed in Canva), and its starting price. */
+ *  Each card shows a lifestyle photo with the program's own products, cut out, at its bottom right, placed as on
+ *  the Healthy Aging product cards (owner and Derek, 2026-12-15), and its starting price. */
 import { HAIR_COMING_SOON } from '../config';
+
+/** The product cut-out over the photo. Sizes are px at full card width and scale down with the card. */
+export interface ProgramProduct {
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** How far the image hangs below the photo. A wide group hangs less, so it never covers the card title. */
+  hang: number;
+  /** Room the title and tagline leave on the right for a product that hangs beside them. */
+  clear: number;
+}
 
 export interface Program {
   slug: string;
   title: string;
   tagline: string;      // italic serif accent line
   blurb: string;
-  image: string;
-  imageAlt: string;
+  photo: string;
+  photoAlt: string;
+  product: ProgramProduct;
   status: 'live' | 'coming-soon';
   href: string;         // sub-page for the program (waitlist page when coming soon)
   /** Program pages whose lowest product price is the card's "From $N/mo" (see lib/seo/catalog). */
   pricePaths: string[];
+  /** Extra links inside the card, for a program with more than one page. */
+  links?: { label: string; href: string }[];
 }
 
 export const programs: Program[] = [
@@ -22,8 +37,9 @@ export const programs: Program[] = [
     title: 'Weight Management',
     tagline: 'Feel Your Best',
     blurb: 'Personalized medical weight management designed to help you achieve sustainable, lasting results.',
-    image: '/images/weight/product-tirzepatide-compounded-cutout.webp',
-    imageAlt: 'An amber vial labeled Tirzepatide, Compounded, Rx Only',
+    photo: '/images/program-weight.webp',
+    photoAlt: 'Woman running along the beach at sunrise',
+    product: { image: '/images/weight/product-tirzepatide-compounded-cutout.webp', alt: 'An amber vial labeled Tirzepatide, Compounded, Rx Only', width: 91, height: 186, hang: 99, clear: 88 },
     status: 'live',
     href: '/weight-loss',
     pricePaths: ['/weight-loss/'],
@@ -33,8 +49,9 @@ export const programs: Program[] = [
     title: 'Hair Restoration',
     tagline: 'Rediscover Your Confidence',
     blurb: 'Provider-guided treatments to help regrow hair and restore natural confidence.',
-    image: '/images/hair/product-combo-cutout.webp',
-    imageAlt: 'Hair restoration treatments: finasteride and minoxidil',
+    photo: '/images/program-hair.webp',
+    photoAlt: 'A smiling man in a white T-shirt outdoors on a sunny day',
+    product: { image: '/images/hair/product-combo-cutout.webp', alt: 'Hair restoration treatments: finasteride and minoxidil', width: 182, height: 150, hang: 25, clear: 0 },
     // Derived from the one launch switch so this card, the program page band,
     // and the product-card ribbons all flip together. Renders exactly like the
     // Hormone Optimization card while true.
@@ -49,8 +66,9 @@ export const programs: Program[] = [
     title: 'Sexual Wellness',
     tagline: 'Reconnect',
     blurb: 'Personalized solutions to improve performance, confidence, and intimacy.',
-    image: '/images/sexual/product-tadalafil-daily-cutout.webp',
-    imageAlt: 'A bottle of compounded daily tadalafil',
+    photo: '/images/sexual/program-couple.webp',
+    photoAlt: 'A couple embracing tenderly at home in the evening',
+    product: { image: '/images/sexual/product-tadalafil-daily-cutout.webp', alt: 'A bottle of compounded daily tadalafil', width: 132, height: 154, hang: 86, clear: 130 },
     status: 'live',
     href: '/sexual-wellness',
     pricePaths: ['/sexual-wellness/'],
@@ -61,8 +79,9 @@ export const programs: Program[] = [
     tagline: 'Thrive',
     blurb: 'Optimize your health, boost energy, and support long-term vitality.',
     // Glutathione, NAD+ and Sermorelin vials; every label says "Compounded" (owner, 2026-12-15).
-    image: '/images/peptide/program-healthy-aging-trio-v2.webp',
-    imageAlt: 'Three amber vials labeled Glutathione, NAD+ and Sermorelin, each marked Compounded, Rx Only',
+    photo: '/images/program-longevity.webp',
+    photoAlt: 'Woman hiking near a mountain lake',
+    product: { image: '/images/peptide/program-healthy-aging-trio-v2.webp', alt: 'Three amber vials labeled Glutathione, NAD+ and Sermorelin, each marked Compounded, Rx Only', width: 213, height: 160, hang: 26, clear: 0 },
     status: 'live',
     href: '/healthy-aging',
     pricePaths: ['/healthy-aging/'],
@@ -72,12 +91,17 @@ export const programs: Program[] = [
     title: 'Hormone Optimization',
     tagline: 'Provider-Guided Care',
     blurb: 'Provider-guided testosterone therapy for men and menopause hormone therapy for women.',
-    image: '/images/hormone/men-product-testosterone-cypionate-cutout.webp',
-    imageAlt: 'A vial of Testosterone Cypionate',
+    photo: '/images/hormone/program-couple.webp',
+    photoAlt: 'A smiling man and woman side by side on a coastal path',
+    product: { image: '/images/hormone/program-testosterone-progesterone.webp', alt: 'A vial labeled Testosterone Cypionate and a bottle labeled Progesterone, both marked Compounded, Rx Only', width: 125, height: 132, hang: 18, clear: 0 },
     // Available since 2026-11-10; the hub page links to the men's and women's program pages.
     status: 'live',
     href: '/hormone-optimization/',
     pricePaths: ['/mens-hormone-therapy/', '/womens-hormone-therapy/'],
+    links: [
+      { label: 'Men’s Hormone Therapy', href: '/mens-hormone-therapy/' },
+      { label: 'Women’s Hormone Therapy', href: '/womens-hormone-therapy/' },
+    ],
   },
   {
     slug: 'peptide-therapy',
@@ -85,8 +109,9 @@ export const programs: Program[] = [
     tagline: 'Provider-Guided Care',
     // The Peptide Therapy page's own hero lead (softened for compliance, 2026-11-19), not new copy.
     blurb: 'Learn about the science of peptides and the areas researchers are studying, from weight management and metabolic health to recovery, cognitive function, and healthy aging.',
-    image: '/images/peptide/vial-sermorelin-compounded.webp',
-    imageAlt: 'An amber vial labeled Sermorelin, Compounded, Rx Only',
+    photo: '/images/peptide/photo-sermorelin.webp',
+    photoAlt: 'A man pausing during a mountain hike at sunrise',
+    product: { image: '/images/peptide/vial-sermorelin-compounded.webp', alt: 'An amber vial labeled Sermorelin, Compounded, Rx Only', width: 92, height: 186, hang: 99, clear: 88 },
     status: 'live',
     href: '/peptides/',
     pricePaths: ['/peptides/'],

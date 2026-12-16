@@ -140,3 +140,12 @@ export function startingPrice(program: ProgramEntry): number | undefined {
   const prices = program.treatments.map((t) => t.monthlyPrice).filter((n): n is number => n !== undefined);
   return prices.length ? Math.min(...prices) : undefined;
 }
+
+/** Lowest starting price across one or more program pages, as "From $N/mo" (home page hero and program cards). */
+export function fromPrice(paths: readonly string[]): string | undefined {
+  const prices = paths
+    .map((path) => PROGRAMS.find((p) => p.path === path))
+    .map((p) => (p ? startingPrice(p) : undefined))
+    .filter((n): n is number => n !== undefined);
+  return prices.length ? `From $${Math.min(...prices)}/mo` : undefined;
+}
