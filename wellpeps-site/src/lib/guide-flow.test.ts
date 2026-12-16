@@ -43,6 +43,12 @@ describe('the guide an article points to', () => {
     expect(guideForArticle(article('peptides-wellness', 'nad-vs-nmn', 'NAD vs NMN'))?.slug).toBe('nad-therapy');
   });
 
+  test('an article about peptides gets the Peptides guide; one about a single therapy keeps Healthy Aging', () => {
+    expect(guideForArticle(article('peptides-wellness', 'what-are-peptides', 'What Are Peptides? Understanding Peptide Therapy'))?.slug).toBe('peptides');
+    expect(guideForArticle(article('peptides-wellness', 'sermorelin-explained', 'What Is Sermorelin and How Does It Work?'))?.slug).toBe('healthy-aging-vitality');
+    expect(guideForArticle(article('peptides-wellness', 'glutathione-explained', 'Glutathione Explained'))?.slug).toBe('healthy-aging-vitality');
+  });
+
   test('a word that merely contains "nad" does not', () => {
     expect(guideForArticle(article('peptides-wellness', 'canada-shipping', 'Shipping to Canada and beyond'))?.slug).toBe('healthy-aging-vitality');
   });

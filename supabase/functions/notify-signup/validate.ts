@@ -26,6 +26,7 @@ export const SOURCES = [
   'ebook_modern_healthcare',
   'ebook_mens_hormone',
   'ebook_womens_hormone',
+  'ebook_peptides',
 ] as const;
 
 /** The footer newsletter names no health topic, so it needs no consent box. */

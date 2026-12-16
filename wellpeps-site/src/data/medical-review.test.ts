@@ -104,6 +104,6 @@ describe('Smart Patient Guide reviews', () => {
     const { reviewForGuide, guidesReviewedBy } = await import('./medical-review');
     expect(reviewForGuide('mens-hormone-therapy')).toMatchObject({ reviewedOn: '2026-11-12', reviewer: { id: 'rahel-yirga-md' } });
     expect(reviewForGuide('not-a-guide')).toBeUndefined();
-    expect(guidesReviewedBy('rahel-yirga-md')).toHaveLength(8);
+    expect(guidesReviewedBy('rahel-yirga-md')).toHaveLength(9);
   });
 });

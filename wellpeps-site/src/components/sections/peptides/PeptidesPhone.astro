@@ -4,19 +4,19 @@
  * the other program pages (PR 25): headline and three check lines, the price box once a product is priced, the
  * six products as Ice glass cards over their marble photos (owner, 2026-11-21), then Sermorelin and NAD+ from
  * Healthy Aging (owner, 2026-12-15) as vial cards linking to that program's pages, the short disclosure line, the
- * two education bands, the Peptides guide (coming soon), every FAQ and the compounded fine print.
+ * two education bands, the Peptides guide, every FAQ and the compounded fine print.
  * Copy and products come from data/peptides.ts.
  */
 import Icon from '../../Icon.astro';
 import PhonePriceBox from '../../phone/PhonePriceBox.astro';
 import PhoneProductCards from '../../phone/PhoneProductCards.astro';
 import PhoneFaq from '../../phone/PhoneFaq.astro';
+import PhoneGuide from '../../phone/PhoneGuide.astro';
 import { SHARED_PROGRAM, peptidesPage as page, sharedProducts } from '../../../data/peptides';
 import { VIAL_ALT } from '../../../data/peptide';
 import { COMPOUNDED_SENTENCE } from '../../../data/product-disclosures';
 import { shortDisclosure } from '../../../lib/disclosure-line';
 import { isPlanLive, productPath } from '../../../lib/products';
-import { GUIDES_INDEX_PATH } from '../../../lib/guide-flow';
 
 const program = 'peptides' as const;
 const items = page.products.items;
@@ -81,6 +81,7 @@ const line = shortDisclosure(program, items[0].name);
   </div>
 
   {groups.length > 0 && <PhonePriceBox program={program} groups={groups} />}
+  <PhoneGuide program={program} variant="row" question="New to peptides?" tint="var(--ph-t-help)" />
 
   <h2 class="ph-htitle" id="ph-treatments">{page.products.title}</h2>
   <p class="ph-lede" style="padding-top:0">{page.products.intro}</p>
@@ -95,12 +96,7 @@ const line = shortDisclosure(program, items[0].name);
     </section>
   ))}
 
-  <section class="ph-band" style="background:var(--ph-t-help)" aria-label="Smart Patient Guide">
-    <span class="ph-eyebrow">Coming soon</span>
-    <h2>Smart Patient Guide: <em>Peptide Therapy</em></h2>
-    <p>Our other free guides are ready to download now.</p>
-    <a class="ph-btn ph-btn--light" href={GUIDES_INDEX_PATH}>Explore all free eBooks</a>
-  </section>
+  <PhoneGuide program={program} variant="band" tint="var(--ph-t-help)" />
 
   <PhoneFaq faqs={page.faqs} />
   <p class="ph-fine">{COMPOUNDED_SENTENCE} {page.products.footnote} Prescription required.</p>

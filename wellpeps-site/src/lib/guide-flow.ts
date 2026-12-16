@@ -36,10 +36,15 @@ interface ArticleRef {
 /** NAD+ sits inside the healthy-aging category; "nad" must be a whole word so "Canada" never matches. */
 const NAD_WORD = /\bnad\b/i;
 
-/** The guide an article should point to: its category's guide, or the NAD+ guide for an NAD+ article. */
+/** "What Are Peptides?" is in the same category; only an article that names peptides gets the Peptides guide. */
+const PEPTIDE_WORD = /\bpeptides?\b/i;
+
+/** The guide an article should point to: its category's guide, or the NAD+ or Peptides guide for an article about those. */
 export function guideForArticle(article: ArticleRef): Ebook | undefined {
-  if (article.category.slug === 'peptides-wellness' && NAD_WORD.test(`${article.slug} ${article.title}`)) {
-    return EBOOKS.find((book) => book.slug === 'nad-therapy');
+  if (article.category.slug === 'peptides-wellness') {
+    const name = `${article.slug} ${article.title}`;
+    if (NAD_WORD.test(name)) return EBOOKS.find((book) => book.slug === 'nad-therapy');
+    if (PEPTIDE_WORD.test(name)) return EBOOKS.find((book) => book.slug === 'peptides');
   }
   return ebooksForCategory(article.category.slug)[0];
 }

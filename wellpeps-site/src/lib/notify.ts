@@ -23,7 +23,8 @@ export type SignupSource =
   | 'ebook_nad'
   | 'ebook_modern_healthcare'
   | 'ebook_mens_hormone'
-  | 'ebook_womens_hormone';
+  | 'ebook_womens_hormone'
+  | 'ebook_peptides';
 
 import { consentFields, guideConsentFields, type ConsentChoice } from './form-consent';
 

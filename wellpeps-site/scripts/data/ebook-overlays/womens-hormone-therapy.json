@@ -1,0 +1,23 @@
+{
+ "_note": "Applied by scripts/publish-ebook.py on top of the approved PDF. links: clickable areas the PDF lacks (percent of the page). text: each page's words, for a PDF whose pages are pictures.",
+ "links": [
+  {
+   "page": 20,
+   "href": "https://wellpeps.com/womens-hormone-therapy/#hormone-products",
+   "label": "See If You Qualify",
+   "x": 56.5,
+   "y": 35.51,
+   "w": 25.61,
+   "h": 4.45
+  },
+  {
+   "page": 20,
+   "href": "https://wellpeps.com/",
+   "label": "www.wellpeps.com",
+   "x": 7.35,
+   "y": 78.22,
+   "w": 20.83,
+   "h": 1.99
+  }
+ ]
+}

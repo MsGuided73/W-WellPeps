@@ -30,6 +30,8 @@ For the security headers (the production server blocks inline scripts and styles
 
 ## Decisions and things to know
 
+- **Published guides (2026-12-16).** Eight: the six below plus Women’s Hormone Therapy and Peptides. Men’s Hormone Therapy is built but held (`src/data/held-ebooks.json`). The Women’s and Peptides forms need migration `20261216000000_notify_signups_peptides_guide.sql` and the matching `notify-signup` function live first.
+- **PDFs exported without links or text.** `scripts/data/ebook-overlays/<slug>.json` adds them when `publish-ebook.py` runs.
 - **One guide set.** Five guides have landing pages. A sixth, Modern Healthcare, has an outline and a first build in `eBooks/` but no cover on the site and no sign-up source in the sign-up function, so it is not included. Adding it means exporting its cover, adding it to `src/data/ebooks.ts` and `guide-pages.ts`, and adding its source to the `notify-signup` function.
 - **Consent.** The landing form uses two separate, unchecked boxes (`chd-form-v0.4-draft`) and asks for email only (since 2026-10-02). Since 2026-10-16 the optional box on guide forms reads "Optional: Email me health and wellness tips, educational resources, and updates from WellPeps." (Derek's wording) and the small print says how to unsubscribe. The required box stays until privacy counsel answers Derek's question: can a requested eBook be delivered with a short disclosure instead of a mandatory consent box, under WA MHMDA and similar consumer-health-data laws?
 - **Sign-up source.** The landing form records the guide's source (for example `ebook_glp1`); sign-ups from before 2026-10-12 with the same source came from the old dialog.
