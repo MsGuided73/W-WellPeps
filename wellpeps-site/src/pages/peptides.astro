@@ -15,8 +15,7 @@ import PeptidesBand from '../components/sections/peptides/PeptidesBand.astro';
 import PeptidesValues from '../components/sections/peptides/PeptidesValues.astro';
 import GuideBand from '../components/guides/GuideBand.astro';
 import PeptidesPhone from '../components/sections/peptides/PeptidesPhone.astro';
-import { PEPTIDES_PAGE_UPDATED, SHARED_PROGRAM, peptidesPage as page, sharedProducts } from '../data/peptides';
-import { VIAL_ALT } from '../data/peptide';
+import { PEPTIDES_PAGE_UPDATED, SHARED_PROGRAM, peptidesPage as page, sharedCardPhoto, sharedProducts } from '../data/peptides';
 import { toProductKey } from '../lib/cta';
 import { programAt } from '../lib/seo/catalog';
 import { breadcrumbs, faqPage, programService } from '../lib/seo/schema';
@@ -43,8 +42,8 @@ const jsonLd = [
     {sharedProducts.map((p) => (
       <StandardProductCard
         id={toProductKey(p.name)}
-        image={p.vial}
-        alt={VIAL_ALT[p.vial]}
+        image={sharedCardPhoto(p.vial).src}
+        alt={sharedCardPhoto(p.vial).alt}
         name={p.name}
         productName={p.subtitle}
         description={p.description}
