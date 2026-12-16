@@ -57,7 +57,7 @@ const NOV7_REVIEW = { reviewer: 'rahel-yirga-md', reviewedOn: '2026-11-07' } as 
 /** The remaining Wellness Foundations and Telehealth Resources articles: approved by Dr. Yirga, confirmed by the owner 2026-11-12. */
 const NOV12_REVIEW = { reviewer: 'rahel-yirga-md', reviewedOn: '2026-11-12' } as const;
 
-/** The final Women's Hormone Therapy and Peptides guides: approved by Dr. Yirga on 2026-12-14 (owner, 2026-12-16). */
+/** The final Men's and Women's Hormone Therapy and Peptides guides: approved by Dr. Yirga on 2026-12-14 (owner, 2026-12-16). */
 const DEC14_REVIEW = { reviewer: 'rahel-yirga-md', reviewedOn: '2026-12-14' } as const;
 
 export const REVIEWS: Readonly<Record<string, { reviewer: ReviewerId; reviewedOn: string }>> = {
@@ -120,7 +120,7 @@ export const REVIEWS: Readonly<Record<string, { reviewer: ReviewerId; reviewedOn
  * shows the same "Medically reviewed by" line as an article, and the reviewer's profile lists the guide.
  * The owner confirmed 2026-11-12 that Dr. Yirga approved every guide, including the two hormone therapy guides
  * (Women's at v2, the 2026-11-10 compounded-cream correction). Dr. Yirga approved the final
- * Women's guide and the new Peptides guide on 2026-12-14.
+ * Men's and Women's guides and the new Peptides guide on 2026-12-14.
  */
 export const GUIDE_REVIEWS: Readonly<Record<string, { reviewer: ReviewerId; reviewedOn: string }>> = {
   'glp-1-weight-loss': NOV12_REVIEW,
@@ -129,7 +129,7 @@ export const GUIDE_REVIEWS: Readonly<Record<string, { reviewer: ReviewerId; revi
   'healthy-aging-vitality': NOV12_REVIEW,
   'nad-therapy': NOV12_REVIEW,
   'modern-healthcare': NOV12_REVIEW,
-  'mens-hormone-therapy': NOV12_REVIEW,
+  'mens-hormone-therapy': DEC14_REVIEW,
   'womens-hormone-therapy': DEC14_REVIEW,
   peptides: DEC14_REVIEW,
 };
