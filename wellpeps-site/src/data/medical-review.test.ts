@@ -102,7 +102,7 @@ describe('Smart Patient Guide reviews', () => {
 
   it('gives each guide the reviewer and date, and nothing for an unknown guide', async () => {
     const { reviewForGuide, guidesReviewedBy } = await import('./medical-review');
-    expect(reviewForGuide('mens-hormone-therapy')).toMatchObject({ reviewedOn: '2026-11-12', reviewer: { id: 'rahel-yirga-md' } });
+    expect(reviewForGuide('mens-hormone-therapy')).toMatchObject({ reviewedOn: '2026-12-14', reviewer: { id: 'rahel-yirga-md' } });
     expect(reviewForGuide('not-a-guide')).toBeUndefined();
     expect(guidesReviewedBy('rahel-yirga-md')).toHaveLength(9);
   });
