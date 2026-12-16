@@ -22,17 +22,16 @@ const jsonLd = [faqPage(toFaqs(faqs), '/')];
 >
   <div class="ph-only"><HomePhone /></div>
   <div class="ph-hide">
-    {/* Desktop revision 2026-12-15: the hero carries the trust strip, promise row and starting prices, so Why
-        Choose, We Help You Find, Every Program Includes and the closing CTA band left the page; what the monthly
-        price covers moved up to follow the program cards. Products still come before the guide band (Derek,
-        2026-11-12). */}
+    {/* Desktop revision 2026-12-15: the hero carries every program with its starting price, the promises and the
+        trust bar, so the fuller program cards close the page, right above the footer (owner and Derek,
+        2026-12-15). The hero's cards keep products ahead of the guide band (Derek, 2026-11-12). */}
     <Hero />
-    <Programs />
     <WhatsIncluded />
     <Journey />
     <Safety />
     <Insights />
     <GuideRing books={EBOOKS} />
     <Faq />
+    <Programs />
   </div>
 </BaseLayout>

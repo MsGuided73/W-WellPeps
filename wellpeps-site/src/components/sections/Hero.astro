@@ -2,199 +2,153 @@
 /**
  * Home page hero, desktop and tablet (the phone layout is HomePhone.astro).
  *
- * Desktop revision (2026-12-15, Money Maker plan move #1): one fixed headline instead of the rotating word,
- * the trust strip and promise row from the phone home page, and three starting-price cards, so a visitor sees
- * what care costs and that a refund is automatic without scrolling. The headline and both strips reuse the
- * phone copy Derek approved on 2026-11-20. There is no generic "See If You Qualify" here: every such button
- * opens one product's health questions, and the home page has no single product (phone rule, 2026-11-20).
+ * Six-card layout (owner and Derek, 2026-12-15): the headline and promises beside every program with its product
+ * and starting price, then the price terms and a trust bar. The card backgrounds are CSS, not images. There is
+ * no generic "See If You Qualify" here: every such button opens one product's health questions, and the home
+ * page has no single product (phone rule, 2026-11-20).
  */
 import Icon from '../Icon.astro';
 import LegitScriptSeal from '../LegitScriptSeal.astro';
-import { Picture } from 'astro:assets';
-import heroImg from '../../assets/images/hero-couple-coast.webp';
-import { PROGRAMS, startingPrice } from '../../lib/seo/catalog';
-import { PRICE_NOTE } from '../../config';
+import { fromPrice } from '../../lib/seo/catalog';
+import { HOME_PRICE_NOTE } from '../../config';
 
-/** Lowest starting price across one or more program pages, as "From $N/mo". */
-const from = (...paths: string[]): string | undefined => {
-  const prices = paths
-    .map((path) => PROGRAMS.find((p) => p.path === path))
-    .map((p) => (p ? startingPrice(p) : undefined))
-    .filter((n): n is number => n !== undefined);
-  return prices.length ? `From $${Math.min(...prices)}/mo` : undefined;
-};
+// No line about membership fees: the site does not mention one, even to deny it (2026-10-06, lib/claims.test.ts).
+const promises = ['One Simple Price.', 'No Hidden Fees.', 'Full Refund If Not Prescribed.', 'Cancel Anytime.'];
 
-// Three programs to start from (plan: weight loss, peptides, hormones). Every other program is one click
-// away in the program cards below.
-const startCards = [
-  { href: '/weight-loss/', title: 'Weight loss', price: from('/weight-loss/'), image: '/images/weight/product-tirzepatide-compounded-cutout.webp' },
-  { href: '/peptides/', title: 'Peptide therapy', price: from('/peptides/'), image: '/images/peptide/vial-nad.webp' },
-  { href: '/hormone-optimization/', title: 'Hormone therapy', price: from('/mens-hormone-therapy/', '/womens-hormone-therapy/'), image: '/images/hormone/men-product-testosterone-cypionate-cutout.webp' },
+// `tint` picks the card colours below; `spread` is how wide the product's shadow is, in % of the card.
+const cards = [
+  { href: '/weight-loss/', title: 'Weight Loss', price: fromPrice(['/weight-loss/']), tint: 'blue', spread: 40, image: '/images/weight/product-tirzepatide-compounded-cutout.webp', alt: 'An amber vial labeled Tirzepatide, Compounded, Rx Only', w: 339, h: 690 },
+  { href: '/healthy-aging/', title: 'Healthy Aging', price: fromPrice(['/healthy-aging/']), tint: 'ice', spread: 84, image: '/images/peptide/program-healthy-aging-trio-v2.webp', alt: 'Three amber vials labeled Glutathione, NAD+ and Sermorelin, each marked Compounded, Rx Only', w: 1000, h: 750 },
+  { href: '/hair-restoration/', title: 'Hair Restoration', price: fromPrice(['/hair-restoration/']), tint: 'stone', spread: 72, image: '/images/hair/product-combo-cutout.webp', alt: 'Hair restoration treatments: finasteride and minoxidil', w: 767, h: 632 },
+  { href: '/sexual-wellness/', title: 'Sexual Wellness', price: fromPrice(['/sexual-wellness/']), tint: 'lilac', spread: 52, image: '/images/sexual/product-tadalafil-daily-cutout.webp', alt: 'A bottle of compounded daily tadalafil', w: 441, h: 515 },
+  { href: '/hormone-optimization/', title: 'Hormone Therapy', price: fromPrice(['/mens-hormone-therapy/', '/womens-hormone-therapy/']), tint: 'sand', spread: 38, image: '/images/hormone/men-product-testosterone-cypionate-cutout.webp', alt: 'A vial of Testosterone Cypionate', w: 436, h: 881 },
+  { href: '/peptides/', title: 'Peptide Therapy', price: fromPrice(['/peptides/']), tint: 'sky', spread: 38, image: '/images/peptide/vial-sermorelin-compounded.webp', alt: 'An amber vial labeled Sermorelin, Compounded, Rx Only', w: 446, h: 900 },
 ];
 ---
 <section class="hero">
-  <!-- LCP image: AVIF with a WebP fallback, at several widths. Beside the copy it is cropped (object-fit:
-       cover) into a tall frame; stacked (<=860px) it fills the viewport width. -->
-  <Picture class="hero__img" src={heroImg} formats={['avif']} fallbackFormat="webp"
-       widths={[480, 768, 1024, 1366, 1666]} sizes="(max-width: 860px) 100vw, 1666px"
-       width={1666} height={944}
-       alt="A smiling couple walking arm in arm along a coastal trail at sunset"
-       loading="eager" fetchpriority="high" />
-
   <div class="hero__wrap">
-    <div class="hero__copy reveal">
-      <ul class="hero__trust" aria-label="Why WellPeps">
-        <li><Icon name="stethoscope" />Licensed U.S. Providers</li>
-        <li><Icon name="pharmacy" />Licensed U.S. Pharmacies</li>
-        <li><Icon name="shield-check" />LegitScript Certified</li>
-      </ul>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <!-- Same words as the phone home page's headline (HOME_PHONE_HEADLINE in HomePhone.astro). -->
+        <h1>Online healthcare that’s <em>more than medication.</em></h1>
+        <p class="hero__lead"><span>Personalized Treatment. Discreet Home Delivery.</span> <span>Ongoing Medical Support. Online Provider Chat.</span></p>
+        <ul class="hero__promise" aria-label="Our promises">
+          {promises.map((t) => <li><span class="hero__tick"><Icon name="check" /></span>{t}</li>)}
+        </ul>
+        <a href="/states-we-serve/" class="hero__states"><span>Available in all 50 states.</span> <span>See where a first video visit is needed.</span></a>
+      </div>
 
-      <!-- Same words as the phone home page's headline (HOME_PHONE_HEADLINE in HomePhone.astro). -->
-      <h1>Online healthcare that’s <em>more than medication.</em></h1>
-      <p class="hero__lead">Personalized treatment from licensed U.S. providers, medications delivered by licensed U.S. pharmacies, and ongoing care and support throughout your treatment.</p>
-
-      <ul class="hero__promise" aria-label="Our promises">
-        <li><Icon name="check" />No hidden fees</li>
-        <li><Icon name="check" />Full refund if not prescribed</li>
-        <li><Icon name="check" />Cancel anytime</li>
-      </ul>
-
-      <p class="hero__start-label" id="hero-start">Start with a program</p>
-      <ul class="hero__start" aria-labelledby="hero-start">
-        {startCards.map((c) => (
+      <ul class="hero__cards" aria-label="Programs and starting prices">
+        {cards.map((c) => (
           <li>
-            <a class="hero__card" href={c.href}>
-              <img src={c.image} alt={`${c.title} treatment`} aria-hidden="true" width="56" height="64" loading="eager" />
-              <span class="hero__card-text">
-                <b>{c.title}</b>
-                {c.price && <span>{c.price}</span>}
-              </span>
+            <a class={`hero__card hero__card--${c.tint}`} href={c.href} style={`--spread:${c.spread}%`}>
+              <h2>{c.title}</h2>
+              <img src={c.image} alt={c.alt} width={c.w} height={c.h} loading="eager" />
+              <span class="hero__price">{c.price ?? 'Learn more'}<Icon name="arrow-right" /></span>
             </a>
           </li>
         ))}
       </ul>
-      <!-- Price terms stay next to prices (LegitScript / FTC). -->
-      <p class="hero__note">Starting monthly prices. {PRICE_NOTE}</p>
-
-      <div class="hero__actions">
-        <a href="/#programs" class="btn btn--secondary btn--lg">Explore All Treatment Options <Icon name="arrow-right" /></a>
-        <a href="/states-we-serve/" class="hero__states">Available in all 50 states. See where a first video visit is needed.</a>
-      </div>
-      <LegitScriptSeal class="hero__seal" loading="eager" />
     </div>
+
+    <!-- Price terms stay next to prices (LegitScript / FTC). -->
+    <p class="hero__note">Starting monthly prices. Prescription required. {HOME_PRICE_NOTE}</p>
+
+    <ul class="hero__trust" aria-label="Why WellPeps">
+      <li><Icon name="stethoscope" />Licensed U.S. Providers</li>
+      <li><Icon name="pharmacy" />Licensed U.S. Pharmacies</li>
+      <!-- LegitScript's own seal, at the top of the site (owner, 2026-10-10). -->
+      <li><LegitScriptSeal loading="eager" />LegitScript Certified</li>
+    </ul>
   </div>
 </section>
 
 <style>
-  .hero {
-    position: relative;
-    overflow: hidden;
-    background: #fff;
-    min-height: clamp(560px, 58vw, 860px);
-    display: flex;
-    align-items: center;
-  }
-
-  /* Full-bleed to the viewport's right edge, feathers into white on its left. */
-  .hero__img {
-    position: absolute;
-    top: 0; right: 0; bottom: 0;
-    width: 56vw;
-    height: 100%;
-    object-fit: cover;
-    /* The couple sits in the right third of the photo; hold the crop window right. */
-    object-position: 85% center;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 20%, #000 46%);
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 20%, #000 46%);
-  }
-
+  .hero { background: #fff; }
   .hero__wrap {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1760px;
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 3vw, 3rem);
+    width: 100%; max-width: 1680px; margin-inline: auto;
+    padding: clamp(1.25rem, 1.8vw, 2rem) clamp(1.25rem, 2.8vw, 3rem) clamp(1.5rem, 2vw, 2.25rem);
   }
-  .hero__copy {
-    max-width: clamp(560px, 55vw, 800px);
-    padding-block: clamp(1.75rem, 3vw, 3.25rem);
-  }
-
-  .hero__trust {
-    display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem;
-    margin: 0; padding: 0; list-style: none;
-    font-size: var(--text-body-size); font-weight: 600; color: var(--navy);
-  }
-  .hero__trust li { display: inline-flex; align-items: center; gap: 0.45rem; }
-  .hero__trust :global(svg) { width: 1.2em; height: 1.2em; color: var(--blue); flex: none; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr); gap: clamp(1.5rem, 2.5vw, 3rem); align-items: center; }
 
   .hero__copy h1 {
-    margin-top: 1.25rem;
-    font-size: clamp(2.5rem, 1rem + 2.8vw, 4.25rem);
-    line-height: 1.06;
+    font-size: clamp(2.35rem, 3.2vw, 3.25rem); line-height: 1.14;
     font-weight: 700; letter-spacing: -0.02em; color: var(--navy);
   }
   /* Upright, with only "more than medication." in blue (owner, 2026-12-15). */
-  .hero__copy h1 em { font-style: normal; color: var(--blue); }
-
-  .hero__lead {
-    font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); color: var(--text-body);
-    max-width: 46ch; margin-top: 1rem;
-  }
-
+  .hero__copy h1 em { display: block; font-style: normal; color: var(--blue); }
+  .hero__lead { margin-top: 1.1rem; font-size: clamp(1.1875rem, 1.4vw, 1.375rem); line-height: 1.55; color: var(--text-body); }
+  .hero__lead span { display: inline-block; }
   .hero__promise {
-    display: inline-flex; flex-wrap: wrap; gap: 0.4rem 1.25rem;
-    margin: 1.25rem 0 0; padding: 0.85rem 1.25rem; list-style: none;
-    background: var(--navy); border-radius: 14px;
-    font-size: var(--text-body-size); font-weight: 600; color: #fff;
+    display: flex; flex-direction: column; gap: 0.85rem;
+    margin: 1.5rem 0 0; padding: 0; list-style: none;
+    font-size: clamp(1.1875rem, 1.46vw, 1.4375rem); font-weight: 700; line-height: 1.3; color: var(--navy);
   }
-  .hero__promise li { display: inline-flex; align-items: center; gap: 0.45rem; }
-  .hero__promise :global(svg) { width: 1.1em; height: 1.1em; color: #8fd0ff; flex: none; }
-
-  .hero__start-label {
-    margin-top: 1.5rem;
-    font-size: var(--text-body-size); font-weight: 700; color: var(--text-body);
-  }
-  .hero__start {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem;
-    margin: 0.6rem 0 0; padding: 0; list-style: none;
-  }
-  .hero__card {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; height: 100%;
-    box-sizing: border-box; padding: 0.85rem 1rem 1rem;
-    background: #fff; border: 1px solid var(--border); border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(8, 43, 89, 0.08);
-    color: var(--navy);
-    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
-  }
-  .hero__card:hover { transform: translateY(-3px); border-color: var(--blue); box-shadow: 0 12px 26px rgba(8, 43, 89, 0.14); }
-  .hero__card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .hero__card img { width: 56px; height: 64px; object-fit: contain; }
-  .hero__card-text { display: flex; flex-direction: column; gap: 0.15rem; font-size: var(--text-body-size); line-height: 1.25; }
-  .hero__card-text span { color: var(--blue-on-tint); font-weight: 600; }
-
-  .hero__note { margin-top: 0.75rem; font-size: var(--text-note); line-height: 1.5; color: var(--text-body); }
-
-  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
-  .hero__states { font-size: var(--text-body-size); font-weight: 500; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .hero__promise li { display: flex; align-items: center; gap: 0.85rem; }
+  .hero__tick { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #E1F0FD; color: var(--blue); }
+  .hero__tick :global(svg) { width: 20px; height: 20px; }
+  .hero__states { display: inline-block; margin-top: 1.5rem; font-size: var(--text-body-size); line-height: 1.45; font-weight: 500; color: var(--blue-on-tint); text-decoration: underline; text-underline-offset: 3px; }
+  .hero__states span { display: inline-block; text-decoration: inherit; }
   .hero__states:hover { color: var(--blue-hover); }
-  /* LegitScript seal at the top of the site (owner, 2026-10-10), below the buttons. */
-  .hero__copy :global(.hero__seal) { margin-top: 1.5rem; }
 
+  .hero__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+  /* A soft studio backdrop: glow behind the product, a paler counter, then the wall. */
+  .hero__card {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    height: clamp(256px, 18.4vw, 320px); box-sizing: border-box; padding: 1rem 0.75rem 0.75rem;
+    border-radius: 18px; overflow: hidden; color: var(--navy);
+    background:
+      radial-gradient(58% 46% at 50% 46%, #fff 0%, rgba(255,255,255,0) 100%),
+      linear-gradient(180deg, rgba(255,255,255,0) 66%, var(--counter) 78%, var(--counter) 100%),
+      linear-gradient(160deg, var(--wall-1) 0%, var(--wall-2) 100%);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  }
+  .hero__card--blue  { --wall-1: #DCE9FA; --wall-2: #C9DDF5; --counter: #EDF4FC; --shade: 48,84,130; }
+  .hero__card--ice   { --wall-1: #D3E7F8; --wall-2: #BBD8F1; --counter: #E6F2FB; --shade: 40,88,130; }
+  .hero__card--stone { --wall-1: #EEECE6; --wall-2: #DEDBD2; --counter: #F6F4F0; --shade: 96,86,66; }
+  .hero__card--lilac { --wall-1: #E9E1F6; --wall-2: #D8CCEE; --counter: #F3EEFB; --shade: 88,66,130; }
+  .hero__card--sand  { --wall-1: #FBEBDA; --wall-2: #F3D9BE; --counter: #FDF4EA; --shade: 140,96,50; }
+  .hero__card--sky   { --wall-1: #D9EBFB; --wall-2: #BFDCF6; --counter: #E9F4FD; --shade: 40,92,145; }
+  .hero__card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(8, 43, 89, 0.16); }
+  .hero__card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .hero__card h2 { align-self: stretch; margin: 0 0 0.3rem 0.4rem; font-size: clamp(1.25rem, 1.53vw, 1.625rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: var(--navy); }
+  .hero__card img { position: relative; z-index: 1; flex: 1; min-height: 0; width: 100%; height: auto; object-fit: contain; object-position: center bottom; }
+  .hero__card::after {
+    content: ''; position: absolute; bottom: 50px; left: calc(50% - var(--spread) / 2); width: var(--spread); height: 18px;
+    border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--shade), 0.42), rgba(var(--shade), 0));
+  }
+  .hero__price {
+    position: relative; z-index: 2; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+    height: 44px; padding: 0 1.1rem; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(8, 43, 89, 0.12);
+    font-size: var(--text-body-size); font-weight: 700; white-space: nowrap;
+  }
+  .hero__price :global(svg) { width: 1em; height: 1em; color: var(--blue); flex: none; }
+
+  .hero__note { margin: 1.25rem auto 0; max-width: 1280px; text-align: center; text-wrap: balance; font-size: var(--text-note); line-height: 1.5; color: var(--text-body); }
+
+  .hero__trust {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center;
+    margin: 1.25rem 0 0; padding: 0.6rem 0.5rem; list-style: none;
+    background: var(--navy); border-radius: 18px; color: #fff;
+    font-size: clamp(1.1875rem, 1.46vw, 1.4375rem); font-weight: 600; line-height: 1.25;
+  }
+  .hero__trust li { display: flex; align-items: center; justify-content: center; gap: 0.85rem; min-height: 79px; padding-inline: 0.75rem; }
+  .hero__trust li + li { border-left: 1px solid rgba(255, 255, 255, 0.35); }
+  .hero__trust :global(svg) { width: 34px; height: 34px; color: #8fd0ff; flex: none; }
+
+  /* Below this the copy and the cards no longer fit side by side: the copy goes on top, promises in two columns. */
+  @media (max-width: 1199.98px) {
+    .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .hero__copy h1 { font-size: clamp(2.5rem, 5.4vw, 3.5rem); }
+    .hero__promise { display: grid; grid-template-columns: repeat(2, max-content); gap: 0.75rem 2.5rem; }
+    .hero__card { height: 264px; }
+  }
+  @media (max-width: 899.98px) {
+    .hero__trust li { gap: 0.6rem; padding-inline: 0.5rem; }
+    .hero__trust :global(svg) { width: 28px; height: 28px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .hero__card { transition: none; }
     .hero__card:hover { transform: none; }
-  }
-
-  @media (max-width: 860px) {
-    .hero { flex-direction: column; min-height: 0; align-items: stretch; }
-    .hero__img {
-      position: relative; inset: auto; width: 100%; height: clamp(240px, 60vw, 380px);
-      object-position: center 30%;
-      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-              mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-    }
-    .hero__copy { max-width: none; }
   }
 </style>
