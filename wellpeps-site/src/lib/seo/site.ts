@@ -8,7 +8,7 @@ export const SITE_NAME = 'WellPeps';
 
 /** 1200x630 share card for links posted on social sites and in messages (public/images/og/). */
 export const SHARE_IMAGE = {
-  path: '/images/og/wellpeps-share.jpg',
+  path: '/images/og/wellpeps-share-v2.jpg',
   width: 1200,
   height: 630,
   alt: 'WellPeps: personalized wellness, simplified. A smiling couple walking along a coastal trail.',
