@@ -507,7 +507,10 @@ describe('the build stays compatible with the policy', () => {
     });
 
     test('flags CSS that the policy would block', () => {
-      expect(scanCss('a{background:url(data:image/png;base64,AAAA)}').length).toBe(1);
+      expect(scanCss('@font-face{src:url(data:font/woff2;base64,AAAA)}').length).toBe(1);
+      // img-src allows data:, so an image written into the stylesheet (the consent tick) loads.
+      expect(TRACKER_IMG_SOURCES).toContain('data:');
+      expect(scanCss('a{background:url(data:image/png;base64,AAAA)}')).toEqual([]);
       expect(scanCss('@import url("https://fonts.googleapis.com/css");').length).toBeGreaterThan(0);
       expect(scanCss('a{background:url(/images/a.webp)} @font-face{src:url(./f.woff2)}')).toEqual([]);
     });

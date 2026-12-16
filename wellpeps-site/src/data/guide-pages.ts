@@ -10,7 +10,7 @@
  * here promises a result, and each page is education first (see wellpeps-compliance-review before
  * changing any of it).
  *
- * All six guides have pages. Modern Healthcare (added 2026-10-19) is about care in general rather
+ * Every guide has a page. Modern Healthcare (added 2026-10-19) is about care in general rather
  * than one program, so its assessment button goes to the program chooser.
  */
 import type { ProgramSlug } from '../lib/cta';
@@ -424,6 +424,52 @@ export const GUIDE_PAGES: Readonly<Record<string, GuidePage>> = {
         'and learn what you need to know.',
     },
   },
+
+  // Added 2026-12-16 with the final PDF. Topic cards are its chapter titles.
+  peptides: {
+    headline: [SMART_PATIENT_LINE, 'Before Choosing a Peptide Therapy'],
+    intro:
+      'Peptides are everywhere online, along with misinformation and exaggerated claims. Our free guide explains what peptides ' +
+      'are, what the research does and does not show, and what to ask before choosing care.',
+    inside: [
+      'What peptides are and how they work in the body',
+      'The different types of peptides and what each is studied for',
+      'BPC-157, TB-500, KPV, MOTS-c, Semax and Epitalon explained',
+      'Where the human evidence is strong and where it is limited',
+      'FDA-approved, compounded and investigational: the difference',
+      'Side effects, safety and monitoring',
+      'Where medication comes from and why it matters',
+      LAST_POINT,
+    ],
+    topics: [
+      { title: 'What Exactly Are Peptides?', icon: 'molecule' },
+      { title: 'Understanding the Different Types of Peptides', icon: 'layers' },
+      { title: 'Understanding FDA Approval, Compounding and Research', icon: 'flask' },
+      { title: 'Is Peptide Treatment Right for You?', icon: 'stethoscope' },
+      { title: 'Understanding Safety, Side Effects and Monitoring', icon: 'shield' },
+      { title: 'What’s Actually Included in the Price?', icon: 'receipt' },
+    ],
+    metaDescription: 'Free Smart Patient’s Guide to peptides: what they are, what the research shows, FDA approval and compounding, safety, and what to ask first.',
+    assessmentProgram: 'peptides',
+    articleCta: {
+      title: 'Want to Learn More About Peptides?',
+      body: 'Understand what peptides are, where the research stands, and the questions worth asking before choosing a treatment program.',
+      button: 'Get the Free Peptides Guide',
+    },
+    thanks: { assessmentHeading: 'Ready to Explore Peptide Therapy?', assessmentBody: ASSESSMENT_BODY },
+    feature: {
+      photo: '/images/peptides/understanding.webp',
+      photoAlt: 'A woman on a telehealth video call with a licensed provider at home',
+      photoSize: [1000, 1000],
+      insideTitle: 'What’s Inside Your Free Peptides Guide?',
+      insideLead:
+        'Everything you should know before choosing a peptide therapy—from the science and the limits of the research to ' +
+        'FDA status, safety, medication quality, and what to look for in a provider.',
+      closeBody:
+        'Before choosing a peptide therapy, download your free Smart Patient’s Guide ' +
+        'and learn what you need to know.',
+    },
+  },
 };
 
 export function guidePageFor(slug: string): GuidePage {
@@ -464,7 +510,7 @@ export const PROGRAM_BAND_COPY: Readonly<Record<ProgramSlug, ProgramBandCopy>> =
     question: 'Want to learn more before choosing a menopause hormone therapy program?',
     body: 'Understand what happens during perimenopause and menopause, what to realistically expect, and the questions worth asking before choosing a treatment program.',
   },
-  // Derek is writing one Peptides guide (2026-11-17). The band stays hidden until it is published.
+  // One Peptides guide for the whole program (Derek, 2026-11-17), published 2026-12-16.
   peptides: {
     question: 'Want to learn more before choosing a peptide therapy?',
     body: 'Understand what peptides are, where the research stands, what to realistically expect, and the questions worth asking before choosing a treatment program.',
@@ -484,7 +530,7 @@ export const GUIDE_SERIES = {
   exploreAll: 'Explore All Smart Patient Guides',
   bandHeadline: 'Become a Smart Patient. Download Our Free eBook.',
   bandButton: 'Get the Free Guide',
-  indexMeta: 'Free Smart Patient’s Guides on weight loss, sexual wellness, hair restoration, healthy aging, NAD+ and hormone therapy: know your options and what to ask.',
+  indexMeta: 'Free Smart Patient’s Guides on weight loss, sexual wellness, hair restoration, healthy aging, NAD+, peptides and hormone therapy: know what to ask.',
   indexEyebrow: 'The WellPeps Smart Patient’s Guide Series',
   indexTitle: ['Better Information.', 'Better Healthcare Decisions.'] as [string, string],
   indexBody:

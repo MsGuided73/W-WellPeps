@@ -1,6 +1,6 @@
 -- The Men's and Women's Hormone Therapy Smart Patient Guides get their own sign-up sources (2026-11-10).
--- NOT YET APPLIED. Apply together with the notify-signup function that lists the same sources (validate.ts),
--- before the site version that offers these two guides goes live; until then their forms fail with invalid_source.
+-- SUPERSEDED: never applied on its own. 20261216000000_notify_signups_peptides_guide.sql lists these sources too and was
+-- applied 2026-12-16. Running this file after that one would drop ebook_peptides from the allowed list.
 alter table public.notify_signups drop constraint notify_signups_source_check;
 alter table public.notify_signups add constraint notify_signups_source_check check (source = any (array[
   'hair_notify', 'waitlist', 'footer_newsletter',

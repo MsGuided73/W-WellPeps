@@ -1,0 +1,2 @@
+# A PDF made of ASCII-looking streams can be mistaken for text and have its line endings changed on Windows.
+*.pdf binary

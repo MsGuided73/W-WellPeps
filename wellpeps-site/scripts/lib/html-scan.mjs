@@ -88,10 +88,10 @@ export function scanHtml(html) {
   return problems;
 }
 
-/** CSS that would need img-src/font-src to allow data: or another host. */
+/** CSS the policy would block: another host, or data: for anything but an image (img-src allows data:, font-src does not). */
 export function scanCss(css) {
   const problems = [];
-  for (const m of css.matchAll(/url\(\s*["']?(data:[^)"']{0,30}|https?:\/\/[^)"']+|\/\/[^)"']+)/gi)) {
+  for (const m of css.matchAll(/url\(\s*["']?(data:(?!image\/)[^)"']{0,30}|https?:\/\/[^)"']+|\/\/[^)"']+)/gi)) {
     problems.push(`CSS url() the policy would block: ${m[1]}`);
   }
   for (const m of css.matchAll(/@import\s+(?:url\()?\s*["']?(https?:\/\/[^)"';]+)/gi)) {

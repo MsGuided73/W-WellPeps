@@ -369,10 +369,10 @@ async function interactions(browser) {
   await mobile.goto(`${OPEN}/`, { waitUntil: 'networkidle' });
   await answerPrivacyChoice(mobile);
   await step('phone width: the menu button opens and closes the navigation', phone.bag, async () => {
-    await mobile.locator('[data-nav-toggle]').click();
-    await mobile.waitForFunction(() => document.querySelector('[data-nav]')?.classList.contains('nav-open'));
-    await mobile.locator('[data-nav-toggle]').click();
-    await mobile.waitForFunction(() => !document.querySelector('[data-nav]')?.classList.contains('nav-open'));
+    await mobile.locator('[data-phm-open]').click();
+    await mobile.waitForFunction(() => document.querySelector('[data-phm]')?.open === true);
+    await mobile.locator('[data-phm-close]').click();
+    await mobile.waitForFunction(() => document.querySelector('[data-phm]')?.open === false);
   });
   await phone.ctx.close();
 }

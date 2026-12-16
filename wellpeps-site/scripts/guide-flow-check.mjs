@@ -12,13 +12,15 @@ const LANDING = process.argv.find((a, i) => i === 2 && a.startsWith('http')) || 
 // Built guides in series order, minus those held back from publishing (src/data/held-ebooks.json).
 import { readFileSync as __readHeld } from 'node:fs';
 const HELD = JSON.parse(__readHeld(new URL('../src/data/held-ebooks.json', import.meta.url), 'utf8')).slugs;
-const GUIDES = ['glp-1-weight-loss', 'sexual-wellness', 'hair-restoration', 'healthy-aging-vitality', 'nad-therapy', 'modern-healthcare', 'mens-hormone-therapy', 'womens-hormone-therapy'].filter((g) => !HELD.includes(g));
-const GUIDE_TITLES = { 'modern-healthcare': 'Modern Healthcare', 'mens-hormone-therapy': 'Men’s Hormone Therapy', 'womens-hormone-therapy': 'Women’s Hormone Therapy', 'nad-therapy': 'NAD+ Therapy' };
+const GUIDES = ['glp-1-weight-loss', 'sexual-wellness', 'hair-restoration', 'healthy-aging-vitality', 'nad-therapy', 'modern-healthcare', 'mens-hormone-therapy', 'womens-hormone-therapy', 'peptides'].filter((g) => !HELD.includes(g));
+const GUIDE_TITLES = { 'modern-healthcare': 'Modern Healthcare', 'mens-hormone-therapy': 'Men’s Hormone Therapy', 'womens-hormone-therapy': 'Women’s Hormone Therapy', 'nad-therapy': 'NAD+ Therapy', peptides: 'Peptides' };
 const PROGRAMS = [
   ['/weight-loss', 'glp-1-weight-loss', 'weight-loss'],
   ['/hair-restoration', 'hair-restoration', 'hair-restoration'],
   ['/sexual-wellness', 'sexual-wellness', 'sexual-wellness'],
   ['/healthy-aging', 'healthy-aging-vitality', 'healthy-aging'],
+  ['/womens-hormone-therapy', 'womens-hormone-therapy', 'womens-hormone-therapy'],
+  ['/peptides', 'peptides', 'peptides'],
 ];
 const hide = '.pbanner{display:none!important} astro-dev-toolbar{display:none!important} .wa{display:none!important}';
 
@@ -297,6 +299,7 @@ async function articleLinks(ctx, base) {
   const cases = [
     [hrefs.find((h) => h.includes('semaglutide-vs-tirzepatide')), 'glp-1-weight-loss', /GLP-1 Treatment/],
     [hrefs.find((h) => h.includes('nad-explained')), 'nad-therapy', /NAD\+/],
+    [hrefs.find((h) => h.includes('what-are-peptides')), 'peptides', /Peptides/],
     [hrefs.find((h) => h.includes('understanding-erectile-dysfunction')), 'sexual-wellness', /Sexual Wellness/],
     [hrefs.find((h) => h.includes('understanding-hair-loss')), 'hair-restoration', /Hair Loss and Restoration/],
     [hrefs.find((h) => h.includes('glutathione-explained')), 'healthy-aging-vitality', /Healthy Aging and Vitality/],

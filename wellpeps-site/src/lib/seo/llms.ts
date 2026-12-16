@@ -6,6 +6,7 @@
  */
 import { CONTACT, LEGITSCRIPT } from '../../config';
 import { journeySteps } from '../../data/content';
+import { EBOOKS } from '../../data/ebooks';
 import { planFinePrint } from '../../data/plan';
 import { STATE_NOTES } from '../../data/states';
 import { LEGAL_DOCS } from '../legal-docs';
@@ -95,6 +96,10 @@ export function buildLlmsTxt(articles: readonly LlmsArticle[], builtOn: Date): s
     `- [Wellness Learning Center](${canonicalUrl('/wellness-learning-center/')})`,
     `- [Patient Information](${canonicalUrl('/patient-information/')})`,
     `- [Contact WellPeps](${canonicalUrl('/contact/')})`,
+    '',
+    '## Free Smart Patient Guides (eBooks)',
+    '',
+    ...EBOOKS.map((b) => `- [The Smart Patient’s Guide to ${b.title}](${canonicalUrl(`/smart-patient-guides/${b.slug}/`)}): ${b.subtitle}`),
     '',
     '## Policies',
     '',

@@ -5,7 +5,9 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import PhoneGuide from '../components/phone/PhoneGuide.astro';
 import { HORMONE_PAGES } from '../data/hormone';
+import { guidePath, primaryGuideFor } from '../lib/guide-flow';
 import { breadcrumbs } from '../lib/seo/schema';
 const jsonLd = [breadcrumbs([{ name: 'Hormone Therapy', path: '/hormone-optimization/' }])];
 // Cents only when there are any: $147.50, but $169.
@@ -26,6 +28,8 @@ const treatments = HORMONE_PAGES.flatMap((p) =>
   }),
 ).sort((a, b) => Number(b.priced) - Number(a.priced));
 const choices = HORMONE_PAGES.map((p) => ({ name: p.name, href: p.path, lead: p.products.subtitle, image: p.hero.image, alt: p.hero.alt }));
+// Published hormone guides only (a held guide has no page; src/data/held-ebooks.json).
+const guides = HORMONE_PAGES.flatMap((p) => primaryGuideFor(p.program) ?? []);
 ---
 <BaseLayout
   title="Hormone Therapy for Men & Women | WellPeps"
@@ -54,6 +58,7 @@ const choices = HORMONE_PAGES.map((p) => ({ name: p.name, href: p.path, lead: p.
           </a>
         ))}
       </div>
+      {HORMONE_PAGES.map((p) => <PhoneGuide program={p.program} variant="row" tint="var(--ph-t-help)" />)}
       <p class="ph-fine">Treatment is prescribed only when a licensed provider decides it is appropriate for you. Lab tests are billed separately.</p>
     </div>
   </div>
@@ -78,6 +83,9 @@ const choices = HORMONE_PAGES.map((p) => ({ name: p.name, href: p.path, lead: p.
           </a>
         ))}
       </div>
+      {guides.map((g) => (
+        <p class="hhub__guide">Free eBook: <a href={guidePath(g.slug)}>The Smart Patient’s Guide to {g.title}</a></p>
+      ))}
     </div>
   </section>
 </BaseLayout>
@@ -85,6 +93,8 @@ const choices = HORMONE_PAGES.map((p) => ({ name: p.name, href: p.path, lead: p.
 <style>
   .hhub { min-height: 60vh; }
   .hhub__eyebrow { color: var(--blue); font-weight: 700; font-size: var(--text-lead); margin-bottom: 0.75rem; }
+  .hhub__guide { margin-top: 1.75rem; text-align: center; font-size: var(--text-card-body); color: var(--text-body); }
+  .hhub__guide a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .hhub h1 { font-size: var(--text-section-title); font-weight: 700; line-height: 1.1; color: var(--navy); }
   .hchoose {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem;

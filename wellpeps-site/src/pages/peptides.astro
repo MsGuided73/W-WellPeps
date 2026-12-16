@@ -1,7 +1,7 @@
 ---
 /**
  * Peptide Therapy (/peptides/), Derek's mockup of 2026-11-17 with his revisions of 2026-11-19: hero, the power and
- * potential of peptides, the six products' cards, understanding peptide therapy, the Peptides guide (coming soon),
+ * potential of peptides, the six products' cards, understanding peptide therapy, the Peptides guide,
  * the brand promises, a closing call to action and questions. The hero, cards, questions and closing band are the hormone pages' sections.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -13,7 +13,7 @@ import HormoneCta from '../components/sections/hormone/HormoneCta.astro';
 import HormoneFaq from '../components/sections/hormone/HormoneFaq.astro';
 import PeptidesBand from '../components/sections/peptides/PeptidesBand.astro';
 import PeptidesValues from '../components/sections/peptides/PeptidesValues.astro';
-import PeptidesGuideSoon from '../components/sections/peptides/PeptidesGuideSoon.astro';
+import GuideBand from '../components/guides/GuideBand.astro';
 import PeptidesPhone from '../components/sections/peptides/PeptidesPhone.astro';
 import { PEPTIDES_PAGE_UPDATED, SHARED_PROGRAM, peptidesPage as page, sharedProducts } from '../data/peptides';
 import { VIAL_ALT } from '../data/peptide';
@@ -58,8 +58,8 @@ const jsonLd = [
     ))}
   </HormoneProducts>
   <PeptidesBand band={page.understanding} id="understanding-peptides" />
-  {/* Derek 2026-11-19: "this will be a peptide book, coming soon". */}
-  <PeptidesGuideSoon />
+  {/* Products come before the Smart Patient Guide band (Derek, 2026-11-12). */}
+  <GuideBand program="peptides" />
   <PeptidesValues values={page.values} />
   {/* Derek's order: the closing call to action comes before the questions on this page. */}
   <HormoneCta page={page} />

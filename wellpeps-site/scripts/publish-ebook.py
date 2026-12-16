@@ -11,6 +11,10 @@ Run from wellpeps-site/. It writes:
 The read-online page shows "Published <date> · Last updated <date>". The published date is set the first time a guide
 is published and kept on every later run (or set it with --published); the last-updated date is the day of the run.
 
+If scripts/data/ebook-overlays/<slug>.json exists, it is applied on top: "links" adds clickable areas the PDF was
+exported without (to the download and to the read-online page), "labels" names a link whose words are a picture, and
+"text" gives each page's words when the PDF's pages are pictures with no text of their own.
+
 Then set `pdf: '/ebooks/<slug>.pdf'` on the guide in src/data/ebooks.ts. Only a version Derek has approved is
 published (his standing rule). The read-online page shows images, not an embedded PDF, because the site's
 Content-Security-Policy forbids frames and plugins (frame-src 'none', object-src 'none'), and phones such as
@@ -49,6 +53,24 @@ def page_links(page: pymupdf.Page) -> list[dict]:
     return links
 
 
+def load_overlay(here: str, slug: str) -> dict:
+    path = os.path.join(here, 'scripts', 'data', 'ebook-overlays', f'{slug}.json')
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def add_links(doc: pymupdf.Document, links: list[dict]) -> None:
+    """Lay clickable areas over the PDF's own pages; nothing visible changes."""
+    for link in links:
+        page = doc[link['page'] - 1]
+        pw, ph = page.rect.width, page.rect.height
+        x, y = link['x'] / 100 * pw, link['y'] / 100 * ph
+        box = pymupdf.Rect(x, y, x + link['w'] / 100 * pw, y + link['h'] / 100 * ph)
+        page.insert_link({'kind': pymupdf.LINK_URI, 'from': box, 'uri': link['href']})
+
+
 def main(slug: str, pdf_path: str, published: str | None = None) -> None:
     if not re.fullmatch(r'[a-z0-9-]+', slug):
         raise SystemExit(f'bad slug: {slug!r}')
@@ -59,12 +81,24 @@ def main(slug: str, pdf_path: str, published: str | None = None) -> None:
     os.makedirs(img_dir, exist_ok=True)
     os.makedirs(data_dir, exist_ok=True)
 
-    shutil.copyfile(pdf_path, os.path.join(pub, f'{slug}.pdf'))
+    overlay = load_overlay(here, slug)
+    out_pdf = os.path.join(pub, f'{slug}.pdf')
+    if overlay.get('links'):
+        with pymupdf.open(pdf_path) as src:
+            add_links(src, overlay['links'])
+            src.save(out_pdf)
+    else:
+        shutil.copyfile(pdf_path, out_pdf)
     for old in os.listdir(img_dir):  # a shorter new version must not leave old pages behind
         if old.startswith('page-') and old.endswith('.webp'):
             os.remove(os.path.join(img_dir, old))
 
-    doc = pymupdf.open(pdf_path)
+    doc = pymupdf.open(out_pdf)
+    texts = overlay.get('text')
+    if texts and len(texts) != len(doc):
+        raise SystemExit(f'{slug}: the overlay has text for {len(texts)} pages, the PDF has {len(doc)}')
+    labels = {SITE.sub('', uri) or '/': words for uri, words in overlay.get('labels', {}).items()}
+    labels.update({SITE.sub('', k['href']) or '/': k['label'] for k in overlay.get('links', [])})
     pages = []
     for i, page in enumerate(doc, 1):
         zoom = WIDTH / page.rect.width
@@ -73,8 +107,16 @@ def main(slug: str, pdf_path: str, published: str | None = None) -> None:
         name = f'page-{i:02d}.webp'
         im.save(os.path.join(img_dir, name), 'WEBP', quality=QUALITY, method=6)
         text = re.sub(r'\s+', ' ', page.get_text('text')).strip()  # one run of words; line breaks are only the PDF's layout
+        if texts:
+            text = texts[i - 1]
+        if not text:
+            raise SystemExit(f'{slug}: page {i} has no text; add it to scripts/data/ebook-overlays/{slug}.json')
         entry = {'src': f'/ebooks/{slug}/{name}', 'text': text}
         links = page_links(page)
+        for link in links:
+            link['label'] = link['label'] or labels.get(link['href'], '')
+            if not link['label']:
+                raise SystemExit(f"{slug}: page {i}, the link to {link['href']} has no words; add a label to the overlay")
         if links:
             entry['links'] = links
         pages.append(entry)

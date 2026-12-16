@@ -39,8 +39,8 @@ export interface Ebook {
 }
 
 /**
- * Guides built but not yet released. Owner, 2026-11-17: the hormone pages launch now; the two hormone guides
- * wait for Derek's sign-off. Remove a slug here to publish that guide (landing page, reader, and the
+ * Guides built but not yet released. Owner, 2026-11-17: the hormone pages launch now; the hormone guides
+ * wait for Derek's sign-off (the women's was released 2026-12-16 with its final PDF; the men's still waits). Remove a slug here to publish that guide (landing page, reader, and the
  * "Become a Smart Patient" band on its program page all follow EBOOKS; the build also leaves out its files
  * under /ebooks/ — scripts/lib/held-ebooks.mjs). The list lives in src/data/held-ebooks.json.
  */
@@ -149,9 +149,9 @@ export const ALL_EBOOKS: readonly Ebook[] = [
     ],
   },
   // Men's and Women's Hormone Therapy (2026-11-10): v1, built from the V1 manuscripts. Dr. Yirga's medical review:
-  // APPROVED (owner, 2026-11-12; src/data/medical-review.ts GUIDE_REVIEWS). Still PENDING Derek's approval
-  // (docs/compliance/reviews/2026-11-10-ebook-hormone-therapy.md lists what is open): do not deploy these two
-  // entries until he signs off.
+  // APPROVED (owner, 2026-11-12; src/data/medical-review.ts GUIDE_REVIEWS). The women's final PDF was released by
+  // the owner 2026-12-16. The men's is still PENDING Derek's approval
+  // (docs/compliance/reviews/2026-11-10-ebook-hormone-therapy.md lists what is open) and stays in held-ebooks.json.
   {
     slug: 'mens-hormone-therapy',
     title: 'Men’s Hormone Therapy',
@@ -177,13 +177,32 @@ export const ALL_EBOOKS: readonly Ebook[] = [
     program: 'womens-hormone-therapy',
     source: 'ebook_womens_hormone',
     pages: 21,
-    // v3 (2026-11-12: back-page "Medically reviewed by" line), published with scripts/publish-ebook.py.
+    // Final (owner, 2026-12-16), published with scripts/publish-ebook.py. Same words as the reviewed v3; its buttons are
+    // made clickable by scripts/data/ebook-overlays/womens-hormone-therapy.json.
     pdf: '/ebooks/womens-hormone-therapy.pdf',
     inside: [
       'Perimenopause, menopause and postmenopause',
       'Do you need hormone testing to diagnose menopause?',
       'Estradiol patches, progesterone and vaginal estradiol',
       'Is menopausal hormone therapy safe?',
+    ],
+  },
+  {
+    slug: 'peptides',
+    title: 'Peptides',
+    subtitle: 'Understanding the science, potential benefits and importance of quality care.',
+    cover: '/images/ebooks/peptides-cover.webp',
+    program: 'peptides',
+    source: 'ebook_peptides',
+    pages: 24,
+    // Final (owner, 2026-12-16), published with scripts/publish-ebook.py. Its pages are pictures, so their words come
+    // from scripts/data/ebook-overlays/peptides.json. Dr. Yirga approved it 2026-12-14.
+    pdf: '/ebooks/peptides.pdf',
+    inside: [
+      'What exactly are peptides?',
+      'Understanding the different types of peptides',
+      'FDA approval, compounding and research',
+      'Safety, side effects and monitoring',
     ],
   },
 ];

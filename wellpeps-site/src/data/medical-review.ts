@@ -42,7 +42,7 @@ export const MEDICAL_REVIEWERS = {
     credentialName: 'Doctor of Medicine',
     specialty: 'Internal Medicine',
     npi: '1437121910',
-    profileUpdated: '2026-11-12',
+    profileUpdated: '2026-12-16',
   },
 } as const satisfies Record<string, MedicalReviewer>;
 
@@ -56,6 +56,9 @@ const NOV7_REVIEW = { reviewer: 'rahel-yirga-md', reviewedOn: '2026-11-07' } as 
 
 /** The remaining Wellness Foundations and Telehealth Resources articles: approved by Dr. Yirga, confirmed by the owner 2026-11-12. */
 const NOV12_REVIEW = { reviewer: 'rahel-yirga-md', reviewedOn: '2026-11-12' } as const;
+
+/** The final Women's Hormone Therapy and Peptides guides: approved by Dr. Yirga on 2026-12-14 (owner, 2026-12-16). */
+const DEC14_REVIEW = { reviewer: 'rahel-yirga-md', reviewedOn: '2026-12-14' } as const;
 
 export const REVIEWS: Readonly<Record<string, { reviewer: ReviewerId; reviewedOn: string }>> = {
   'common-glp1-side-effects': GLP1_REVIEW,
@@ -116,7 +119,8 @@ export const REVIEWS: Readonly<Record<string, { reviewer: ReviewerId; reviewedOn
  * Medical review of the Smart Patient Guides (eBooks), by guide slug (src/data/ebooks.ts). The guide's landing page
  * shows the same "Medically reviewed by" line as an article, and the reviewer's profile lists the guide.
  * The owner confirmed 2026-11-12 that Dr. Yirga approved every guide, including the two hormone therapy guides
- * (Women's at v2, the 2026-11-10 compounded-cream correction).
+ * (Women's at v2, the 2026-11-10 compounded-cream correction). Dr. Yirga approved the final
+ * Women's guide and the new Peptides guide on 2026-12-14.
  */
 export const GUIDE_REVIEWS: Readonly<Record<string, { reviewer: ReviewerId; reviewedOn: string }>> = {
   'glp-1-weight-loss': NOV12_REVIEW,
@@ -126,7 +130,8 @@ export const GUIDE_REVIEWS: Readonly<Record<string, { reviewer: ReviewerId; revi
   'nad-therapy': NOV12_REVIEW,
   'modern-healthcare': NOV12_REVIEW,
   'mens-hormone-therapy': NOV12_REVIEW,
-  'womens-hormone-therapy': NOV12_REVIEW,
+  'womens-hormone-therapy': DEC14_REVIEW,
+  peptides: DEC14_REVIEW,
 };
 
 export function reviewForGuide(slug: string): ArticleReview | undefined {
