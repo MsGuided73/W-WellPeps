@@ -297,7 +297,8 @@ export const YOUTUBE = {
 
 /**
  * Official Instagram and TikTok accounts (both wellpepshealth) and Facebook page
- * (wellpeps). The owner gave these handles and asked for them on the site
+ * (WellPepsHealth; corrected 2026-12-16, facebook.com/wellpeps is not publicly available).
+ * The owner gave these handles and asked for them on the site
  * (2026-11-29). @wellpepslab on Instagram is a third party, never ours.
  */
 export const INSTAGRAM = {
@@ -309,7 +310,7 @@ export const TIKTOK = {
 } as const;
 
 export const FACEBOOK = {
-  url: 'https://www.facebook.com/wellpeps',
+  url: 'https://www.facebook.com/WellPepsHealth',
 } as const;
 
 /** Official LinkedIn company page. The owner confirmed the address (2026-11-29). */

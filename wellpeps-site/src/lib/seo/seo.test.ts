@@ -84,7 +84,7 @@ describe('structured data', () => {
     expect(YOUTUBE.url).toBe('https://www.youtube.com/@wellpeps');
     expect(INSTAGRAM.url).toBe('https://www.instagram.com/wellpepshealth/');
     expect(TIKTOK.url).toBe('https://www.tiktok.com/@wellpepshealth');
-    expect(FACEBOOK.url).toBe('https://www.facebook.com/wellpeps');
+    expect(FACEBOOK.url).toBe('https://www.facebook.com/WellPepsHealth');
     expect(LINKEDIN.url).toBe('https://www.linkedin.com/company/wellpeps');
     expect(org.sameAs).toEqual([LEGITSCRIPT.verifyUrl, YOUTUBE.url, INSTAGRAM.url, TIKTOK.url, FACEBOOK.url, LINKEDIN.url]);
     expect(JSON.stringify(org.sameAs)).not.toMatch(/websites\/wellpeps\.com\/?|wellpepslab/i);
