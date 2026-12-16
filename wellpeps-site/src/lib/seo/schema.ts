@@ -34,7 +34,7 @@ export function organization(): JsonLd {
     name: SITE_NAME,
     alternateName: 'WellPeps.com',
     url: `${SITE_URL}/`,
-    logo: { '@type': 'ImageObject', url: absoluteUrl('/images/logo-full-v2.png'), width: 600, height: 125 },
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/images/logo-wordmark-v3.png'), width: 980, height: 228 },
     description:
       'WellPeps is a U.S. telehealth wellness company offering provider-guided care for weight management, hair restoration, ' +
       'sexual wellness, healthy aging, peptide therapy and hormone therapy. Care is provided by independent licensed clinicians, and prescriptions are filled ' +
