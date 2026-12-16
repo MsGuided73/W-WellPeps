@@ -40,7 +40,7 @@ export interface Ebook {
 
 /**
  * Guides built but not yet released. Owner, 2026-11-17: the hormone pages launch now; the hormone guides
- * wait for Derek's sign-off (the women's was released 2026-12-16 with its final PDF; the men's still waits). Remove a slug here to publish that guide (landing page, reader, and the
+ * wait for Derek's sign-off (both were released 2026-12-16: the women's with its final PDF, the men's as v3 after Dr. Yirga's 2026-12-14 approval). Remove a slug here to publish that guide (landing page, reader, and the
  * "Become a Smart Patient" band on its program page all follow EBOOKS; the build also leaves out its files
  * under /ebooks/ — scripts/lib/held-ebooks.mjs). The list lives in src/data/held-ebooks.json.
  */
@@ -149,9 +149,8 @@ export const ALL_EBOOKS: readonly Ebook[] = [
     ],
   },
   // Men's and Women's Hormone Therapy (2026-11-10): v1, built from the V1 manuscripts. Dr. Yirga's medical review:
-  // APPROVED (owner, 2026-11-12; src/data/medical-review.ts GUIDE_REVIEWS). The women's final PDF was released by
-  // the owner 2026-12-16. The men's is still PENDING Derek's approval
-  // (docs/compliance/reviews/2026-11-10-ebook-hormone-therapy.md lists what is open) and stays in held-ebooks.json.
+  // APPROVED again on 2026-12-14 for the final versions (src/data/medical-review.ts GUIDE_REVIEWS). Both released by
+  // the owner 2026-12-16: the women's final PDF, and the men's as v3.
   {
     slug: 'mens-hormone-therapy',
     title: 'Men’s Hormone Therapy',
@@ -160,7 +159,8 @@ export const ALL_EBOOKS: readonly Ebook[] = [
     program: 'mens-hormone-therapy',
     source: 'ebook_mens_hormone',
     pages: 22,
-    // v2 (2026-11-12: back-page "Medically reviewed by" line), published with scripts/publish-ebook.py.
+    // v3 (2026-12-16: v2 with the back-page review date December 14, 2026, Dr. Yirga's approval), published with
+    // scripts/publish-ebook.py and released the same day (owner).
     pdf: '/ebooks/mens-hormone-therapy.pdf',
     inside: [
       'Low testosterone: more than a number',

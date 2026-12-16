@@ -1,4 +1,4 @@
 {
-  "_note": "Guides built but not yet released (owner, 2026-11-17: the men's hormone guide waits for Derek's sign-off; the women's was released 2026-12-16). Remove a slug to publish it: its landing page, reader, program-page band and its files under /ebooks/ all follow this list (src/data/ebooks.ts, scripts/lib/held-ebooks.mjs).",
-  "slugs": ["mens-hormone-therapy"]
+  "_note": "Guides built but not yet released. Remove a slug to publish it: its landing page, reader, program-page band and its files under /ebooks/ all follow this list (src/data/ebooks.ts, scripts/lib/held-ebooks.mjs). Empty since 2026-12-16: the men's hormone guide was released after Dr. Yirga approved it on 2026-12-14 (the women's and Peptides guides were released the same day).",
+  "slugs": []
 }
