@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { PEPTIDES_PAGE_UPDATED, SHARED_PROGRAM, peptidesPage, sharedProducts } from './peptides';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { PEPTIDES_PAGE_UPDATED, SHARED_PROGRAM, peptidesPage, sharedCardPhoto, sharedProducts } from './peptides';
 import { resolveCta, toProductKey } from '../lib/cta';
 import { PRODUCT_PAGES, productPath } from '../lib/products';
 import { programAt } from '../lib/seo/catalog';
@@ -32,5 +34,18 @@ describe('Sermorelin and NAD+ on the Peptide Therapy page', () => {
   test('are in the structured data and llms.txt source, as on the page', () => {
     expect(programAt('/peptides/').treatments.map((t) => t.name)).toEqual(
       [...peptidesPage.products.items.map((p) => p.name), 'Sermorelin', 'NAD+', 'NAD+ Nasal Spray']);
+  });
+  test('show the marble-counter photos on this page, and the nasal spray keeps its own image', () => {
+    const sermorelin = sharedProducts.find((p) => p.name === 'Sermorelin')!;
+    const nad = sharedProducts.find((p) => p.name === 'NAD+')!;
+    expect(sharedCardPhoto(sermorelin.vial).src).toBe('/images/peptides/product-sermorelin.webp');
+    expect(sharedCardPhoto(nad.vial).src).toBe('/images/peptides/product-nad.webp');
+    for (const p of sharedProducts) {
+      const photo = sharedCardPhoto(p.vial);
+      expect(existsSync(resolve('public' + photo.src)), photo.src).toBe(true);
+      expect(photo.alt).toMatch(new RegExp(p.name.replace('+', '\\+')));
+    }
+    const spray = nad.variants!.find((v) => v.label === 'Nasal Spray')!;
+    expect(sharedCardPhoto(spray.vial).src).toBe(spray.vial);
   });
 });

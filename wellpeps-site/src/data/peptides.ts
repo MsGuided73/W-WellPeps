@@ -13,7 +13,7 @@
  * lines were softened on that basis (hero lead, product subheadline); see the notes beside them.
  */
 import type { ProgramPageCore } from './hormone';
-import { peptideProducts, type PeptideProduct } from './peptide';
+import { VIAL_ALT, peptideProducts, type PeptideProduct } from './peptide';
 
 /** A photo beside a title and one or two paragraphs, the title above the text (Derek, 2026-11-19: "title goes over
  *  text", as on the Sexual Wellness and Healthy Aging pages). */
@@ -42,7 +42,7 @@ const PRODUCT_FEATURES = ['Individualized medical evaluation', 'Ongoing provider
  * Google's structured-data checks prefer) and the sitemap turns that into <lastmod>. Change it whenever the page's
  * content changes (Derek's revisions included).
  */
-export const PEPTIDES_PAGE_UPDATED = '2026-12-15';
+export const PEPTIDES_PAGE_UPDATED = '2026-12-16';
 
 /**
  * Sermorelin and NAD+ are also shown on this page (owner, 2026-12-15). They stay Healthy Aging products: the copy,
@@ -58,6 +58,22 @@ export const sharedProducts: readonly PeptideProduct[] = SHARED_NAMES.map((name)
   if (!found) throw new Error(`"${name}" is shown on /peptides/ but is not in data/peptide.ts`);
   return found;
 });
+
+/**
+ * On this page the Sermorelin and NAD+ (injection) cards show marble-counter photos that match the six peptide
+ * cards (owner, 2026-12-16), in place of the Healthy Aging vial cut-outs. Keyed by the vial each product or NAD+ form
+ * uses in data/peptide.ts; any vial not listed (the NAD+ nasal spray) keeps its own image. Healthy Aging and the
+ * product pages are unchanged.
+ */
+const SHARED_CARD_PHOTOS: Readonly<Record<string, { src: string; alt: string }>> = {
+  '/images/peptide/vial-sermorelin.webp': { src: '/images/peptides/product-sermorelin.webp', alt: 'A compounded Sermorelin vial on a marble counter' },
+  '/images/peptide/vial-nad.webp': { src: '/images/peptides/product-nad.webp', alt: 'A compounded NAD+ vial on a marble counter' },
+};
+
+/** The image and alt text a Sermorelin or NAD+ card shows on this page, for the vial it uses in data/peptide.ts. */
+export function sharedCardPhoto(vial: string): { src: string; alt: string } {
+  return SHARED_CARD_PHOTOS[vial] ?? { src: vial, alt: VIAL_ALT[vial] ?? '' };
+}
 
 export const peptidesPage: PeptidesPage = {
   program: 'peptides',

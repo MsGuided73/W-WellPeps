@@ -12,8 +12,7 @@ import PhonePriceBox from '../../phone/PhonePriceBox.astro';
 import PhoneProductCards from '../../phone/PhoneProductCards.astro';
 import PhoneFaq from '../../phone/PhoneFaq.astro';
 import PhoneGuide from '../../phone/PhoneGuide.astro';
-import { SHARED_PROGRAM, peptidesPage as page, sharedProducts } from '../../../data/peptides';
-import { VIAL_ALT } from '../../../data/peptide';
+import { SHARED_PROGRAM, peptidesPage as page, sharedCardPhoto, sharedProducts } from '../../../data/peptides';
 import { COMPOUNDED_SENTENCE } from '../../../data/product-disclosures';
 import { shortDisclosure } from '../../../lib/disclosure-line';
 import { isPlanLive, productPath } from '../../../lib/products';
@@ -63,8 +62,8 @@ const sharedCards = shared.map((v) => ({
   program: SHARED_PROGRAM,
   product: v.product,
   title: v.title,
-  image: v.vial,
-  alt: VIAL_ALT[v.vial],
+  image: sharedCardPhoto(v.vial).src,
+  alt: sharedCardPhoto(v.vial).alt,
   disclosure: v.name,
   href: productPath(SHARED_PROGRAM, v.product),
   tags: [v.methodOfUse.replace('Subcutaneous ', '')],
