@@ -66,6 +66,7 @@ const readerPages = kind === 'read' && book ? ebookPagesFor(book.slug) : undefin
 <BaseLayout
   title={meta.title}
   description={meta.description}
+  image={book?.shareImage}
   noindex={kind === 'thanks' || kind === 'read'}
   jsonLd={[breadcrumbs(kind === 'index' || !book
     ? [{ name: 'Smart Patient Guides', path: '/smart-patient-guides/' }]
