@@ -36,6 +36,9 @@ export interface Ebook {
   inside: readonly string[];
   pages: number;
   pdf?: string;
+  /** The guide's own 1200x630 share card (public/images/og/). Keep the cover inside the middle 630px: Facebook
+   *  comments crop the card to a square. Without one, the guide's pages use the site-wide card. */
+  shareImage?: { path: string; width: number; height: number; alt: string };
 }
 
 /**
@@ -198,6 +201,12 @@ export const ALL_EBOOKS: readonly Ebook[] = [
     // Final (owner, 2026-12-16), published with scripts/publish-ebook.py. Its pages are pictures, so their words come
     // from scripts/data/ebook-overlays/peptides.json. Dr. Yirga approved it 2026-12-14.
     pdf: '/ebooks/peptides.pdf',
+    shareImage: {
+      path: '/images/og/peptides-guide-share.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'Cover of the free eBook The Smart Patient’s Guide to Peptides: a smiling couple hiking in the mountains.',
+    },
     inside: [
       'What exactly are peptides?',
       'Understanding the different types of peptides',
