@@ -7,6 +7,11 @@
  *
  * On the privacy and legal pages it stays a slim bar at the top instead, so "Learn more" (and the
  * footer's legal links) open a page the visitor can actually read.
+ *
+ * Not shown at all on the Smart Patient Guide pages (owner, 2026-12-17): the guides library, each guide's
+ * page, its thank-you page and its read-online page. Nothing optional runs there without a choice, so a
+ * visitor there simply keeps the defaults (all optional tools off) unless they choose through "Your
+ * Privacy Choices" in the footer or the pop-up on another page.
  */
 import '../../styles/privacy.css';
 import { LEGAL_DOCS } from '../../lib/legal-docs';
@@ -15,9 +20,11 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 const readingPages = ['/your-privacy-choices', ...LEGAL_DOCS.map((d) => `/${d.path}`)];
 // Developer preview pages (/dev-mockups/*, not built for production) need the page usable too.
 const inline = readingPages.includes(path) || path.startsWith('/dev-mockups');
+const guidePage = path === '/smart-patient-guides' || path.startsWith('/smart-patient-guides/');
 // The Cookie Notice section that describes the optional tool(s).
 const LEARN_MORE = '/cookie-notice/#3-4-optional-tools-that-run-only-if-you-say-yes';
 ---
+{!guidePage && (
 <section
   class:list={['pbanner', inline ? 'pbanner--bar' : 'pbanner--modal']}
   data-privacy-banner
@@ -50,3 +57,4 @@ const LEARN_MORE = '/cookie-notice/#3-4-optional-tools-that-run-only-if-you-say-
     </div>
   </div>
 </section>
+)}
