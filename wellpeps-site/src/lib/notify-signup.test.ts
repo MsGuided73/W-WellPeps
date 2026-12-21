@@ -1,5 +1,6 @@
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { NO_TOPIC_SOURCES, REQUESTED_SOURCES, SOURCES, parseSignup } from '../../../supabase/functions/notify-signup/validate';
+import { GUIDE_SLUGS, guideDeliveryBody, maskEmail, sendGuideDelivery } from '../../../supabase/functions/notify-signup/guide-delivery';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -87,5 +88,59 @@ describe('the function and the site agree', () => {
     const added = [...sql.matchAll(/add column if not exists\s+(\w+)/gi)].map((m) => m[1]);
     // Exactly these four: consent evidence only, nothing that identifies a browser (no IP, no user agent).
     expect(added.sort()).toEqual(['consent_collect', 'consent_marketing', 'consent_text_version', 'consented_at']);
+  });
+});
+
+describe('guide delivery webhook (Votel "WellPeps Guide Delivery (Supabase Webhook)")', () => {
+  const root = resolve(__dirname, '../../..');
+
+  test('every guide source maps to the slug the site already uses, and only guide sources do', () => {
+    const ebooks = readFileSync(resolve(root, 'wellpeps-site/src/data/ebooks.ts'), 'utf8');
+    const pairs = Object.fromEntries(
+      [...ebooks.matchAll(/slug: '([a-z0-9-]+)',[\s\S]*?source: '([a-z_0-9]+)'/g)].map((m) => [m[2], m[1]]),
+    );
+    expect(GUIDE_SLUGS).toEqual(pairs);
+    expect(Object.keys(GUIDE_SLUGS).sort()).toEqual([...REQUESTED_SOURCES].sort());
+    expect(GUIDE_SLUGS.ebook_peptides).toBe('peptides');
+  });
+
+  const ts = now.toISOString();
+
+  test('the body has exactly email, guide, opt_in and timestamp', () => {
+    expect(guideDeliveryBody({ email: 'a@b.co', source: 'ebook_peptides', consent_marketing: true }, now)).toEqual({ email: 'a@b.co', guide: 'peptides', opt_in: true, timestamp: ts });
+    expect(guideDeliveryBody({ email: 'a@b.co', source: 'ebook_peptides', consent_marketing: false }, now)).toEqual({ email: 'a@b.co', guide: 'peptides', opt_in: false, timestamp: ts });
+    expect(guideDeliveryBody({ email: 'a@b.co', source: 'ebook_glp1' }, now)).toEqual({ email: 'a@b.co', guide: 'glp-1-weight-loss', opt_in: false, timestamp: ts });
+    expect(ts).toBe('2026-10-01T12:00:00.000Z');
+  });
+
+  test('non-guide sign-ups send nothing', () => {
+    for (const source of ['footer_newsletter', 'waitlist', 'hair_notify']) {
+      expect(guideDeliveryBody({ email: 'a@b.co', source, consent_collect: true, consent_marketing: true }, now)).toBeNull();
+    }
+  });
+
+  const body = { email: 'person@example.com', guide: 'peptides', opt_in: true, timestamp: '2026-12-20T18:04:05.123Z' };
+
+  test('POSTs JSON with the Accept header and reports a 2xx as accepted', async () => {
+    const fetch = vi.fn(async () => new Response(null, { status: 202 }));
+    const log = { error: vi.fn() };
+    expect(await sendGuideDelivery('https://hook.test/x', body, { fetch, log })).toBe(true);
+    const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe('https://hook.test/x');
+    expect(init.method).toBe('POST');
+    expect(init.headers).toEqual({ 'Content-Type': 'application/json', Accept: 'application/json' });
+    expect(Object.keys(JSON.parse(init.body as string))).toEqual(['email', 'guide', 'opt_in', 'timestamp']);
+    expect(JSON.parse(init.body as string)).toEqual(body);
+    expect(log.error).not.toHaveBeenCalled();
+  });
+
+  test('a non-2xx, a network error or a missing URL is logged, never thrown, and never logs the full email', async () => {
+    const log = { error: vi.fn() };
+    expect(await sendGuideDelivery('https://hook.test/x', body, { fetch: async () => new Response('no', { status: 500 }), log })).toBe(false);
+    expect(await sendGuideDelivery('https://hook.test/x', body, { fetch: async () => { throw new TypeError('network'); }, log })).toBe(false);
+    expect(await sendGuideDelivery(undefined, body, { fetch: vi.fn(), log })).toBe(false);
+    expect(log.error).toHaveBeenCalledTimes(3);
+    expect(JSON.stringify(log.error.mock.calls)).not.toContain('person@example.com');
+    expect(maskEmail('person@example.com')).toBe('p***@example.com');
   });
 });
