@@ -27,85 +27,39 @@
 .pc-btn[hidden] { display: none; }
 
 /* ---- First-visit privacy choice (only shown when an optional tool exists to ask about) ----
-   Owner, 2026-11-17: a centered pop-up over a dimmed page (.pbanner--modal). The three buttons have
-   equal weight. On the privacy and legal pages it is a slim bar above the menu instead (.pbanner--bar),
-   so those pages stay readable. */
-.pbanner { color: var(--text-body); line-height: 1.5; }
+   Owner, 2026-12-26: a bar fixed to the bottom of the window on every page and every screen size (it was
+   a centered pop-up over a dimmed page). It does not dim or lock the page. Accept and Reject have equal
+   weight. ui.ts keeps --pbanner-h equal to the bar's height, so the end of the page (the footer's privacy
+   link included) is never hidden under it. */
+.pbanner { color: var(--text-body); line-height: 1.45; }
 .pbanner[hidden] { display: none; }
-.pbanner__title { margin: 0 0 0.35rem; }
-.pbanner p { margin: 0; }
+.pbanner--dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+  background: #fff; border-top: 1px solid var(--border-strong);
+  box-shadow: 0 -8px 24px rgba(12, 28, 56, 0.12);
+  padding: 0.9rem var(--gutter) max(0.9rem, env(safe-area-inset-bottom));
+  font-size: 0.9375rem;
+}
+body { padding-bottom: var(--pbanner-h, 0px); }
+/* The assistant button sits in the same corner: lift it above the bar while the bar is showing. */
+.wa { translate: 0 calc(-1 * var(--pbanner-h, 0px)); }
+.pbanner__inner {
+  max-width: 72rem; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 2rem;
+}
+/* The title runs into the sentence ("Your privacy choices. We'd like to ..."), in the body font. */
+.pbanner__title { display: inline; margin: 0; font: inherit; font-weight: 700; color: var(--navy); }
+.pbanner__title::after { content: '. '; }
+.pbanner p { display: inline; margin: 0; }
 .pbanner__more { font-weight: 600; white-space: nowrap; }
-.pbanner__inner:focus { outline: none; }
-
-/* The pop-up. */
-.pbanner--modal {
-  position: fixed; inset: 0; z-index: 1000;
-  display: grid; place-items: center;
-  padding: 1rem var(--gutter);
-  background: rgba(12, 28, 56, 0.55);
-  overflow-y: auto;
-}
-.pbanner--modal .pbanner__inner {
-  width: min(100%, 36rem);
-  background: #fff; border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(12, 28, 56, 0.28);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  font-size: 1.0625rem;
-}
-.pbanner--modal .pbanner__title { font-size: 1.5rem; color: var(--navy); }
-.pbanner--modal .pbanner__buttons {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1.5rem;
-}
-.pbanner--modal .pbanner__buttons .pc-btn { min-height: 48px; padding: 0.6rem 0.75rem; font-size: 1.0625rem; }
-/* The page behind cannot scroll while the pop-up is open (set by ui.ts). */
-html.pc-modal-open { overflow: hidden; }
-
-@media (max-width: 480px) {
-  .pbanner--modal .pbanner__inner { font-size: 1rem; }
-  .pbanner--modal .pbanner__title { font-size: 1.3rem; }
-  .pbanner--modal .pbanner__buttons { grid-template-columns: 1fr; }
-}
-
-/* The W mark beside the title: phones only, so the desktop pop-up stays as it was (owner, 2026-11-21). */
-.pbanner__mark { display: none; }
-@media (max-width: 767px) {
-  .pbanner__head { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.35rem; }
-  .pbanner__head .pbanner__title { margin: 0; }
-  .pbanner__mark { display: block; width: 40px; height: auto; flex: none; }
-}
-
-/* Phone (round-2 mockup): a card near the bottom of the screen, within thumb reach. Accept all and
-   Reject all side by side, Choose below; all three stay equal in weight. */
-@media (max-width: 767px) {
-  .pbanner--modal { place-items: end center; padding: 1rem 10px max(16px, env(safe-area-inset-bottom)); }
-  .pbanner--modal .pbanner__inner { border-radius: 28px; padding: 18px 18px 16px; font-size: 0.875rem; }
-  .pbanner--modal .pbanner__title { font-size: 1.3125rem; }
-  .pbanner--modal .pbanner__buttons { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 1rem; }
-  .pbanner--modal .pbanner__buttons .pc-btn { min-height: 46px; border-radius: 999px; font-size: 0.9375rem; }
-  .pbanner--modal .pbanner__buttons .pc-btn:last-child { grid-column: 1 / -1; }
-}
-
-/* The bar (privacy and legal pages): an ordinary bar at the very top, above the sticky menu. */
-.pbanner--bar {
-  background: var(--bg-pale-blue);
-  border-bottom: 1px solid var(--border-strong);
-  padding: 0.7rem var(--gutter);
-  font-size: 0.9375rem; line-height: 1.45;
-}
-.pbanner--bar .pbanner__inner {
-  max-width: 64rem; margin: 0 auto;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1.5rem;
-}
-.pbanner--bar .pbanner__title { font-size: 1.0625rem; margin-bottom: 0.15rem; }
-.pbanner--bar .pbanner__buttons { display: flex; flex-wrap: nowrap; gap: 0.5rem; }
-.pbanner--bar .pbanner__buttons .pc-btn { flex: none; padding: 0.6rem 1.1rem; font-size: 1rem; }
+.pbanner__buttons { display: flex; gap: 0.5rem; }
+.pbanner__buttons .pc-btn { flex: 1 1 0; min-width: 7.5rem; min-height: 44px; padding: 0.6rem 1.25rem; font-size: 1rem; }
 
 @media (max-width: 860px) {
-  .pbanner--bar { padding: 0.6rem var(--gutter) 0.7rem; font-size: 0.875rem; }
-  .pbanner--bar .pbanner__inner { grid-template-columns: 1fr; gap: 0.5rem; }
-  .pbanner--bar .pbanner__title { font-size: 0.9375rem; }
-  .pbanner--bar .pbanner__buttons { gap: 0.4rem; }
-  .pbanner--bar .pbanner__buttons .pc-btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0.5rem 0.4rem; font-size: 0.9375rem; }
+  .pbanner--dock { padding-top: 0.8rem; font-size: 0.8125rem; }
+  .pbanner__inner { grid-template-columns: 1fr; gap: 0.6rem; }
+  .pbanner__buttons { gap: 8px; }
+  .pbanner__buttons .pc-btn { min-width: 0; border-radius: 999px; font-size: 0.9375rem; }
 }
 
 /* ---- Panel (modal dialog) ---- */
@@ -248,8 +202,7 @@ html.pc-modal-open { overflow: hidden; }
   .pc__buttons .pc-btn, .pc__buttons .pc-btn--secondary { flex: 1 1 100%; }
 }
 
-/* The health-pages box above the buttons (owner, 2026-11-24): unticked by default, applies to Accept all only. */
-.pbanner__health { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.9rem; font-size: 0.95rem; font-weight: 600; color: var(--navy); cursor: pointer; min-height: 44px; }
+/* The health-pages box under the text (owner, 2026-11-24): unticked by default, applies to Accept only. */
+.pbanner__health { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.35rem; font-size: 0.9rem; font-weight: 600; color: var(--navy); cursor: pointer; min-height: 36px; }
 .pbanner__health input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--blue); cursor: pointer; }
 .pbanner__health input:focus-visible { outline: 3px solid var(--blue-soft); outline-offset: 2px; }
-.pbanner--bar .pbanner__health { margin-top: 0.4rem; min-height: 36px; font-size: 0.9rem; }
