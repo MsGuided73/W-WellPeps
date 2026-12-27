@@ -297,7 +297,7 @@
   },
   {
    "t": "p",
-   "text": "One optional tool needs your consent (Section 3.4), so a privacy pop-up asks for your choice on your first visit. This is how we run wellpeps.com and how we will change it:",
+   "text": "One optional tool needs your consent (Section 3.4), so a privacy banner asks for your choice on your first visit. This is how we run wellpeps.com and how we will change it:",
    "italic": false,
    "align": null
   },
@@ -305,7 +305,7 @@
    "t": "ol",
    "items": [
     "**Nothing that is not essential loads before you say yes.** That covers analytics, advertising, social media and measurement tools, and any data sent from our servers to such a company. Our own anonymous usage statistics are the one exception: they set no cookie, store nothing in your browser and keep no identifier, so they cannot identify you. They run by default, and you can turn them off at any time in Your Privacy Choices.",
-    "**A fair choice.** We show \"Accept,\" \"Reject\" and \"Choose\" with equal weight. Rejecting is as easy as accepting. No box is checked in advance. We do not nag.",
+    "**A fair choice.** We show \"Accept\" and \"Reject\" with equal weight. Rejecting is as easy as accepting. No box is checked in advance. We do not nag.",
     "**We remember your choice** for 12 months so we do not keep asking. You can change it at any time in Your Privacy Choices.",
     "**Global Privacy Control.** We treat a Global Privacy Control signal as a \"no\" to advertising, sale and sharing. \"Accept all\" does not override it.",
     "**Listed first.** A tool is added only after this notice lists it: its name, who provides it, what it does, what it collects, and how long it lasts.",

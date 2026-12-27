@@ -92,6 +92,12 @@ export function bannerCopy(trackers: readonly Tracker[]): string {
   ].filter(Boolean);
   const names = say(asked.map((t) => t.name));
   const one = asked.length === 1;
+  // A lone tool with its own banner text says everything itself (owner, 2026-12-26): what is recorded, why
+  // and who receives it, then how to change the choice. The health-pages box beside it is labelled on its own.
+  if (one && asked[0].bannerText) {
+    const own = `${asked[0].bannerText} Change this anytime in Your Privacy Choices.`;
+    return hasAnonymous ? `${own} ${ANON_SENTENCE}` : own;
+  }
   // A tool's own introduction (who the company is, what it does) when every asked tool has one.
   const intros = asked.every((t) => t.bannerText) ? asked.map((t) => t.bannerText as string) : null;
   const short = one ? asked[0].vendor.split(/[ ,]/)[0] : '';
@@ -175,7 +181,7 @@ export function initPrivacyUI({ gate, trackers }: UiOptions): void {
   const dialog = document.querySelector<HTMLDialogElement>('[data-privacy-dialog]');
   const banner = document.querySelector<HTMLElement>('[data-privacy-banner]');
   // True once the visitor has made any choice on this page. If the browser blocks storage the choice
-  // cannot be saved, and the pop-up must still go away instead of trapping the visitor.
+  // cannot be saved, and the banner must still go away instead of trapping the visitor.
   let answeredHere = false;
   let lastFocus: HTMLElement | null = null;
   let lastStatus = '';
@@ -301,39 +307,22 @@ export function initPrivacyUI({ gate, trackers }: UiOptions): void {
       }
       if (banner.hidden !== hide) {
         banner.hidden = hide;
-        if (bannerIsModal) onModalToggle(!hide);
+        syncBannerHeight();
       }
     }
 
     window.dispatchEvent(new CustomEvent('wp:privacy-change', { detail: snap }));
   }
 
-  // ------------------------------------------------------------- pop-up (first visit)
-  // The first-visit choice is a centered pop-up on most pages (PrivacyBanner.astro). While it is open the
-  // page behind cannot scroll, keyboard focus starts in it, and Tab stays inside it. There is no close
-  // button: Reject all is one click, and closing without a choice would just bring it back next page.
-  const bannerIsModal = banner?.dataset.privacyBannerMode === 'modal';
-  function onModalToggle(open: boolean): void {
-    document.documentElement.classList.toggle('pc-modal-open', open);
-    if (open) banner?.querySelector<HTMLElement>('[data-privacy-banner-card]')?.focus({ preventScroll: true });
+  // ------------------------------------------------------------- banner (first visit)
+  // The first-visit choice is a bar fixed to the bottom of the window (PrivacyBanner.astro). It does not
+  // lock the page or take the keyboard focus. Tell the stylesheet how tall it is (--pbanner-h), so the page
+  // gets that much room at its end and the footer is never hidden under the bar.
+  function syncBannerHeight(): void {
+    const h = banner && !banner.hidden ? Math.ceil(banner.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--pbanner-h', `${h}px`);
   }
-  if (banner && bannerIsModal) {
-    banner.addEventListener('keydown', (e) => {
-      if (e.key !== 'Tab') return;
-      const items = [...banner.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey && (active === first || !banner.contains(active))) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (active === last || !banner.contains(active))) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
-  }
+  if (banner && typeof ResizeObserver === 'function') new ResizeObserver(syncBannerHeight).observe(banner);
 
   // ------------------------------------------------------------------ dialog
   function openDialog(trigger?: HTMLElement | null): void {
@@ -344,8 +333,8 @@ export function initPrivacyUI({ gate, trackers }: UiOptions): void {
   }
 
   dialog?.addEventListener('close', () => {
-    // Closing "Choose" without saving anything keeps the defaults (everything optional stays off) and remembers
-    // that, so the pop-up does not come back on every page (owner, 2026-11-24).
+    // Closing the panel without saving anything keeps the defaults (everything optional stays off) and remembers
+    // that, so the banner does not come back on every page (owner, 2026-11-24).
     if (gate.snapshot().promptReason !== null) dispatch({ type: 'set', changes: {}, via: 'center' });
     lastFocus?.focus();
   });
@@ -402,16 +391,12 @@ export function initPrivacyUI({ gate, trackers }: UiOptions): void {
     if (act) {
       const type = act.dataset.pcAction as ConsentAction['type'];
       const via = act.closest('[data-privacy-banner]') ? 'banner' : 'center';
-      // The pop-up's health-pages box applies to Accept all only (owner, 2026-11-24).
+      // The banner's health-pages box applies to Accept only (owner, 2026-11-24).
       const box = act.closest('[data-privacy-banner]')?.querySelector<HTMLInputElement>('[data-pc-health-pages]');
       if (type === 'acceptAll') dispatch({ type, via, healthPages: box?.checked === true });
       else if (type === 'rejectAll') dispatch({ type, via });
       else if (type === 'withdrawAll' || type === 'gpcAllowAnyway' || type === 'gpcKeepOff') dispatch({ type });
       return;
-    }
-
-    if (target.closest('[data-privacy-choose]')) {
-      openDialog(target.closest<HTMLElement>('[data-privacy-choose]'));
     }
   });
 

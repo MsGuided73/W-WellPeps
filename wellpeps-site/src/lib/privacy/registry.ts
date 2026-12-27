@@ -34,8 +34,8 @@ export interface Tracker {
   /** Plain-language purpose, shown to visitors. */
   description: string;
   /**
-   * What the first-visit privacy pop-up says about this tool: who the company is and what the tool does,
-   * in plain words, as full sentences. Must stay true of what the tool does. Without it the pop-up falls
+   * What the first-visit privacy banner says about this tool: what it does and who receives the data,
+   * in plain words, as full sentences. Must stay true of what the tool does. Without it the banner falls
    * back to naming the tool and its purpose.
    */
   bannerText?: string;

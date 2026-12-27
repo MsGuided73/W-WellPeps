@@ -87,11 +87,11 @@ describe('bannerCopy: written from the tool list, so it cannot promise what the 
     expect(text).not.toMatch(/never/i);
   });
 
-  test('uses a tool’s own introduction, says it stays off without a yes, and keeps the health-page rule', () => {
-    const text = bannerCopy([tool({ id: 'c', name: 'Curve Compliance conversion tracking', vendor: 'Curve Compliance, Inc.', category: 'advertising', bannerText: 'We’d like to use Curve Compliance, a service. We don’t show ads on this site.' })]);
-    expect(text).toMatch(/^We’d like to use Curve Compliance, a service\./);
-    expect(text).toMatch(/Curve stays off unless you say yes\./);
-    expect(text).toMatch(/On pages about health topics it runs only if you also tick the box below\./);
+  test('a lone tool with its own banner text: that text, then how to change the choice, and nothing else', () => {
+    const text = bannerCopy([tool({ id: 'c', name: 'Curve Compliance conversion tracking', vendor: 'Curve Compliance, Inc.', category: 'advertising', bannerText: 'We’d like to use an ad-measurement service to measure our ads.' })]);
+    expect(text).toBe('We’d like to use an ad-measurement service to measure our ads. Change this anytime in Your Privacy Choices.');
+    // The banner describes the vendor by what it is; the Cookie Notice names it.
+    expect(text).not.toMatch(/Curve/);
   });
 
   test('falls back to naming the tools when one has no introduction', () => {
