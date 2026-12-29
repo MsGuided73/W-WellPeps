@@ -19,9 +19,10 @@ const pagesDir = resolve(__dirname, '../../pages');
 // 404 is served by the web server at whatever address was typed, so it must stay reported as unmatched (checked below).
 const NOT_TRACKED = new Set(['preview-access', 'dev-mockups', 'llms.txt.ts', '404']);
 
+// Astro builds no page from a file whose name starts with an underscore.
 const routes = readdirSync(pagesDir, { withFileTypes: true })
   .map((e) => (e.isDirectory() ? e.name : e.name.replace(/\.astro$/, '')))
-  .filter((name) => name !== 'index' && !name.startsWith('[') && !NOT_TRACKED.has(name));
+  .filter((name) => name !== 'index' && !name.startsWith('[') && !name.startsWith('_') && !NOT_TRACKED.has(name));
 
 describe('every page of the site is known to the analytics tool', () => {
   test('the walk found the pages (a sanity check on the test itself)', () => {

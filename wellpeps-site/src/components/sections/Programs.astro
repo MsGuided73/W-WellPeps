@@ -36,7 +36,7 @@ import { fromPrice } from '../../lib/seo/catalog';
               <div class="program__foot">
                 {price && <span class="program__price">{price}</span>}
                 <a href={p.href} class="program__link">
-                  <span>{p.status === 'live' ? 'Explore Program' : 'Notify Me'}<span class="visually-hidden">: {p.title}</span></span>
+                  <span>{p.cta ?? (p.status === 'live' ? 'Explore Program' : 'Notify Me')}{!p.cta && <span class="visually-hidden">: {p.title}</span>}</span>
                   <Icon name="arrow-right" />
                 </a>
               </div>

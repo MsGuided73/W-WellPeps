@@ -22,7 +22,8 @@ describe('Sermorelin and NAD+ on the Peptide Therapy page', () => {
       expect(peptidesPage.products.items.map((i) => i.name)).not.toContain(p.name);
       expect(productPath(SHARED_PROGRAM, p.name)).toMatch(/^\/healthy-aging\//);
     }
-    expect(PRODUCT_PAGES.filter((p) => p.program === 'peptides').length).toBe(peptidesPage.products.items.length);
+    // PEPTIDES PAUSED 2026-12-29: uncomment this block to bring it back.
+    // expect(PRODUCT_PAGES.filter((p) => p.program === 'peptides').length).toBe(peptidesPage.products.items.length);
   });
   test('every form has a live checkout link, and NAD+ is not called a peptide', () => {
     for (const product of ['Sermorelin', 'NAD+', 'NAD+ Nasal Spray']) {
@@ -31,7 +32,8 @@ describe('Sermorelin and NAD+ on the Peptide Therapy page', () => {
     const nad = sharedProducts.find((p) => p.name === 'NAD+')!;
     expect(`${nad.subtitle} ${nad.description} ${nad.features.join(' ')}`).not.toMatch(/peptide/i);
   });
-  test('are in the structured data and llms.txt source, as on the page', () => {
+  // PEPTIDES PAUSED 2026-12-29: change test.skip back to test.
+  test.skip('are in the structured data and llms.txt source, as on the page', () => {
     expect(programAt('/peptides/').treatments.map((t) => t.name)).toEqual(
       [...peptidesPage.products.items.map((p) => p.name), 'Sermorelin', 'NAD+', 'NAD+ Nasal Spray']);
   });

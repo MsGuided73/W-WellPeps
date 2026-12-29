@@ -109,24 +109,25 @@ export const PROGRAMS: readonly ProgramEntry[] = [
     faqs: toFaqs(page.faqs),
   })),
   // Peptide Therapy (2026-11-18; products live 2026-11-21): a card's price, or its 1-month plan's price.
-  {
-    path: peptidesPage.path,
-    name: peptidesPage.name,
-    summary: plain(peptidesPage.hero.lead),
-    live: true,
-    treatments: [
-      ...peptidesPage.products.items.map((p) => ({
-        name: p.name,
-        form: p.methodOfUse,
-        monthlyPrice: toPrice(p.price ?? p.plans?.find((pl) => pl.priceUnit === '/month')?.price),
-      })),
-      // Sermorelin and NAD+ are shown on the page too (2026-12-15); their product pages stay under Healthy Aging.
-      ...sharedProducts.flatMap((p) =>
-        (p.variants ?? [{ product: p.name, methodOfUse: p.methodOfUse, price: p.price }])
-          .map((v) => ({ name: v.product, form: v.methodOfUse, monthlyPrice: toPrice(v.price) }))),
-    ],
-    faqs: toFaqs(peptidesPage.faqs),
-  },
+  // PEPTIDES PAUSED 2026-12-29: uncomment this block to bring it back.
+  // {
+  //   path: peptidesPage.path,
+  //   name: peptidesPage.name,
+  //   summary: plain(peptidesPage.hero.lead),
+  //   live: true,
+  //   treatments: [
+  //     ...peptidesPage.products.items.map((p) => ({
+  //       name: p.name,
+  //       form: p.methodOfUse,
+  //       monthlyPrice: toPrice(p.price ?? p.plans?.find((pl) => pl.priceUnit === '/month')?.price),
+  //     })),
+  //     // Sermorelin and NAD+ are shown on the page too (2026-12-15); their product pages stay under Healthy Aging.
+  //     ...sharedProducts.flatMap((p) =>
+  //       (p.variants ?? [{ product: p.name, methodOfUse: p.methodOfUse, price: p.price }])
+  //         .map((v) => ({ name: v.product, form: v.methodOfUse, monthlyPrice: toPrice(v.price) }))),
+  //   ],
+  //   faqs: toFaqs(peptidesPage.faqs),
+  // },
 ];
 
 export function programAt(path: string): ProgramEntry {

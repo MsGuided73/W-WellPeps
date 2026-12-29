@@ -32,7 +32,9 @@ const PROGRAM_TREATMENTS_HREF: Readonly<Record<ProgramSlug, string>> = {
   'healthy-aging': '/healthy-aging#peptide-products',
   'mens-hormone-therapy': '/mens-hormone-therapy/#hormone-products',
   'womens-hormone-therapy': '/womens-hormone-therapy/#hormone-products',
-  peptides: '/peptides/#peptides-products',
+  // PEPTIDES PAUSED 2026-12-29: Healthy Aging stands in; swap these two lines back.
+  // peptides: '/peptides/#peptides-products',
+  peptides: '/healthy-aging#peptide-products',
 };
 
 /** On a phone the program pages hide their desktop sections, so a program-wide button leads to the phone
