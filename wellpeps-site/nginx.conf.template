@@ -258,7 +258,19 @@ server {
     }
 
     # /peptides 301'd to /healthy-aging/ from the 2026-09-19 rename until
-    # 2026-11-19; it is the Peptide Therapy page again, served by location /.
+    # 2026-11-19, when it became the Peptide Therapy page.
+    # PEPTIDES PAUSED 2026-12-29: the page and its product pages are off for about
+    # 30 days. 302 (temporary), so browsers and search engines do not treat the
+    # move as permanent. Delete both locations to bring the pages back.
+    # (No add_header here on purpose: both inherit the server-level set.)
+    location = /peptides {
+        if ($gate_ok = 0) { return 401; }
+        return 302 /healthy-aging/;
+    }
+    location ^~ /peptides/ {
+        if ($gate_ok = 0) { return 401; }
+        return 302 /healthy-aging/;
+    }
 
     # Discontinued 2026-10-26: the Mental Wellness program will not launch.
     # 410 (not 404, not a redirect) is the signal that drops the URL from

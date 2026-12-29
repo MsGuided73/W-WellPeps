@@ -357,7 +357,8 @@ export const NAV_LINKS: (NavLink | NavGroup)[] = [
     ],
   },
   // Derek's Peptide Therapy mockup (2026-11-17) puts "Peptides" last in the bar.
-  { label: 'Peptides', href: '/peptides/' },
+  // PEPTIDES PAUSED 2026-12-29: uncomment to bring it back.
+  // { label: 'Peptides', href: '/peptides/' },
   // "Why WellPeps" left the bar 2026-11-10 to give the row room (owner); it is linked from the home page,
   // every program's Why Choose section and the footer ("About WellPeps").
 ];

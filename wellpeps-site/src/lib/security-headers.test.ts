@@ -351,12 +351,21 @@ describe('answers from the emulated server (built from the template)', () => {
       expect(get('/', 'wellpeps-demo.example.com').status).toBe(200);
     });
 
-    test('/peptides is its own page again (2026-11-19), no longer a redirect to /healthy-aging/', () => {
-      expect(get('/peptides/', 'wellpeps.com').status).toBe(200);
-      const bare = get('/peptides', 'wellpeps.com');
-      expect(bare.status).toBe(301);
-      expect(headerMap(bare).get('location')).toBe('/peptides/');
+    // PEPTIDES PAUSED 2026-12-29: delete the first test and uncomment the second to bring the page back.
+    test('/peptides and its product pages redirect temporarily to /healthy-aging/, headers included', () => {
+      for (const url of ['/peptides', '/peptides/', '/peptides/bpc-157/']) {
+        const res = get(url, 'wellpeps.com');
+        expect(res.status, url).toBe(302);
+        expect(headerMap(res).get('location'), url).toBe('/healthy-aging/');
+        expectAllSecurityHeaders(res, url);
+      }
     });
+    // test('/peptides is its own page again (2026-11-19), no longer a redirect to /healthy-aging/', () => {
+    //   expect(get('/peptides/', 'wellpeps.com').status).toBe(200);
+    //   const bare = get('/peptides', 'wellpeps.com');
+    //   expect(bare.status).toBe(301);
+    //   expect(headerMap(bare).get('location')).toBe('/peptides/');
+    // });
   });
 
   describe('HTTP to HTTPS', () => {

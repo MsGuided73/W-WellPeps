@@ -103,17 +103,18 @@ export const programs: Program[] = [
       { label: 'Women’s Hormone Therapy', href: '/womens-hormone-therapy/' },
     ],
   },
-  {
-    slug: 'peptide-therapy',
-    title: 'Peptide Therapy',
-    tagline: 'Provider-Guided Care',
-    // The Peptide Therapy page's own hero lead (softened for compliance, 2026-11-19), not new copy.
-    blurb: 'Learn about the science of peptides and the areas researchers are studying, from weight management and metabolic health to recovery, cognitive function, and healthy aging.',
-    photo: '/images/peptide/photo-sermorelin.webp',
-    photoAlt: 'A man pausing during a mountain hike at sunrise',
-    product: { image: '/images/peptide/vial-sermorelin-compounded.webp', alt: 'An amber vial labeled Sermorelin, Compounded, Rx Only', width: 92, height: 186, hang: 99, clear: 88 },
-    status: 'live',
-    href: '/peptides/',
-    pricePaths: ['/peptides/'],
-  },
+  // PEPTIDES PAUSED 2026-12-29: uncomment this block to bring it back.
+  // {
+  //   slug: 'peptide-therapy',
+  //   title: 'Peptide Therapy',
+  //   tagline: 'Provider-Guided Care',
+  //   // The Peptide Therapy page's own hero lead (softened for compliance, 2026-11-19), not new copy.
+  //   blurb: 'Learn about the science of peptides and the areas researchers are studying, from weight management and metabolic health to recovery, cognitive function, and healthy aging.',
+  //   photo: '/images/peptide/photo-sermorelin.webp',
+  //   photoAlt: 'A man pausing during a mountain hike at sunrise',
+  //   product: { image: '/images/peptide/vial-sermorelin-compounded.webp', alt: 'An amber vial labeled Sermorelin, Compounded, Rx Only', width: 92, height: 186, hang: 99, clear: 88 },
+  //   status: 'live',
+  //   href: '/peptides/',
+  //   pricePaths: ['/peptides/'],
+  // },
 ];

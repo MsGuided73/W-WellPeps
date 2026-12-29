@@ -21,7 +21,9 @@ const CARD_PRODUCTS: Record<ProgramSlug, string[]> = {
   'healthy-aging': peptideProducts.flatMap((p) => (p.variants && p.variants.length > 1 ? p.variants.map((v) => v.product) : [p.name])),
   'mens-hormone-therapy': mensHormone.products.items.map((p) => p.name),
   'womens-hormone-therapy': womensHormone.products.items.map((p) => p.name),
-  peptides: peptidesPage.products.items.map((p) => p.name),
+  // PEPTIDES PAUSED 2026-12-29: no product pages while paused; swap these two lines back.
+  // peptides: peptidesPage.products.items.map((p) => p.name),
+  peptides: [],
 };
 
 describe('product pages', () => {

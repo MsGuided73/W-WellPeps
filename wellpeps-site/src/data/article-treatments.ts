@@ -23,14 +23,15 @@ export interface ArticleTreatment {
 }
 
 export const ARTICLE_TREATMENTS: Readonly<Record<string, readonly ArticleTreatment[]>> = {
-  'what-are-peptides': [
-    { path: '/peptides/bpc-157/', mention: 'BPC-157' },
-    { path: '/peptides/tb-500/', mention: 'TB-500' },
-    { path: '/peptides/kpv/', mention: 'KPV' },
-    { path: '/peptides/mots-c/', mention: 'MOTS-c' },
-    { path: '/peptides/semax/', mention: 'Semax' },
-    { path: '/peptides/epitalon/', mention: 'Epitalon' },
-  ],
+  // PEPTIDES PAUSED 2026-12-29: uncomment this block to bring it back.
+  // 'what-are-peptides': [
+  //   { path: '/peptides/bpc-157/', mention: 'BPC-157' },
+  //   { path: '/peptides/tb-500/', mention: 'TB-500' },
+  //   { path: '/peptides/kpv/', mention: 'KPV' },
+  //   { path: '/peptides/mots-c/', mention: 'MOTS-c' },
+  //   { path: '/peptides/semax/', mention: 'Semax' },
+  //   { path: '/peptides/epitalon/', mention: 'Epitalon' },
+  // ],
   'semaglutide-vs-tirzepatide': [
     { path: '/weight-loss/compounded-semaglutide/', mention: 'semaglutide' },
     { path: '/weight-loss/compounded-tirzepatide/', mention: 'tirzepatide' },

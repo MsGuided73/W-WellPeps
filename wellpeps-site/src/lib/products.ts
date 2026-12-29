@@ -160,10 +160,11 @@ export const PROGRAM_SOURCES: readonly ProgramSource[] = [
     includedExtra: 'Lab tests for hormone therapy are billed separately.',
     drafts: () => hormoneDrafts(hormonePage('womens-hormone-therapy')),
   },
-  {
-    program: 'peptides',
-    drafts: () => hormoneDrafts(peptidesPage),
-  },
+  // PEPTIDES PAUSED 2026-12-29: uncomment this block to bring it back.
+  // {
+  //   program: 'peptides',
+  //   drafts: () => hormoneDrafts(peptidesPage),
+  // },
 ];
 
 /** The URL segment for a product: "Topical Minoxidil + Finasteride" -> "topical-minoxidil-finasteride". */
