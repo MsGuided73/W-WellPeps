@@ -27,9 +27,14 @@ export interface Program {
   href: string;         // sub-page for the program (waitlist page when coming soon)
   /** Program pages whose lowest product price is the card's "From $N/mo" (see lib/seo/catalog). */
   pricePaths: string[];
+  /** Link wording, when it is not "Explore Program". */
+  cta?: string;
   /** Extra links inside the card, for a program with more than one page. */
   links?: { label: string; href: string }[];
 }
+
+/** Every treatment by name, grouped by program: the Treatments section of the Learning Center page. */
+export const ALL_PRODUCTS_HREF = '/wellness-learning-center/#lc-treatments-h';
 
 export const programs: Program[] = [
   {
@@ -103,7 +108,20 @@ export const programs: Program[] = [
       { label: 'Women’s Hormone Therapy', href: '/womens-hormone-therapy/' },
     ],
   },
-  // PEPTIDES PAUSED 2026-12-29: uncomment this block to bring it back.
+  // PEPTIDES PAUSED 2026-12-29: All Products fills the sixth place. Remove it and uncomment the next block to bring Peptide Therapy back.
+  {
+    slug: 'all-products',
+    title: 'All Products',
+    tagline: 'See Every Treatment',
+    blurb: 'Browse every treatment by program. Each is prescribed only if a licensed clinician finds it appropriate for you.',
+    photo: '/images/hero-couple-coast.webp',
+    photoAlt: 'A smiling couple walking arm in arm on a coastal path',
+    product: { image: '/images/program-all-products.webp', alt: 'A bottle of compounded daily tadalafil, a vial of compounded tirzepatide, and minoxidil and finasteride hair treatments', width: 190, height: 106, hang: 25, clear: 0 },
+    status: 'live',
+    href: ALL_PRODUCTS_HREF,
+    pricePaths: [],
+    cta: 'View All Products',
+  },
   // {
   //   slug: 'peptide-therapy',
   //   title: 'Peptide Therapy',
