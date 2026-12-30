@@ -28,6 +28,14 @@ import { ASSESSMENT_CTA_LABEL } from '../../lib/cta';
   // treatments, because the desktop anchors they normally point at are hidden on phone widths.
   if (window.matchMedia('(max-width: 767px)').matches) {
     document.querySelectorAll<HTMLAnchorElement>('a[data-ph-href]').forEach((a) => { a.href = a.dataset.phHref ?? a.href; });
+
+    // A link to a program page's desktop treatment cards (/weight-loss/#weight-products) opens at the phone
+    // layout's treatments. Only on a fresh visit: reload and Back keep the reader's own scroll position.
+    const visit = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const desktopCards = /-products$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    if (desktopCards && visit?.type === 'navigate') {
+      document.getElementById('ph-treatments')?.scrollIntoView({ behavior: 'instant' });
+    }
   }
 
   const header = document.querySelector<HTMLElement>('[data-phd]');

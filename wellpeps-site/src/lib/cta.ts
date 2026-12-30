@@ -23,9 +23,9 @@ export const ASSESSMENT_CTA_LABEL = 'See If You Qualify';
  *  storefront link exists, so they are never a dead button. */
 export const GENERIC_FALLBACK_HREF = '/#programs';
 
-/** Where each program's treatment cards live, for program-level buttons that
- *  have no single GEN Health link to go to (see createCtaResolver). */
-const PROGRAM_TREATMENTS_HREF: Readonly<Record<ProgramSlug, string>> = {
+/** Where each program's treatment cards live, for the home page's program cards and for
+ *  program-level buttons that have no single GEN Health link to go to (see createCtaResolver). */
+export const PROGRAM_TREATMENTS_HREF: Readonly<Record<ProgramSlug, string>> = {
   'weight-loss': '/weight-loss#weight-products',
   'hair-restoration': '/hair-restoration#hair-products',
   'sexual-wellness': '/sexual-wellness#sex-products',

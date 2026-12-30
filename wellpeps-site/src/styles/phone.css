@@ -84,6 +84,8 @@
 
   /* Section title */
   .ph-htitle { padding: 20px 18px 6px; font-size: 20px; font-weight: 600; }
+  /* Links to a program's treatments stop clear of the sticky phone header (58px). */
+  #ph-treatments { scroll-margin-top: 58px; }
 
   /* Tinted row link */
   .ph-row { display: flex; align-items: center; gap: 12px; border-radius: 20px; padding: 8px 14px 8px 16px; min-height: 64px; margin: 12px 12px 0; background: var(--ph-t-aging); }
