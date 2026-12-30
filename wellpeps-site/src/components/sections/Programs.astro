@@ -51,6 +51,8 @@ import { fromPrice } from '../../lib/seo/catalog';
 </section>
 
 <style>
+  /* Links to #programs stop clear of the sticky header. */
+  #programs { scroll-margin-top: 1.5rem; }
   .programs__grid {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem;
     margin-top: clamp(1.75rem, 2.5vw, 2.75rem);
