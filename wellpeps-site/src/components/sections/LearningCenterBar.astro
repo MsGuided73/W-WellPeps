@@ -1,0 +1,30 @@
+---
+/**
+ * Slim strip at the top of the home page, every width, that points new visitors to the Learning Center (owner,
+ * 2026-12-29). It sits in the page, not in the sticky header, so it scrolls away and changes no header height
+ * or anchor offset. A quiet tint, so the hero's own button stays the main action.
+ */
+import Icon from '../Icon.astro';
+---
+<a class="lcbar" href="/wellness-learning-center/">
+  <Icon name="book-open" />
+  <span class="lcbar__text"><span class="lcbar__lead">Want to learn more first? Read physician-reviewed articles and free patient guides.</span> <b>Visit our Learning Center</b></span>
+  <Icon name="arrow-right" />
+</a>
+
+<style>
+  .lcbar {
+    display: flex; align-items: center; justify-content: center; gap: 0.65rem;
+    min-height: 48px; padding: 0.5rem var(--gutter);
+    background: var(--bg-light-sky); color: var(--navy);
+    font-size: var(--text-body-size); line-height: 1.35;
+  }
+  .lcbar b { font-weight: 700; color: var(--blue-on-tint); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .lcbar:hover { color: var(--navy); }
+  .lcbar:hover b { color: var(--blue-hover); }
+  .lcbar:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .lcbar :global(svg) { flex: none; width: 1.25em; height: 1.25em; color: var(--blue-on-tint); }
+  /* Narrow screens: the link alone, so the strip stays one line. */
+  @media (max-width: 959.98px) { .lcbar__lead { display: none; } }
+  @media (max-width: 767px) { .lcbar { font-size: 16px; min-height: 44px; } }
+</style>

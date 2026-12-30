@@ -80,6 +80,8 @@ p, li, figcaption, blockquote { text-wrap: pretty; }
 }
 
 .section { padding-block: var(--space-section); }
+/* Links to a program's treatment cards stop with the heading clear of the sticky header. */
+.section[id$="-products"] { scroll-margin-top: 1.5rem; }
 .section--gray { background: var(--bg-gray); }
 .section--wellness { background: var(--bg-wellness); }
 

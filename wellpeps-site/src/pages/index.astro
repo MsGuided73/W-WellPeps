@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LearningCenterBar from '../components/sections/LearningCenterBar.astro';
 import Hero from '../components/sections/Hero.astro';
 import Programs from '../components/sections/Programs.astro';
 import Journey from '../components/sections/Journey.astro';
@@ -20,6 +21,7 @@ const jsonLd = [faqPage(toFaqs(faqs), '/')];
   description="Provider-guided telehealth for weight loss, hair loss, ED and healthy aging. One monthly price with medication and shipping. Full refund if not prescribed."
   jsonLd={jsonLd}
 >
+  <LearningCenterBar />
   <div class="ph-only"><HomePhone /></div>
   <div class="ph-hide">
     {/* Desktop revision 2026-12-15: the hero carries every program with its starting price, the promises and the

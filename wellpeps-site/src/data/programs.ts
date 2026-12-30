@@ -2,6 +2,7 @@
  *  Each card shows a lifestyle photo with the program's own products, cut out, at its bottom right, placed as on
  *  the Healthy Aging product cards (owner and Derek, 2026-12-15), and its starting price. */
 import { HAIR_COMING_SOON } from '../config';
+import { PROGRAM_TREATMENTS_HREF } from '../lib/cta';
 
 /** The product cut-out over the photo. Sizes are px at full card width and scale down with the card. */
 export interface ProgramProduct {
@@ -24,7 +25,7 @@ export interface Program {
   photoAlt: string;
   product: ProgramProduct;
   status: 'live' | 'coming-soon';
-  href: string;         // sub-page for the program (waitlist page when coming soon)
+  href: string;         // the treatment cards on the program's page (its notify form when coming soon)
   /** Program pages whose lowest product price is the card's "From $N/mo" (see lib/seo/catalog). */
   pricePaths: string[];
   /** Link wording, when it is not "Explore Program". */
@@ -46,7 +47,7 @@ export const programs: Program[] = [
     photoAlt: 'Woman running along the beach at sunrise',
     product: { image: '/images/weight/product-tirzepatide-compounded-cutout.webp', alt: 'An amber vial labeled Tirzepatide, Compounded, Rx Only', width: 91, height: 186, hang: 99, clear: 88 },
     status: 'live',
-    href: '/weight-loss',
+    href: PROGRAM_TREATMENTS_HREF['weight-loss'],
     pricePaths: ['/weight-loss/'],
   },
   {
@@ -63,7 +64,7 @@ export const programs: Program[] = [
     status: HAIR_COMING_SOON ? 'coming-soon' : 'live',
     // Points at the notify band rather than the top of the page, so the card's
     // "Notify Me" CTA lands on the form it promises.
-    href: HAIR_COMING_SOON ? '/hair-restoration#hair-notify' : '/hair-restoration',
+    href: HAIR_COMING_SOON ? '/hair-restoration#hair-notify' : PROGRAM_TREATMENTS_HREF['hair-restoration'],
     pricePaths: ['/hair-restoration/'],
   },
   {
@@ -75,7 +76,7 @@ export const programs: Program[] = [
     photoAlt: 'A couple embracing tenderly at home in the evening',
     product: { image: '/images/sexual/product-tadalafil-daily-cutout.webp', alt: 'A bottle of compounded daily tadalafil', width: 132, height: 154, hang: 86, clear: 130 },
     status: 'live',
-    href: '/sexual-wellness',
+    href: PROGRAM_TREATMENTS_HREF['sexual-wellness'],
     pricePaths: ['/sexual-wellness/'],
   },
   {
@@ -88,7 +89,7 @@ export const programs: Program[] = [
     photoAlt: 'Woman hiking near a mountain lake',
     product: { image: '/images/peptide/program-healthy-aging-trio-v2.webp', alt: 'Three amber vials labeled Glutathione, NAD+ and Sermorelin, each marked Compounded, Rx Only', width: 213, height: 160, hang: 26, clear: 0 },
     status: 'live',
-    href: '/healthy-aging',
+    href: PROGRAM_TREATMENTS_HREF['healthy-aging'],
     pricePaths: ['/healthy-aging/'],
   },
   {
@@ -104,8 +105,8 @@ export const programs: Program[] = [
     href: '/hormone-optimization/',
     pricePaths: ['/mens-hormone-therapy/', '/womens-hormone-therapy/'],
     links: [
-      { label: 'Men’s Hormone Therapy', href: '/mens-hormone-therapy/' },
-      { label: 'Women’s Hormone Therapy', href: '/womens-hormone-therapy/' },
+      { label: 'Men’s Hormone Therapy', href: PROGRAM_TREATMENTS_HREF['mens-hormone-therapy'] },
+      { label: 'Women’s Hormone Therapy', href: PROGRAM_TREATMENTS_HREF['womens-hormone-therapy'] },
     ],
   },
   // PEPTIDES PAUSED 2026-12-29: All Products fills the sixth place. Remove it and uncomment the next block to bring Peptide Therapy back.
