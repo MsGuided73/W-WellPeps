@@ -1,0 +1,152 @@
+---
+/**
+ * The full content of a product page (src/data/product-guides.ts): reviewer line, summary, contents, sections,
+ * questions and references. "What it costs" holds the standard product sections (ProductSections.astro).
+ */
+import Icon from '../Icon.astro';
+import MdReviewedBadge from '../MdReviewedBadge.astro';
+import ProductSections from './ProductSections.astro';
+import { GUIDE_REVIEW, guideHtml, type ProductGuide } from '../../data/product-guides';
+import type { ProductPage } from '../../lib/products';
+
+interface Props {
+  page: ProductPage;
+  guide: ProductGuide;
+}
+const { page, guide } = Astro.props;
+const html = (text: string) => guideHtml(text, guide, page);
+const name = page.title.toLowerCase();
+const costHeading = `What ${name} costs, what’s included and how it works`;
+---
+<article class="pg">
+  <MdReviewedBadge variant="byline" review={GUIDE_REVIEW} />
+  <p class="pg__lead" set:html={html(guide.lead)} />
+
+  <section class="pg__glance" aria-labelledby="glance">
+    <h2 id="glance">{page.title} at a glance</h2>
+    <dl>
+      {guide.glance.map((g) => <div><dt>{g.label}</dt><dd set:html={html(g.value)} /></div>)}
+    </dl>
+  </section>
+
+  <nav class="pg__toc" aria-label="On this page">
+    <b>On this page</b>
+    <ol>
+      {guide.sections.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}
+      <li><a href="#cost">{costHeading}</a></li>
+      <li><a href="#faq">Common questions</a></li>
+      <li><a href="#references">References</a></li>
+    </ol>
+  </nav>
+
+  {guide.sections.map((s) => (
+    <section class="pg__section" aria-labelledby={s.id}>
+      <h2 id={s.id}>{s.heading}</h2>
+      {s.paragraphs?.map((p) => <p set:html={html(p)} />)}
+      {s.table && (
+        <div class="pg__table" role="region" aria-label={`${s.heading}: table`} tabindex="0">
+          <table>
+            <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>
+              {s.table.rows.map((row) => (
+                <tr>{row.map((cell, i) => (i === 0 ? <th scope="row" set:html={html(cell)} /> : <td data-label={s.table!.head[i]} set:html={html(cell)} />))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {s.list && <ul>{s.list.map((li) => <li set:html={html(li)} />)}</ul>}
+      {s.after?.map((p) => <p set:html={html(p)} />)}
+    </section>
+  ))}
+
+  <section class="pg__section" aria-labelledby="cost">
+    <h2 id="cost">{costHeading}</h2>
+    <ProductSections page={page} />
+  </section>
+
+  <section class="pg__section pg__faq" aria-labelledby="faq">
+    <h2 id="faq">Common questions about {name}</h2>
+    {guide.faqs.map((f) => (
+      <details>
+        <summary>{f.q}<Icon name="chevron-down" /></summary>
+        <p set:html={html(f.a)} />
+      </details>
+    ))}
+  </section>
+
+  <section class="pg__section pg__refs" aria-labelledby="references">
+    <h2 id="references">References</h2>
+    <ol>
+      {guide.references.map((r) => (
+        <li id={`ref-${r.id}`}><a href={r.href} rel="noopener" target="_blank">{r.label}</a> <span>{r.kind}</span></li>
+      ))}
+    </ol>
+    <p class="pg__small">This page is for general education and does not replace advice from your own healthcare provider. A licensed healthcare provider decides whether any treatment is appropriate for you.</p>
+  </section>
+</article>
+
+<style>
+  .pg { padding: 12px 18px 24px; font: 400 16px/1.65 var(--font-sans); color: var(--text-body); }
+  .pg a, .pg :global(p a), .pg :global(li a) { color: var(--blue-on-tint); }
+  .pg__lead { margin: 0 0 20px; font-size: 18px; line-height: 1.55; color: var(--navy); }
+  .pg h2 { margin: 0 0 10px; font-family: var(--font-serif); font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--navy); scroll-margin-top: 6rem; }
+
+  .pg__glance { padding: 18px; border-radius: 14px; background: var(--bg-light-sky); }
+  .pg .pg__glance h2 { font-size: 20px; }
+  .pg__glance dl { margin: 0; display: grid; gap: 12px; }
+  .pg__glance dt { font-weight: 700; line-height: 1.3; color: var(--navy); }
+  .pg__glance dd { margin: 2px 0 0; line-height: 1.5; }
+
+  .pg__toc { margin-top: 20px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; }
+  .pg__toc b { color: var(--navy); }
+  .pg__toc ol { margin: 6px 0 0; padding-left: 1.4em; }
+  .pg__toc li { padding: 3px 0; line-height: 1.4; }
+
+  .pg__section { margin-top: 36px; }
+  .pg__section > p { margin: 0 0 12px; }
+  .pg__section > ul { margin: 0 0 12px; padding-left: 1.2em; display: grid; gap: 8px; }
+
+  /* Phones: each study is a stacked card, so nothing scrolls sideways. */
+  .pg__table { margin: 14px 0; }
+  .pg__table table, .pg__table tbody, .pg__table tr, .pg__table th, .pg__table td { display: block; text-align: left; }
+  .pg__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pg__table tr { padding: 14px; border: 1px solid var(--border); border-radius: 12px; }
+  .pg__table tr + tr { margin-top: 10px; }
+  .pg__table tbody th { font-weight: 700; color: var(--navy); }
+  .pg__table td { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+  .pg__table td::before { content: attr(data-label); display: block; font-weight: 700; font-size: 14px; color: var(--navy); }
+
+  .pg__faq details { border-bottom: 1px solid var(--border); }
+  .pg__faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 0; cursor: pointer; list-style: none; font-weight: 600; line-height: 1.35; color: var(--navy); }
+  .pg__faq summary::-webkit-details-marker { display: none; }
+  .pg__faq summary:focus-visible, .pg__table:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .pg__faq summary :global(svg) { flex: none; width: 20px; height: 20px; color: var(--blue); transition: transform var(--dur) var(--ease); }
+  .pg__faq details[open] summary :global(svg) { transform: rotate(180deg); }
+  .pg__faq details p { margin: 0 0 16px; }
+
+  .pg :global(.pg-cite) { font-size: 0.72em; line-height: 0; margin-left: 1px; white-space: nowrap; }
+  .pg :global(.pg-cite a) { text-decoration: none; }
+  .pg__refs ol { margin: 0 0 16px; padding-left: 1.5em; display: grid; gap: 10px; font-size: 15px; line-height: 1.5; }
+  .pg__refs li { overflow-wrap: anywhere; scroll-margin-top: 6rem; }
+  .pg__refs li:target { background: var(--bg-light-sky); }
+  .pg__refs li span, .pg__small { font-size: 14px; }
+
+  @media (min-width: 768px) {
+    .pg { max-width: 900px; padding: clamp(2.5rem, 4vw, 4rem) 0 0; font-size: 17px; }
+    .pg__lead { font-size: var(--text-lead); }
+    .pg h2 { font-size: 30px; }
+    .pg__glance { padding: 24px; }
+    .pg .pg__glance h2 { font-size: 24px; }
+    .pg__glance dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
+    .pg__section { margin-top: 48px; }
+    .pg__table table { display: table; width: 100%; border-collapse: collapse; }
+    .pg__table thead { display: table-header-group; position: static; width: auto; height: auto; clip-path: none; }
+    .pg__table tbody { display: table-row-group; }
+    .pg__table tr { display: table-row; }
+    .pg__table th, .pg__table td { display: table-cell; margin: 0; padding: 11px 12px; vertical-align: top; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.5; }
+    .pg__table thead th { background: var(--bg-light-sky); color: var(--navy); font-weight: 700; }
+    .pg__table td::before { content: none; }
+    .pg__faq summary { font-size: 18px; }
+  }
+</style>

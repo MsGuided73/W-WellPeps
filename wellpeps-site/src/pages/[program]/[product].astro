@@ -15,10 +15,12 @@ import ProductTags from '../../components/product/ProductTags.astro';
 import ProductDisclosureLine from '../../components/product/ProductDisclosureLine.astro';
 import ProductPriceBar from '../../components/product/ProductPriceBar.astro';
 import ProductSections from '../../components/product/ProductSections.astro';
+import ProductGuide from '../../components/product/ProductGuide.astro';
 import LearnMore from '../../components/LearnMore.astro';
 import { articlesForProduct } from '../../data/related-articles';
 import { metaDescription, pageTitle, productRoutes, type ProductPage } from '../../lib/products';
-import { breadcrumbs, productService } from '../../lib/seo/schema';
+import { GUIDE_REVIEW, guideFor, guidePlain, withPrice } from '../../data/product-guides';
+import { breadcrumbs, faqPage, productService } from '../../lib/seo/schema';
 import productDates from '../../data/product-dates.json';
 
 export function getStaticPaths() {
@@ -32,15 +34,20 @@ const { page } = Astro.props;
 const isVial = page.imageStyle === 'vial';
 // Last change to this program's product pages (scripts/page-dates.mjs): dateModified here, <lastmod> in the sitemap.
 const dateModified = (productDates as Record<string, string>)[page.programPath];
+// Full content for this product, when it has any (src/data/product-guides.ts); otherwise the short page.
+const guide = guideFor(page);
+const title = guide ? withPrice(guide.seoTitle, page) : pageTitle(page);
+const description = guide ? withPrice(guide.metaDescription, page) : metaDescription(page);
 const jsonLd = [
   productService(page),
   breadcrumbs([
     { name: page.programName, path: page.programPath },
     { name: page.title, path: page.path },
   ]),
+  ...(guide ? [faqPage(guide.faqs.map((f) => ({ q: f.q, a: guidePlain(f.a, page) })), page.path)] : []),
 ];
 ---
-<BaseLayout title={pageTitle(page)} description={metaDescription(page)} jsonLd={jsonLd} dateModified={dateModified}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd} dateModified={dateModified} review={guide && GUIDE_REVIEW}>
   <div class:list={['pp', isVial ? 'pp--vial' : 'pp--photo']}>
     <div class="pp__top">
       <a class="pp__back" href={page.programPath}><Icon name="chevron-down" />{page.programName}</a>
@@ -56,9 +63,9 @@ const jsonLd = [
         <ProductDisclosureLine page={page} />
       </div>
     </div>
-    <div class="pp__sections">
-      <ProductSections page={page} />
-    </div>
+    {guide
+      ? <ProductGuide page={page} guide={guide} />
+      : <div class="pp__sections"><ProductSections page={page} /></div>}
     <LearnMore program={page.program} slugs={articlesForProduct(page.path, page.program)} variant="product" />
     <ProductPriceBar page={page} variant="bar" />
   </div>
