@@ -71,7 +71,6 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
   pageType="CollectionPage"
 >
   <section class="lc-band">
-    <div class="lc-band__top">
     <img
       class="lc-band__photo"
       src="/images/learning-center/couple.webp"
@@ -92,7 +91,6 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
         />
         <button class="lc-search__go" type="submit">Search</button>
       </form>
-    </div>
     </div>
     <div class="lc-tabs-strip">
       <nav class="container lc-tabs" aria-label="Filter articles by topic" data-tabs>
@@ -401,23 +399,20 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 
-  /* ---- Photo title band: navy on the left, the whole photo on the right ---- */
+  /* ---- Photo title band: navy on the left fading into the photo on the right ---- */
   .lc-band { position: relative; overflow: hidden; background: var(--navy-deep); color: #fff; }
-  /* Taller on wide screens so the whole photo, which keeps its shape, grows with the screen. */
-  .lc-band__top {
-    position: relative; padding-bottom: 2.1rem;
-    display: flex; flex-direction: column; justify-content: center; min-height: clamp(20rem, 22vw, 28rem);
-  }
-  /* The photo keeps its own shape at the band's full height, so no head or shoulder is cropped at any width;
-     its left edge fades into the navy behind the copy. */
   .lc-band__photo {
-    position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: 62%;
-    object-fit: cover; object-position: 30% 30%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 32%);
+    position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; height: 100%;
+    /* Anchored to the photo top edge: on wide, short bands the crop only trims the bottom, never their heads. */
+    object-fit: cover; object-position: 50% 0;
+  }
+  /* Keeps the headline and search legible: solid navy under the text, clear over the faces. */
+  .lc-band::before {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, var(--navy-deep) 0%, var(--navy-deep) 50%, rgba(6, 31, 66, 0.5) 56%, rgba(6, 31, 66, 0) 64%);
   }
   .lc-band__inner, .lc-tabs-strip { position: relative; z-index: 2; }
-  .lc-band__inner { padding-top: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+  .lc-band__inner { padding-top: clamp(2.5rem, 1.5rem + 3vw, 3.5rem); }
   .lc-band__title {
     font-family: var(--font-serif); font-weight: 500; color: #fff;
     font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -0.015em;
@@ -428,6 +423,12 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
   /* The copy stays on the navy half, clear of the faces in the photo. */
   @media (min-width: 768px) {
     .lc-band__title, .lc-band__sub, .lc-band .lc-search { max-width: min(47.5rem, 47vw); }
+  }
+
+  /* Very wide screens: a taller band, so the photo is not zoomed in until the tabs cover their faces. */
+  @media (min-width: 100rem) {
+    .lc-band__inner { padding-top: 5.5rem; }
+    .lc-tabs-strip { margin-top: 3.75rem; }
   }
 
   /* ---- Search: a white box on the navy ---- */
@@ -455,7 +456,7 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
   .lc-search__go:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
   /* ---- Topic tabs on a navy strip at the foot of the band ---- */
-  .lc-tabs-strip { background: var(--navy-deep); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  .lc-tabs-strip { margin-top: 2.1rem; background: rgba(6, 31, 66, 0.92); }
   .lc-tabs {
     display: flex; gap: 0.25rem; padding-top: 0.5rem;
     overflow-x: auto; scrollbar-width: none;
@@ -626,13 +627,8 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
 
   /* ---- Phone: photo on top fading to navy; question groups and programs fold ---- */
   @media (max-width: 767px) {
-    .lc-band__photo {
-      right: auto; left: 0; width: 100%; max-width: none; height: 300px; object-position: 50% 20%;
-      -webkit-mask-image: none; mask-image: none;
-    }
-    .lc-band__top { padding-bottom: 0; display: block; min-height: 0; }
+    .lc-band__photo { left: 0; width: 100%; height: 300px; bottom: auto; object-position: 50% 20%; }
     .lc-band::before {
-      content: ""; position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(180deg, rgba(6, 31, 66, 0) 0, rgba(6, 31, 66, 0.2) 90px, rgba(6, 31, 66, 0.92) 210px, var(--navy-deep) 300px);
     }
     .lc-band__inner { padding-top: 150px; }
@@ -641,7 +637,7 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
     .lc-search { margin-top: 14px; padding: 4px 6px 4px 14px; }
     .lc-search input { font-size: 16px; min-height: 44px; }
     .lc-search__go { display: none; }
-    .lc-tabs-strip { margin-top: 0; background: transparent; box-shadow: none; }
+    .lc-tabs-strip { margin-top: 0; background: transparent; }
     .lc-tabs { gap: 6px; padding: 14px 18px 16px; }
     .lc-tab {
       min-height: 40px; align-items: center; padding: 0 13px; border: 1px solid #4A6C98; border-radius: 999px;
