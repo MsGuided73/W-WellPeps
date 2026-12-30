@@ -1,30 +1,62 @@
 ---
 /**
- * Slim strip at the top of the home page, every width, that points new visitors to the Learning Center (owner,
+ * Banner at the top of the home page, every width, that points new visitors to the Learning Center (owner,
  * 2026-12-29). It sits in the page, not in the sticky header, so it scrolls away and changes no header height
- * or anchor offset. A quiet tint, so the hero's own button stays the main action.
+ * or anchor offset. Brand navy to blue, with an icon badge and a white button (owner, 2026-12-30); the button is
+ * white so the blue "See If You Qualify" above it stays the main action.
  */
 import Icon from '../Icon.astro';
 ---
 <a class="lcbar" href="/wellness-learning-center/">
-  <Icon name="book-open" />
-  <span class="lcbar__text"><span class="lcbar__lead">Want to learn more first? Read physician-reviewed articles and free patient guides.</span> <b>Visit our Learning Center</b></span>
-  <Icon name="arrow-right" />
+  <span class="lcbar__badge"><Icon name="book-open" /></span>
+  <span class="lcbar__text"><b>Want to learn more first?</b> <span class="lcbar__lead">Read physician-reviewed articles and free patient guides.</span></span>
+  <span class="lcbar__btn">Visit our Learning Center<Icon name="arrow-right" /></span>
 </a>
 
 <style>
   .lcbar {
-    display: flex; align-items: center; justify-content: center; gap: 0.65rem;
-    min-height: 48px; padding: 0.5rem var(--gutter);
-    background: var(--bg-light-sky); color: var(--navy);
-    font-size: var(--text-body-size); line-height: 1.35;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    min-height: 72px; padding: 0.7rem var(--gutter);
+    /* The glow stays behind the button; the blue end is dark enough for white text (over 6:1). */
+    background:
+      radial-gradient(60% 220% at 78% 50%, rgba(46, 168, 247, 0.28) 0%, rgba(46, 168, 247, 0) 70%),
+      linear-gradient(100deg, var(--navy-deep) 0%, var(--navy) 45%, #0F5596 100%);
+    color: #fff; font-size: clamp(1.1875rem, 1.25vw, 1.3125rem); line-height: 1.35;
   }
-  .lcbar b { font-weight: 700; color: var(--blue-on-tint); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .lcbar:hover { color: var(--navy); }
-  .lcbar:hover b { color: var(--blue-hover); }
-  .lcbar:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
-  .lcbar :global(svg) { flex: none; width: 1.25em; height: 1.25em; color: var(--blue-on-tint); }
-  /* Narrow screens: the link alone, so the strip stays one line. */
-  @media (max-width: 959.98px) { .lcbar__lead { display: none; } }
-  @media (max-width: 767px) { .lcbar { font-size: 16px; min-height: 44px; } }
+  .lcbar:hover { color: #fff; }
+  .lcbar__badge {
+    flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(143, 208, 255, 0.45); color: #8fd0ff;
+  }
+  .lcbar__badge :global(svg) { width: 24px; height: 24px; }
+  .lcbar__text b { font-family: var(--font-serif); font-weight: 700; font-size: 1.12em; margin-right: 0.3rem; }
+  .lcbar__lead { color: var(--text-on-dark); }
+  .lcbar__btn {
+    flex: none; display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 0.75rem;
+    min-height: 46px; padding: 0 1.25rem; border-radius: var(--radius-pill);
+    background: #fff; color: var(--navy); font-size: var(--text-body-size); font-weight: 700; white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(3, 18, 40, 0.28);
+    transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .lcbar__btn :global(svg) { width: 1.1em; height: 1.1em; color: var(--blue); transition: transform var(--dur) var(--ease); }
+  .lcbar:hover .lcbar__btn { background: var(--bg-wellness); }
+  .lcbar:hover .lcbar__btn :global(svg) { transform: translateX(4px); }
+  .lcbar:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+
+  /* The full sentence no longer fits on one line: keep the question and the button. */
+  @media (max-width: 1279.98px) { .lcbar__lead { display: none; } }
+  /* Phones: question over link text on the left, the arrow in a white circle on the right. */
+  @media (max-width: 767px) {
+    .lcbar { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.8rem; row-gap: 0; justify-content: start; min-height: 68px; padding: 0.7rem 18px; font-size: 14px; line-height: 1.3; }
+    .lcbar__badge { grid-row: 1 / 3; }
+    .lcbar__text { align-self: end; }
+    .lcbar__text b { font-family: var(--font-sans); font-weight: 500; font-size: 1em; color: var(--text-on-dark); }
+    .lcbar__btn, .lcbar:hover .lcbar__btn {
+      align-self: start; justify-content: space-between; margin: 0; min-height: 0; padding: 0; background: none; box-shadow: none;
+      color: #fff; font-size: 17px; line-height: 1.25;
+    }
+    .lcbar__btn :global(svg) { position: absolute; right: 18px; top: calc(50% - 17px); box-sizing: border-box; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: #fff; }
+    .lcbar:hover .lcbar__btn :global(svg) { transform: none; }
+  }
 </style>
