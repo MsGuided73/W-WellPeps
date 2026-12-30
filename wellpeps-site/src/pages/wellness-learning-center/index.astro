@@ -126,7 +126,7 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
                 <li data-cat={a.catSlug}>
                   <a class="lc-row" href={a.url_path}>
                     <span class="lc-row__t">
-                      {a.title}
+                      <span class="lc-row__title">{a.title}</span>
                       <span class="lc-row__tag">{a.catName}{isReviewed(a.slug) && <MdReviewedBadge variant="tag" class="lc-row__md" />}</span>
                     </span>
                     <span class="lc-row__dots" aria-hidden="true"></span>
@@ -171,7 +171,7 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
             <li data-cat={a.catSlug}>
               <a class="lc-row" href={a.url_path}>
                 <span class="lc-row__t">
-                  {a.title}
+                  <span class="lc-row__title">{a.title}</span>
                   <span class="lc-row__tag">{a.catName}{isReviewed(a.slug) && <MdReviewedBadge variant="tag" class="lc-row__md" />}</span>
                 </span>
                 <span class="lc-row__dots" aria-hidden="true"></span>
@@ -493,6 +493,9 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
   .lc-row:hover { color: var(--blue); }
   .lc-row:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
   .lc-row__t { flex: 1; min-width: 0; }
+  /* Article titles carry the row: larger and semibold, with the topic and MD Reviewed line light beneath. */
+  .lc-row__title { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--navy); }
+  .lc-row:hover .lc-row__title { color: var(--blue); }
   .lc-row__tag {
     display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; margin-top: 0.2rem;
     font-size: 0.78rem; color: var(--blue-on-tint, var(--blue));
@@ -578,7 +581,7 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
     transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
   }
   .lc-results__list :global(a:hover) { background: var(--bg-pale-blue); color: var(--blue); }
-  .lc-results__list :global(.lc-cat__link-title) { font-size: var(--text-body-size); line-height: 1.45; }
+  .lc-results__list :global(.lc-cat__link-title) { font-size: var(--text-body-size); line-height: 1.45; font-weight: 600; color: var(--navy); }
   .lc-results__list :global(.lc-cat__link-meta) { flex: none; font-size: var(--text-body-size); color: var(--text-muted, #5A6B80); }
   .lc-results__list :global(.lc-cat__badge) { display: flex; width: fit-content; margin-top: 0.3rem; font-size: var(--text-note); }
   :global(.mdb-tag-js) { align-items: center; gap: 0.4rem; font-weight: 600; line-height: 1.2; color: var(--navy); white-space: nowrap; }
@@ -657,6 +660,7 @@ const searchIndexJson = JSON.stringify(searchIndex).replace(/</g, '\\u003c');
     .lc-q--wide .lc-q__list { display: block; }
     .lc-q.is-closed.lc-q--wide .lc-q__list { display: none; }
     .lc-row { font-size: 15px; line-height: 1.38; min-height: 44px; }
+    .lc-row__title { font-size: 16.5px; }
     .lc-row__dots { display: none; }
     .lc-row__min { display: none; }
 
