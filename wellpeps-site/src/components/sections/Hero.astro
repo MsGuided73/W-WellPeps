@@ -57,7 +57,7 @@ const cards = [
     </div>
 
     <!-- Price terms stay next to prices (LegitScript / FTC). -->
-    <p class="hero__note">Starting monthly prices. Prescription required. {HOME_PRICE_NOTE}</p>
+    <p class="hero__note">Prescription required. {HOME_PRICE_NOTE}</p>
 
     <ul class="hero__trust" aria-label="Why WellPeps">
       <li><Icon name="stethoscope" />Licensed U.S. Providers</li>
@@ -130,17 +130,18 @@ const cards = [
   }
   .hero__price :global(svg) { width: 1em; height: 1em; color: var(--blue); flex: none; }
 
-  .hero__note { margin: 1.25rem auto 0; max-width: 1280px; text-align: center; text-wrap: balance; font-size: var(--text-note); line-height: 1.5; color: var(--text-body); }
+  .hero__note { margin: 1.25rem auto 0; max-width: 1280px; text-align: center; text-wrap: balance; font-size: var(--text-legal); line-height: 1.5; color: var(--text-body); }
 
+  /* Larger text, icons and height (owner, 2026-12-30). The LegitScript seal keeps its own size: they advise against scaling it. */
   .hero__trust {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center;
-    margin: 1.25rem 0 0; padding: 0.6rem 0.5rem; list-style: none;
+    margin: 1.25rem 0 0; padding: 1rem 0.5rem; list-style: none;
     background: var(--navy); border-radius: 18px; color: #fff;
-    font-size: clamp(1.1875rem, 1.46vw, 1.4375rem); font-weight: 600; line-height: 1.25;
+    font-size: clamp(1.375rem, 1.8vw, 1.8125rem); font-weight: 600; line-height: 1.25;
   }
-  .hero__trust li { display: flex; align-items: center; justify-content: center; gap: 0.85rem; min-height: 79px; padding-inline: 0.75rem; }
+  .hero__trust li { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 104px; padding-inline: 0.75rem; }
   .hero__trust li + li { border-left: 1px solid rgba(255, 255, 255, 0.35); }
-  .hero__trust :global(svg) { width: 34px; height: 34px; color: #8fd0ff; flex: none; }
+  .hero__trust :global(svg) { width: 52px; height: 52px; color: #8fd0ff; flex: none; }
 
   /* Below this the copy and the cards no longer fit side by side: the copy goes on top, promises in two columns. */
   @media (max-width: 1199.98px) {
@@ -151,7 +152,7 @@ const cards = [
   }
   @media (max-width: 899.98px) {
     .hero__trust li { gap: 0.6rem; padding-inline: 0.5rem; }
-    .hero__trust :global(svg) { width: 28px; height: 28px; }
+    .hero__trust :global(svg) { width: 38px; height: 38px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero__card { transition: none; }
