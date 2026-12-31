@@ -139,9 +139,9 @@ not relax the schema. Never hand-edit the generated markdown; the next run overw
 6. **Legal pages are in scope here** (unlike the sibling skill, which treats them as
    FLAG-only). You assess whether they are complete, live and accurate — you never
    draft legal text. That is the lawyer's work, and `owner: lawyer` says so.
-7. **Pre-certification:** WellPeps is not yet certified. Any copy stating or implying
-   certification is an S1 finding. The seal is commented out in `Footer.astro` and
-   stays out until the user says approval is granted.
+7. **Certification status:** WellPeps is LegitScript certified (granted 2026-10-09).
+   The seal and "LegitScript certified" are allowed and are not findings. Copy implying
+   LegitScript endorses WellPeps or vouches for product quality is still an S1 finding.
 8. **Distinguish repo from production.** Findings cite what a reviewer would see, so
    `--live` evidence outranks `--src` evidence when they disagree.
 

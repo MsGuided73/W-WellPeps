@@ -437,13 +437,15 @@ Deliberately narrow here. Sentence-level claim work belongs to
 `wellpeps-compliance-review`; this standard owns the *inventory* and the
 certification-status claims.
 
-### LS9-NO-CERTIFICATION-CLAIM
-No surface states or implies LegitScript certification before it is granted, including
-"certification pending" phrasing a reader could mistake for certified status.
-**Known state:** the seal and badges are commented out in `Footer.astro:179-189`,
-`content.ts:39-41`, `knowledge.ts:138-141`, `why-wellpeps.astro:14-15`. Verify they
-stay out and that no off-site surface claims it.
-**Owner:** web-team · **S1** · blocks application.
+### LS9-CERTIFICATION-CLAIM-ACCURATE
+WellPeps is LegitScript certified (granted 2026-10-09), so the seal and "LegitScript
+certified" are allowed. This replaces the pre-certification rule
+LS9-NO-CERTIFICATION-CLAIM, retired 2026-12-31 (owner).
+**Check:** the seal links to LegitScript's checker for wellpeps.com. No copy implies that
+LegitScript endorses, recommends or guarantees WellPeps or its products, or that
+uncertified competitors are improper (LegitScript language guide). The wording is
+enforced by `wellpeps-site/src/lib/claims.test.ts`.
+**Owner:** web-team · **S1**.
 
 ### LS9-NO-COMPARATIVE-EFFICACY
 No comparative efficacy claim against brand-name FDA-approved GLP-1s.
