@@ -2,7 +2,7 @@
 /**
  * Weight Loss (GLP-1) page, phone layout (≤ 767px; the desktop sections are hidden there).
  * Approved round-2 mockup: headline and three check lines, the price box (weekly injection / daily
- * tablet; Tirzepatide first), the guide row, all four treatments as cards, how GLP-1 medications work, every FAQ, the guide band and the compounded disclosure. Copy and prices come
+ * tablet; Semaglutide first), the guide row, all four treatments as cards, how GLP-1 medications work, every FAQ, the guide band and the compounded disclosure. Copy and prices come
  * from data/weight.ts and data/plan.ts.
  */
 import Icon from '../../Icon.astro';
@@ -14,8 +14,9 @@ import PhoneGuide from '../../phone/PhoneGuide.astro';
 import { weightHero, weightProducts, weightWorksIntro, weightFaqs, weightProductsIntro, ORAL_GLP1_AVAILABILITY } from '../../../data/weight';
 import { COMPOUNDED_SENTENCE } from '../../../data/product-disclosures';
 
-// Tirzepatide first: the more popular choice (Derek, 2026-11-20).
-const ordered = [...weightProducts].sort((a, b) => Number(b.medication === 'tirzepatide') - Number(a.medication === 'tirzepatide'));
+// Semaglutide first, so the price box opens on the "From" price the home page shows (owner, 2026-12-31;
+// was Tirzepatide first, Derek, 2026-11-20).
+const ordered = [...weightProducts].sort((a, b) => Number(b.medication === 'semaglutide') - Number(a.medication === 'semaglutide'));
 const byForm = (form: 'injection' | 'oral') => ordered.filter((p) => p.form === form && p.price);
 // One sentence per line, so the grammar reads cleanly (Derek, 2026-11-20); same facts as weightWorks.
 const WORKS_LINES = [

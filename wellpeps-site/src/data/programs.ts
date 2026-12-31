@@ -45,7 +45,7 @@ export const programs: Program[] = [
     blurb: 'Personalized medical weight management designed to help you achieve sustainable, lasting results.',
     photo: '/images/program-weight.webp',
     photoAlt: 'Woman running along the beach at sunrise',
-    product: { image: '/images/weight/product-tirzepatide-compounded-cutout.webp', alt: 'An amber vial labeled Tirzepatide, Compounded, Rx Only', width: 91, height: 186, hang: 99, clear: 88 },
+    product: { image: '/images/weight/product-semaglutide-compounded-cutout.webp', alt: 'An amber vial labeled Semaglutide, Compounded, Rx Only', width: 91, height: 186, hang: 99, clear: 88 },
     status: 'live',
     href: PROGRAM_TREATMENTS_HREF['weight-loss'],
     pricePaths: ['/weight-loss/'],
