@@ -117,7 +117,7 @@ export const programs: Program[] = [
     blurb: 'Browse every treatment by program. Each is prescribed only if a licensed clinician finds it appropriate for you.',
     photo: '/images/hero-couple-coast.webp',
     photoAlt: 'A smiling couple walking arm in arm on a coastal path',
-    product: { image: '/images/program-all-products.webp', alt: 'A bottle of compounded daily tadalafil, a vial of compounded tirzepatide, and minoxidil and finasteride hair treatments', width: 190, height: 106, hang: 25, clear: 0 },
+    product: { image: '/images/program-all-products-v2.webp', alt: 'A bottle of compounded daily tadalafil, a vial of compounded semaglutide, and minoxidil and finasteride hair treatments', width: 190, height: 106, hang: 25, clear: 0 },
     status: 'live',
     href: ALL_PRODUCTS_HREF,
     pricePaths: [],
