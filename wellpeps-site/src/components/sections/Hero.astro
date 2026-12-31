@@ -13,20 +13,23 @@ import LegitScriptSeal from '../LegitScriptSeal.astro';
 import { fromPrice } from '../../lib/seo/catalog';
 import { HOME_PRICE_NOTE } from '../../config';
 import { ALL_PRODUCTS_HREF } from '../../data/programs';
+import { PROGRAM_TREATMENTS_HREF } from '../../lib/cta';
 
 // No line about membership fees: the site does not mention one, even to deny it (2026-10-06, lib/claims.test.ts).
 const promises = ['One Simple Price.', 'No Hidden Fees.', 'Full Refund If Not Prescribed.', 'Cancel Anytime.'];
 
+// Each card opens its page at the products (owner, 2026-12-31). Hormone Therapy opens the page where a visitor picks
+// the men's or women's program, which lists no products itself.
 // `tint` picks the card colours below; `spread` is how wide the product's shadow is, in % of the card.
 const cards = [
-  { href: '/weight-loss/', title: 'Weight Loss', price: fromPrice(['/weight-loss/']), tint: 'blue', spread: 40, image: '/images/weight/product-semaglutide-compounded-cutout.webp', alt: 'An amber vial labeled Semaglutide, Compounded, Rx Only', w: 339, h: 690 },
-  { href: '/healthy-aging/', title: 'Healthy Aging', price: fromPrice(['/healthy-aging/']), tint: 'ice', spread: 84, image: '/images/peptide/program-healthy-aging-trio-v2.webp', alt: 'Three amber vials labeled Glutathione, NAD+ and Sermorelin, each marked Compounded, Rx Only', w: 1000, h: 750 },
-  { href: '/hair-restoration/', title: 'Hair Restoration', price: fromPrice(['/hair-restoration/']), tint: 'stone', spread: 72, image: '/images/hair/product-combo-cutout.webp', alt: 'Hair restoration treatments: finasteride and minoxidil', w: 767, h: 632 },
-  { href: '/sexual-wellness/', title: 'Sexual Wellness', price: fromPrice(['/sexual-wellness/']), tint: 'lilac', spread: 52, image: '/images/sexual/product-tadalafil-daily-cutout.webp', alt: 'A bottle of compounded daily tadalafil', w: 441, h: 515 },
+  { href: PROGRAM_TREATMENTS_HREF['weight-loss'], title: 'Weight Loss', price: fromPrice(['/weight-loss/']), tint: 'blue', spread: 40, image: '/images/weight/product-semaglutide-compounded-cutout.webp', alt: 'An amber vial labeled Semaglutide, Compounded, Rx Only', w: 339, h: 690 },
+  { href: PROGRAM_TREATMENTS_HREF['healthy-aging'], title: 'Healthy Aging', price: fromPrice(['/healthy-aging/']), tint: 'ice', spread: 84, image: '/images/peptide/program-healthy-aging-trio-v2.webp', alt: 'Three amber vials labeled Glutathione, NAD+ and Sermorelin, each marked Compounded, Rx Only', w: 1000, h: 750 },
+  { href: PROGRAM_TREATMENTS_HREF['hair-restoration'], title: 'Hair Restoration', price: fromPrice(['/hair-restoration/']), tint: 'stone', spread: 72, image: '/images/hair/product-combo-cutout.webp', alt: 'Hair restoration treatments: finasteride and minoxidil', w: 767, h: 632 },
+  { href: PROGRAM_TREATMENTS_HREF['sexual-wellness'], title: 'Sexual Wellness', price: fromPrice(['/sexual-wellness/']), tint: 'lilac', spread: 52, image: '/images/sexual/product-tadalafil-daily-cutout.webp', alt: 'A bottle of compounded daily tadalafil', w: 441, h: 515 },
   { href: '/hormone-optimization/', title: 'Hormone Therapy', price: fromPrice(['/mens-hormone-therapy/', '/womens-hormone-therapy/']), tint: 'sand', spread: 38, image: '/images/hormone/men-product-testosterone-cypionate-cutout.webp', alt: 'A vial of Testosterone Cypionate', w: 436, h: 881 },
   // PEPTIDES PAUSED 2026-12-29: All Products fills the sixth place. Remove it and uncomment the next line to bring Peptide Therapy back.
   { href: ALL_PRODUCTS_HREF, title: 'All Products', price: 'View all', tint: 'sky', spread: 84, image: '/images/program-all-products-v2.webp', alt: 'A bottle of compounded daily tadalafil, a vial of compounded semaglutide, and minoxidil and finasteride hair treatments', w: 1232, h: 690 },
-  // { href: '/peptides/', title: 'Peptide Therapy', price: fromPrice(['/peptides/']), tint: 'sky', spread: 38, image: '/images/peptide/vial-sermorelin-compounded.webp', alt: 'An amber vial labeled Sermorelin, Compounded, Rx Only', w: 446, h: 900 },
+  // { href: PROGRAM_TREATMENTS_HREF.peptides, title: 'Peptide Therapy', price: fromPrice(['/peptides/']), tint: 'sky', spread: 38, image: '/images/peptide/vial-sermorelin-compounded.webp', alt: 'An amber vial labeled Sermorelin, Compounded, Rx Only', w: 446, h: 900 },
 ];
 ---
 <section class="hero">
