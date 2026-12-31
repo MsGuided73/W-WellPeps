@@ -136,7 +136,8 @@ const phonePatient = [
 
   <div class="container-wide footer__inner">
     <div class="ph-only footer__phone">
-      <img src="/images/logo-wordmark-v4.png" alt="WellPeps" class="footer__phone-logo" width="980" height="222" loading="lazy" />
+      {/* Not lazy: the header already loads this file, so it costs nothing and never leaves a blank gap. */}
+      <img src="/images/logo-wordmark-v4.png" alt="WellPeps" class="footer__phone-logo" width="980" height="222" />
       <ul class="footer__phone-links">
         {phoneLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         <li><a href={PATIENT_PORTAL_URL}><strong>Patient Portal</strong></a></li>
