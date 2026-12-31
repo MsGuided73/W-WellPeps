@@ -271,6 +271,15 @@ server {
         if ($gate_ok = 0) { return 401; }
         return 302 /healthy-aging/;
     }
+    # PEPTIDES PAUSED 2026-12-29 (safety page 2026-12-31): delete both to bring it back.
+    location = /safety/peptides {
+        if ($gate_ok = 0) { return 401; }
+        return 302 /patient-information/;
+    }
+    location = /safety/peptides/ {
+        if ($gate_ok = 0) { return 401; }
+        return 302 /patient-information/;
+    }
 
     # Discontinued 2026-10-26: the Mental Wellness program will not launch.
     # 410 (not 404, not a redirect) is the signal that drops the URL from
