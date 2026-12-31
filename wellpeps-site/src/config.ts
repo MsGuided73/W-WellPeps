@@ -200,12 +200,13 @@ export const LIVE_PRODUCTS: readonly (keyof typeof PRODUCT_LINKS)[] = [
   'hcg',
   'testosterone-cream',
   // Live 2026-11-21 (owner): Peptide Therapy, 1-month plans, safety page A19 approved.
-  'bpc-157',
-  'tb-500',
-  'kpv',
-  'mots-c',
-  'semax',
-  'epitalon',
+  // PEPTIDES PAUSED 2026-12-29: uncomment these six to bring them back (their safety page, A19, must be back first).
+  // 'bpc-157',
+  // 'tb-500',
+  // 'kpv',
+  // 'mots-c',
+  // 'semax',
+  // 'epitalon',
 ];
 
 /** Every assessment link, keyed by program. Buttons never read these directly —

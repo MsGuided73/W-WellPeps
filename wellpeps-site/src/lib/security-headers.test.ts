@@ -360,6 +360,15 @@ describe('answers from the emulated server (built from the template)', () => {
         expectAllSecurityHeaders(res, url);
       }
     });
+    // PEPTIDES PAUSED 2026-12-29: delete this test too when the safety page comes back.
+    test('/safety/peptides redirects temporarily to /patient-information/, headers included', () => {
+      for (const url of ['/safety/peptides', '/safety/peptides/']) {
+        const res = get(url, 'wellpeps.com');
+        expect(res.status, url).toBe(302);
+        expect(headerMap(res).get('location'), url).toBe('/patient-information/');
+        expectAllSecurityHeaders(res, url);
+      }
+    });
     // test('/peptides is its own page again (2026-11-19), no longer a redirect to /healthy-aging/', () => {
     //   expect(get('/peptides/', 'wellpeps.com').status).toBe(200);
     //   const bare = get('/peptides', 'wellpeps.com');

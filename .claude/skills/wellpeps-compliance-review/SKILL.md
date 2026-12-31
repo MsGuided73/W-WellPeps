@@ -41,16 +41,16 @@ Duplicates of the two WP documents and the Step-by-Step guide also sit under
 `Marketing Plan/` at the repo root. Treat `eBooks/Marketing Plan/` as canonical.
 PDFs are text-extractable with `uv run --with pymupdf python` (see `eBooks/_build`).
 
-## Pre-certification status
+## Certification status
 
-WellPeps is **not yet LegitScript-certified**. The seal and badges were hidden in
-commit `709f82b` pending approval. Until the user says certification is granted:
-- any copy that states or implies certification is RED and must be removed
-  (WP Playbook §07 and §14, WP Strategy p.23);
-- "certification pending" language that a reader could mistake for certified
-  status is also RED;
-- paid prescription-service ads on Google or Meta are out of scope to approve
-  (WP Strategy p.6, p.23). Review ad copy for readiness only and say so.
+WellPeps is **LegitScript certified** (granted 2026-10-09). The pre-certification
+rules in the WP Playbook and WP Strategy no longer apply:
+- the seal and "LegitScript certified" are allowed (PASS);
+- copy implying LegitScript endorses, recommends or guarantees WellPeps or its
+  products, or that uncertified competitors are improper, is RED (LegitScript
+  language guide; enforced by `wellpeps-site/src/lib/claims.test.ts`);
+- certification is not ad approval. Google and Meta each have their own approval,
+  so confirm it is in place before passing a paid prescription-service ad.
 
 ## Scope of a run
 

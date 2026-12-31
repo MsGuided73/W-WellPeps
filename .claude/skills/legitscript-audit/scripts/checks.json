@@ -165,14 +165,6 @@
       "scope": "config",
       "pattern": "ASSESSMENTS_PAUSED\\s*=\\s*(true|false)",
       "hint": "Records the current value. A reviewer seeing Opening Soon everywhere cannot evaluate the prescription flow."
-    },
-    {
-      "id": "LS9-NO-CERTIFICATION-CLAIM",
-      "standard": 9,
-      "kind": "must_not_exist",
-      "scope": "built",
-      "pattern": "LegitScript",
-      "hint": "Pre-certification: nothing in the BUILT output may claim or imply certification. Source comments are fine; rendered HTML is not."
     }
   ],
   "live": {
@@ -193,8 +185,7 @@
       "/your-privacy-choices"
     ],
     "forbidden_html": {
-      "LS6-LEGAL-PAGES-LIVE": "Draft for review|not a live legal notice|You provide:|Web team:|Lawyer:",
-      "LS9-NO-CERTIFICATION-CLAIM": "LegitScript"
+      "LS6-LEGAL-PAGES-LIVE": "Draft for review|not a live legal notice|You provide:|Web team:|Lawyer:"
     },
     "expect_in_html": {
       "LS8-CONTACT-DETAILS-MATCH-LIVE": "hello@wellpeps\\.com"

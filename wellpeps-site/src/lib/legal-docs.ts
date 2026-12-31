@@ -122,7 +122,10 @@ export const LEGAL_DOCS: readonly LegalDoc[] = [
   // and LegitScript per the owner) and released with the six Peptide Therapy products.
   { id: 'A19', path: 'safety/peptides', title: 'Peptide Therapy Medication Safety Information', label: 'Peptide Therapy Safety Information', group: 'patient',
     blurb: 'Important safety information for peptide therapies.',
-    description: 'Important safety information for peptide therapies prescribed through WellPeps: what is known, warnings, who should not use them and when to get help.', approved: true, effective: 'November 21, 2026' },
+    description: 'Important safety information for peptide therapies prescribed through WellPeps: what is known, warnings, who should not use them and when to get help.',
+    // PEPTIDES PAUSED 2026-12-29 (this page 2026-12-31, owner): uncomment to bring it back. Without it the page is not built or linked.
+    // approved: true,
+    effective: 'November 21, 2026' },
   // Drafted and approved 2026-11-21 (owner, after Dr. Yirga's medical review with no edits) and released with the
   // estradiol patch and oral micronized progesterone. Vaginal estradiol cream is not covered yet.
   { id: 'A20', path: 'safety/estradiol-progesterone', title: 'Estradiol and Progesterone Safety Information', label: 'Estradiol and Progesterone Safety Information', group: 'patient',
