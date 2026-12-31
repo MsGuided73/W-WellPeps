@@ -17,10 +17,11 @@ import { PROGRAM_TREATMENTS_HREF } from '../../lib/cta';
 // Same answers as the desktop FAQ and the home page's structured data (data/content.ts).
 const phoneFaqs = faqs;
 
-/** Home headline and supporting copy: Derek's wording (notes of 2026-11-20). */
+/** Home headline: Derek's wording (notes of 2026-11-20). The supporting copy was rewritten 2026-12-31 (owner):
+ *  it must not repeat the trust strip directly below it (providers, pharmacies, LegitScript). */
 export const HOME_PHONE_HEADLINE = { lead: 'Online healthcare that’s', accent: 'more than medication.' } as const;
 export const HOME_PHONE_SUB =
-  'Personalized treatment from licensed U.S. providers, medications delivered by licensed U.S. pharmacies, and ongoing care and support throughout your treatment.';
+  'Treatment personalized to you, discreet delivery to your door, and a care team you can message along the way.';
 
 const from = (path: string) => {
   const p = PROGRAMS.find((x) => x.path === path);
